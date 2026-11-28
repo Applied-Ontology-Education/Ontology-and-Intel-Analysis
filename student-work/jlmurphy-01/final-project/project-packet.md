@@ -90,8 +90,8 @@ The ontology supports intelligence analysis by tracking target provenance and st
 
 ### Current Limitations
 * **Reattack Temporal Modeling:** Temporal intervals are not currently modeled to support instances where a reattack recommendation spawns a new iteration of a process.
-* **Epistemic vs. Ontic Gap:** There is an inherent gap between analyst claims and ground truth. The ontology captures what analysts *believe* to be true based on available reporting, which may diverge from reality due to missing or low-fidelity intelligence.
-* **Temporal Overlap Calculations:** While the ontology references temporal intervals (dwell time and engagement timelines) as inputs to calculate the target vulnerability window, native OWL cannot execute mathematical interval overlap calculations, and SHACL rules have not yet been implemented to handle this.
+* **Analyst Assessment vs Reality:** There is an inherent gap between analyst claims and ground truth. The ontology captures what analysts *believe* to be true based on available reporting, which may diverge from reality due to missing or low-fidelity intelligence.
+* **Temporal Overlap Calculations:** While the ontology references temporal intervals (dwell time and engagement timelines) as inputs to calculate the target vulnerability window, native OWL cannot execute mathematical interval overlap calculations, and SWRL or SHACL rules have not yet been implemented to handle this.
 * **Weapon & Engagement Scope:** The ontology is currently restricted to single-weapon, kinetic engagement scenarios. It does not yet support multi-weapon engagements or non-kinetic effects.
 * **Strict Linear Sequencing:** The model enforces strict `precedes` relationships across phases. While doctrinally accurate, this limits operational flexibility; in practice, F2T2EA steps are frequently truncated, executed in parallel, or skipped to balance operational tempo against risk.
 

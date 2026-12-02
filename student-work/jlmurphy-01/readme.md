@@ -8,9 +8,10 @@ Dynamic Targeting Ontology
 This is a domain ontology addressing the Dynamic Targeting process. It details order of the Find, Fix, Track, Target, Engage, and Assess processes, necessary inputs and outputs, decisions, agents and entities involved in each phase of the process.
 
 ## Files
-student-work/jlmurphy-01/readme.md
-student-work/jlmurphy-01/final-project/Dynamic_Targeting.ttl
-TODO: add project packet.md
+student-work/jlmurphy-01/readme.md\
+student-work/jlmurphy-01/final-project/Dynamic_Targeting.ttl\
+TODO: add project packet.md\
+
 ## Validation
 Ran HERMIT reasoner which showed no issues or errors.
 Built individuals, ran the HERMIT reasoner, and checked the validity of the inferences it produced.

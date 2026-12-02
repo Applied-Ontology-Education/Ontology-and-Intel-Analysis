@@ -10,7 +10,7 @@ This is a domain ontology addressing the Dynamic Targeting process. It details o
 ## Files
 student-work/jlmurphy-01/readme.md\
 student-work/jlmurphy-01/final-project/Dynamic_Targeting.ttl\
-TODO: add project packet.md\
+student-work/jlmurphy-01/final-project/project-packet.md
 
 ## Validation
 Ran HERMIT reasoner which showed no issues or errors.

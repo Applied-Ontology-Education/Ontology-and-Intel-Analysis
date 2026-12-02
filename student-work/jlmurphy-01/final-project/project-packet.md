@@ -39,7 +39,7 @@ This domain ontology represents the Dynamic Target process’s six steps (Find, 
 
 # 4. Modeling Documentation
 
-Explain the most important:
+The most important:
 
 ## Classes:
 * **Target, Dynamic Target, Engaged Target classes** - These defined classes are tied to specific necessary criteria that define when a material entity is designated a Dynamic Target or an Engaged Target. Analyst often use Target, Dynamic Target, and Engaged Target synonymously with the material entity they are concerned with. Extending the defined class Target allows for conceptual-based queries that will feel more natural to the analyst versus asking about a Target Role. Or having them manually track or reconstruct the complex relationships that describe these states.

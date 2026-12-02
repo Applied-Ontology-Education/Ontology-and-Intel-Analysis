@@ -87,4 +87,12 @@ Explain the most important:
 ## Limitations:
 * Temporal Intervals are not modeled to support when reattack recommendation creates new instance of a process.
 * There is a gap between analyst claims and reality. The ontology captures what they analyst believes to be true based on the information available but these beliefs may not always represent reality due to various factors, like the lack of reporting or lack of fidelity of reporting.
-* The ontology references temporal intervals (dwell time and engagement timelines) these are inputs into the target vulnerability window, which is a calculates the time overlap of these two intervals. However, OWL cannot perform these calculations. These calculations are not implemented through
+* The ontology references temporal intervals (dwell time and engagement timelines) these are inputs into the target vulnerability window, which is a calculates the time overlap of these two intervals. However, OWL cannot perform these calculations. These calculations are not implemented through SHACL rules.
+* The ontology right now is restricted to a single kinetic weapon scenario. But it is more realistic that there will be several weapons per engagement. And it does not model non-kinetic engagements.
+* The ontology uses strict “precedes” sequencing. This is a strict doctrinal implementation and limits flexibility in the whole of the process. In reality, the F2T2EA is not always a linear process. Sometimes steps are skipped and/or truncated in the interest of operational benefit versus risk.
+* The ontology is restricted to a single kinetic weapon scenario.
+
+## Further Development
+* The whole of the ontology needs (processes, role realization, etc.) to temporal states.
+* Similar to the previous comment, state changes need to be tied to temporal intervals. This would allow for reversal of target states. Right now once a role or state is gained, it will stay realized in the material entity.
+* The Information Content Entity classes should be extended to capture the different types of sensor outputs, analyst assessment confidences (bringing it in line with Intelligence Community Directive issuances), and other related information.

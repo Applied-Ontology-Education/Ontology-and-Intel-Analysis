@@ -1,0 +1,127 @@
+flowchart LR
+    V1["Vessel 1"]
+    V2["Vessel 2"]
+
+    IMO["IMO Number"]
+    NAME["Vessel Name"]
+    MMSI1["MMSI 1"]
+    MMSI2["MMSI 2"]
+
+    PF["Physical Flag"]
+    FDICE["Designative ICE"]
+    COUNTRY["Country"]
+
+    S1["Stasis 1"]
+    LOSS["Loss of GDC 1"]
+    GAIN["Gain of GDC 1"]
+    S2["Stasis 2"]
+    NTR1["Temporal Region 1"]
+    NTR2["Temporal Region 2"]
+
+    A1["AIS Employment Process 1"]
+    A2["AIS Employment Process 2"]
+    TI1["Temporal Instant 1"]
+    TI2["Temporal Instant 2"]
+    GAP["AIS Gap"]
+    SITE1["Site 1"]
+    SITE2["Site 2"]
+
+    STS["STS Transfer Site"]
+    TRANS["Ship-to-Ship Transfer"]
+    PAYLOAD["Payload"]
+    STR["Temporal Region of Transfer"]
+
+    CW["CCO: Watercraft"]
+    CI["CCO: Code Identifier"]
+    DICE["CCO: Designative ICE"]
+    IBA["CCO: Information Bearing Artifact"]
+    GOV["CCO: Government of a Country"]
+    GDC["CCO: Stasis of GDC"]
+    LG["CCO: Loss of GDC"]
+    GG["CCO: Gain of GDC"]
+    AE["CCO: Act of Artifact Employment"]
+    SITE["BFO: Site"]
+    TR["BFO: Temporal Region"]
+    CP["CCO: Payload"]
+    ACT["New: Act of Ship-to-Ship Transfer"]
+    CARGO["CCO: Act of Cargo Transportation"]
+
+    V1 -->|is_a| CW
+    V2 -->|is_a| CW
+    IMO -->|is_a| CI
+    MMSI1 -->|is_a| CI
+    MMSI2 -->|is_a| CI
+    NAME -->|is_a| DICE
+    S1 -->|is_a| GDC
+    S2 -->|is_a| GDC
+    LOSS -->|is_a| LG
+    GAIN -->|is_a| GG
+    A1 -->|is_a| AE
+    A2 -->|is_a| AE
+    SITE1 -->|is_a| SITE
+    SITE2 -->|is_a| SITE
+    STS -->|is_a| SITE
+    PAYLOAD -->|is_a| CP
+    TRANS -->|is_a| ACT
+    TRANS -->|is_a| CARGO
+    GAP -->|is_a| TR
+    NTR1 -->|is_a| TR
+    NTR2 -->|is_a| TR
+    STR -->|is_a| TR
+    PF -->|is_a| IBA
+    FDICE -->|is_a| DICE
+    COUNTRY -->|is_a| GOV
+
+    V1 -->|designated_by| IMO
+    V1 -->|designated_by| NAME
+    V1 -->|designated_by| MMSI1
+    V1 -->|designated_by| MMSI2
+
+    V1 -->|location_of| PF
+    PF -->|is_carrier_of| FDICE
+    FDICE -->|designates| COUNTRY
+
+    MMSI1 -->|participates_in| S1
+    MMSI1 -->|participates_in| LOSS
+    MMSI2 -->|participates_in| GAIN
+    MMSI2 -->|participates_in| S2
+
+    S1 -->|precedes| LOSS
+    LOSS -->|precedes| GAIN
+    GAIN -->|precedes| S2
+
+    S1 -->|occupies_temporal_region| NTR1
+    S2 -->|occupies_temporal_region| NTR2
+
+    V1 -->|participates_in| A1
+    V1 -->|participates_in| A2
+    A1 -->|occurs_at| SITE1
+    A2 -->|occurs_at| SITE2
+    A1 -->|process_has_last_instant| TI1
+    A2 -->|process_has_first_instant| TI2
+    A1 -->|precedes| A2
+    TI1 -->|first_instant_of| GAP
+    GAP -->|has_last_instant| TI2
+
+    V1 -->|located_in| STS
+    V2 -->|located_in| STS
+    V1 -->|participates_in| TRANS
+    V2 -->|participates_in| TRANS
+    PAYLOAD -->|participates_in| TRANS
+    TRANS -->|occurs_at| STS
+    TRANS -->|occupies_temporal_region| STR
+
+    subgraph LEGEND["Legend"]
+        direction LR
+        LC["Class"]
+        LI["Instance"]
+    end
+
+    classDef cco fill:#FFA940,stroke:#9A6A20,color:#000,stroke-width:1px
+    classDef instance fill:#B5A5D5,stroke:#75639B,color:#000,stroke-width:1px
+
+    class CW,CI,DICE,IBA,GOV,GDC,LG,GG,AE,SITE,TR,CP,ACT,CARGO,LC cco
+    class V1,V2,IMO,NAME,MMSI1,MMSI2,PF,FDICE,COUNTRY,S1,S2,LOSS,GAIN,NTR1,NTR2,A1,A2,TI1,TI2,GAP,SITE1,SITE2,STS,TRANS,PAYLOAD,STR,LI instance
+
+    linkStyle default stroke:#B5A5D5,stroke-width:2px
+    linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24 stroke:#FFA940,stroke-width:2px

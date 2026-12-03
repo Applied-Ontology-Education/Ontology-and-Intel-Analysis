@@ -1,0 +1,72 @@
+flowchart LR
+subgraph Legend["Legend"]
+       LC["Classes"]
+       LI["Instances"]
+ end
+   V1["Vessel"] -- is_a --> WC["CCO: Watercraft"]
+   S1["Site 1"] -- is_a --> SITE["BFO: Site"]
+   S2["Site 2"] -- is_a --> SITE
+   AIS1["AIS Employment Process 1"] -- is_a --> AAE["CCO: Act of Artifact<br>Employment"]
+   AIS2["AIS Employment Process 2"] -- is_a --> AAE
+   T1["Temporal Instant 1"] -- is_a --> TI["BFO: Temporal<br>Instant"]
+   T2["Temporal Instant 2"] -- is_a --> TI
+   GAP["Gap"] -- is_a --> TR["BFO: Temporal<br>Region"]
+   V1 -- participates_in --> AIS1 & AIS2
+   AIS1 -- occurs_at --> S1
+   AIS2 -- occurs_at --> S2
+   AIS1 -- process_has_last_instant --> T1
+   AIS2 -- process_has_first_instant --> T2
+   T1 -- first_instant_of --> GAP
+   GAP -- has_last_instant --> T2
+   AIS1 -- precedes --> AIS2
+   S1 ~~~ V1
+   V1 ~~~ S2
+   WC ~~~ SITE
+   SITE ~~~ AAE
+   AAE ~~~ TI
+   TI ~~~ TR
+   AIS1 ~~~ AIS2
+   T1 ~~~ T2
+
+
+    LC:::classNode
+    LI:::instanceNode
+    V1:::instanceNode
+    WC:::classNode
+    S1:::instanceNode
+    SITE:::classNode
+    S2:::instanceNode
+    AIS1:::instanceNode
+    AAE:::classNode
+    AIS2:::instanceNode
+    T1:::instanceNode
+    TI:::classNode
+    T2:::instanceNode
+    GAP:::instanceNode
+    TR:::classNode
+   classDef classNode fill:#FFB347,stroke:#555,stroke-width:2px,color:#111
+   classDef instanceNode fill:#B5A6D6,stroke:#555,stroke-width:2px,color:#111
+   linkStyle 0 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 1 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 2 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 3 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 4 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 5 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 6 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 7 stroke:#FFB347,stroke-width:2px,fill:none
+   linkStyle 8 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 9 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 10 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 11 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 12 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 13 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 14 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 15 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 16 stroke:#B5A6D6,stroke-width:1.5px,fill:none
+   linkStyle 17 stroke:transparent,stroke-width:0px,fill:none
+   linkStyle 18 stroke:transparent,stroke-width:0px,fill:none
+   linkStyle 19 stroke:transparent,stroke-width:0px,fill:none
+   linkStyle 20 stroke:transparent,stroke-width:0px,fill:none
+   linkStyle 21 stroke:transparent,stroke-width:0px,fill:none
+   linkStyle 22 stroke:transparent,stroke-width:0px,fill:none
+   linkStyle 23 stroke:transparent,stroke-width:0px,fill:none

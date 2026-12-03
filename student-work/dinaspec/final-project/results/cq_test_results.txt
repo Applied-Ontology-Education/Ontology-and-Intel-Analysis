@@ -1,0 +1,96 @@
+======================================================================
+MARITIME SANCTIONS EVASION — COMPETENCY QUESTION TESTS
+======================================================================
+Loaded 225 triples from maritime-sanctions-evasion-scenario.ttl
+
+----------------------------------------------------------------------
+CQ1: Which vessels participated in a ship-to-ship transfer?
+(cq1_sparql.rq)
+----------------------------------------------------------------------
+  4 vessel(s) matched:
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+
+  • Vessel2  (Vessel 2 (STS counterparty))
+
+  • Vessel3  (Vessel 3 (clean))
+
+  • Vessel4  (Vessel 4 (clean))
+
+----------------------------------------------------------------------
+CQ2: Which vessels had an AIS gap longer than 48 hours?
+(cq2_sparql.rq)
+----------------------------------------------------------------------
+  2 vessel(s) matched:
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+      gapStartTime: 2026-01-11T06:00:00
+      gapEndTime: 2026-01-14T18:00:00
+
+  • Vessel5  (Vessel 5 (gap only))
+      gapStartTime: 2026-03-01T00:00:00
+      gapEndTime: 2026-03-06T00:00:00
+
+----------------------------------------------------------------------
+CQ3: Which vessels had an AIS gap within 72h of an identity/flag change?
+(cq3_sparql.rq)
+----------------------------------------------------------------------
+  2 vessel(s) matched:
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+      changeTime: 2026-01-10T00:00:00
+      gapStartTime: 2026-01-11T06:00:00
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+      changeTime: 2026-01-10T06:00:00
+      gapStartTime: 2026-01-11T06:00:00
+
+----------------------------------------------------------------------
+CQ4: Which vessels did an STS transfer during their own AIS gap?
+(cq4_sparql.rq)
+----------------------------------------------------------------------
+  1 vessel(s) matched:
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+      transferStart: 2026-01-12T10:00:00
+      transferEnd: 2026-01-12T13:00:00
+      gapStartTime: 2026-01-11T06:00:00
+      gapEndTime: 2026-01-14T18:00:00
+
+----------------------------------------------------------------------
+CQ5: Which vessels show the full sequence within a 7-day window?
+(cq5_sparql.rq)
+----------------------------------------------------------------------
+  2 vessel(s) matched:
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+      changeTime: 2026-01-10T00:00:00
+      gapStartTime: 2026-01-11T06:00:00
+      gapEndTime: 2026-01-14T18:00:00
+      transferStart: 2026-01-12T10:00:00
+      transferEnd: 2026-01-12T13:00:00
+
+  • Vessel1  (Vessel 1 (suspicious))
+      identifiers: IMO Number 1234567, Ocean Star, MMSI 123456789 (old), MMSI 987654321 (new)
+      flag:        Government of Liberia, Government of Panama
+      changeTime: 2026-01-10T06:00:00
+      gapStartTime: 2026-01-11T06:00:00
+      gapEndTime: 2026-01-14T18:00:00
+      transferStart: 2026-01-12T10:00:00
+      transferEnd: 2026-01-12T13:00:00
+
+======================================================================
+COMPETENCY QUESTION TESTS COMPLETE
+======================================================================

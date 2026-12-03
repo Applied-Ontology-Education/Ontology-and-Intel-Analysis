@@ -1,0 +1,62 @@
+# CQ3: Which vessels experienced an AIS gap within a specified period
+# (72 hours here) after changing their flag and/or name?
+#
+# See cq2 for why this adds the threshold duration to the change time and
+# compares dateTimes, rather than comparing a subtracted duration.
+
+PREFIX : <https://example.org/maritime-sanctions-evasion/scenario#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?vessel
+       (SAMPLE(?vesselLabel) AS ?vesselName)
+       (GROUP_CONCAT(DISTINCT ?il; separator=", ") AS ?identifiers)
+       (GROUP_CONCAT(DISTINCT ?fl; separator=", ") AS ?flag)
+       ?changeTime ?gapStartTime
+WHERE {
+  ?vessel rdfs:label ?vesselLabel .
+
+  {
+    ?vessel cco:ont00001879 ?identifier .
+    ?identifier bfo:0000056 ?change .
+    ?change a cco:ont00000542 .
+  }
+  UNION
+  {
+    ?vessel bfo:0000124 ?flag_ .
+    ?flag_ bfo:0000056 ?change .
+    ?change a cco:ont00000357 .
+  }
+
+  ?change bfo:0000199 ?changeRegion .
+  ?changeRegion cco:ont00001904 ?changeMeasurement .
+  ?changeRecord bfo:0000101 ?changeMeasurement ;
+                cco:ont00001771 ?changeTime .
+
+  ?vessel bfo:0000056 ?emp1 .
+  ?emp1 cco:ont00002081 ?gapStart .
+  ?gapStart cco:ont00001904 ?gapStartMeasurement .
+  ?gapStartRecord bfo:0000101 ?gapStartMeasurement ;
+                  cco:ont00001771 ?gapStartTime .
+
+  BIND(?changeTime + "P3D"^^xsd:duration AS ?deadline)
+  FILTER (?gapStartTime > ?changeTime)
+  FILTER (?gapStartTime <= ?deadline)
+
+  OPTIONAL {
+    ?vessel cco:ont00001879 ?ident .
+    ?ident rdfs:label ?identLabel .
+  }
+  OPTIONAL {
+    ?vessel bfo:0000124 ?physFlag .
+    ?physFlag bfo:0000101 ?flagICE .
+    ?flagICE cco:ont00001916 ?flagCountry .
+    ?flagCountry rdfs:label ?flagLabel .
+  }
+  BIND(COALESCE(?identLabel, "") AS ?il)
+  BIND(COALESCE(?flagLabel, "") AS ?fl)
+}
+GROUP BY ?vessel ?changeTime ?gapStartTime
+ORDER BY ?vessel

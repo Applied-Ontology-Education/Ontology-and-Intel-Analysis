@@ -1,0 +1,35 @@
+flowchart BT
+subgraph LEGEND["Legend"]
+   direction LR
+       LC["Class"]
+       LI["Instance"]
+ end
+   V1["Vessel 1"] -- is_a --> CW["CCO: Watercraft"]
+   V1 -- location_of --> PF1["Physical Flag 1"]
+   PF1 -- is_a --> CIBA["CCO: Information<br>Bearing Artifact"]
+   PF1 -- is_carrier_of --> ICE1["Designative ICE 1"]
+   ICE1 -- is_a --> CDICE["CCO: Designative ICE"]
+   ICE1 -- designates --> C1["Country 1"]
+   C1 -- is_a --> CGC["CCO: Government<br>of a Country"]
+
+
+    CW:::cco
+    CIBA:::cco
+    CDICE:::cco
+    CGC:::cco
+    V1:::instance
+    PF1:::instance
+    ICE1:::instance
+    C1:::instance
+    LC:::cco
+    LI:::instance
+   classDef cco fill:#FFA940,stroke:#9A6A20,color:#000,stroke-width:1px
+   classDef instance fill:#B5A5D5,stroke:#75639B,color:#000,stroke-width:1px
+   linkStyle 0 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 1 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 2 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 3 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 4 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 5 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 6 stroke:#FFA940,stroke-width:2px,fill:none
+

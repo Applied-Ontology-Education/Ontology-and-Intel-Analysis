@@ -1,0 +1,58 @@
+flowchart LR
+   V1["Vessel 1"]
+   V2["Vessel 2"]
+   P["Payload"]
+
+
+   STS["STS Transfer Site"]
+   TRANS["Ship-to-Ship Transfer"]
+   TR["Temporal Region of Transfer"]
+
+
+   CW["CCO: Watercraft"]
+   CP["CCO: Payload"]
+   ACT["New: Act of Ship-to-Ship Transfer"]
+   SITE["BFO: Site"]
+   BTR["BFO: Temporal Region"]
+
+
+   V1 -->|is_a| CW
+   V2 -->|is_a| CW
+   P -->|is_a| CP
+   STS -->|is_a| SITE
+   TRANS -->|is_a| ACT
+   TR -->|is_a| BTR
+
+
+   V1 -->|located_in| STS
+   V2 -->|located_in| STS
+
+
+   V1 -->|participates_in| TRANS
+   V2 -->|participates_in| TRANS
+   P -->|participates_in| TRANS
+
+
+   TRANS -->|occurs_at| STS
+   TRANS -->|occupies_temporal_region| TR
+
+
+   subgraph LEGEND["Legend"]
+       direction TB
+       LC["Class"]
+       LI["Instance"]
+   end
+
+
+   classDef cco fill:#FFA940,stroke:#9A6A20,color:#000,stroke-width:1px
+   classDef instance fill:#B5A5D5,stroke:#75639B,color:#000,stroke-width:1px
+
+
+   class CW,CP,ACT,SITE,BTR,LC cco
+   class V1,V2,P,STS,TRANS,TR,LI instance
+
+
+   linkStyle 0,1,2,3,4,5 stroke:#FFA940,stroke-width:2px
+   linkStyle 6,7,8,9,10,11,12 stroke:#B5A5D5,stroke-width:2px
+
+

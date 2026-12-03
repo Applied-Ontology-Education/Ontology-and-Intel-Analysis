@@ -1,0 +1,305 @@
+@prefix : <https://example.org/maritime-sanctions-evasion/scenario#> .
+@prefix classes: <https://example.org/maritime-sanctions-evasion#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+
+<https://example.org/maritime-sanctions-evasion/scenario>
+    a owl:Ontology ;
+    rdfs:label "Hypothetical Maritime Sanctions Evasion Scenario" ;
+    owl:imports <https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged> ;
+    owl:imports <https://example.org/maritime-sanctions-evasion> .
+
+#################################################################
+#  VESSEL 1 — the suspicious vessel.
+#  Timeline: identity change (MMSI + flag) on 2026-01-10, AIS gap
+#  2026-01-11 06:00 -> 2026-01-14 18:00 (84h, starts 30h after the
+#  identity change), STS transfer with Vessel 2 on 2026-01-12
+#  (inside the AIS gap). This vessel is built to satisfy CQ1-CQ5.
+#################################################################
+
+:Vessel1 a cco:ont00000440 ; rdfs:label "Vessel 1 (suspicious)" .
+:Vessel2 a cco:ont00000440 ; rdfs:label "Vessel 2 (STS counterparty)" .
+
+:IMO_Number_1 a cco:ont00000077 ; rdfs:label "IMO Number 1234567" .
+:Vessel_Name_1 a cco:ont00000686 ; rdfs:label "Ocean Star" .
+:Vessel1 cco:ont00001879 :IMO_Number_1 , :Vessel_Name_1 .
+
+# --- Identity change: MMSI (Stasis / Loss / Gain of GDC) ---
+# Per the course Mermaid diagrams: the IDENTIFIER (a GDC) is the
+# participant in the Stasis/Loss/Gain processes, not the vessel.
+# participates_in's domain explicitly permits GDCs (confirmed against
+# the real merged CCO file), so this is a correct use of the relation.
+
+:MMSI_1 a cco:ont00000077 ; rdfs:label "MMSI 123456789 (old)" .
+:MMSI_2 a cco:ont00000077 ; rdfs:label "MMSI 987654321 (new)" .
+:Vessel1 cco:ont00001879 :MMSI_1 , :MMSI_2 .
+
+:Identity_Change_Region_1
+    a bfo:0000038 ;
+    rdfs:label "Temporal region of the 2026-01-10 identity change" .
+
+:Identity_Change_Record_1
+    a cco:ont00000253 ;
+    rdfs:label "Record of identity change timestamp" ;
+    bfo:0000101 :Identity_Change_Measurement_1 ;
+    cco:ont00001771 "2026-01-10T00:00:00"^^xsd:dateTime .
+
+:Identity_Change_Measurement_1
+    a cco:ont00001163 ;
+    rdfs:label "Measurement of identity change time" .
+
+:Identity_Change_Region_1 cco:ont00001904 :Identity_Change_Measurement_1 .
+
+:Stasis_1
+    a cco:ont00000335 ;
+    rdfs:label "Stasis of MMSI 123456789" .
+
+:Stasis_2
+    a cco:ont00000335 ;
+    rdfs:label "Stasis of MMSI 987654321" .
+
+:Loss_of_GDC_1
+    a cco:ont00000542 ;
+    rdfs:label "Loss of MMSI 123456789" ;
+    bfo:0000199 :Identity_Change_Region_1 .
+
+:Gain_of_GDC_1
+    a cco:ont00000013 ;
+    rdfs:label "Gain of MMSI 987654321" ;
+    bfo:0000199 :Identity_Change_Region_1 .
+
+:MMSI_1 bfo:0000056 :Stasis_1 , :Loss_of_GDC_1 .
+:MMSI_2 bfo:0000056 :Gain_of_GDC_1 , :Stasis_2 .
+
+:Loss_of_GDC_1
+    cco:ont00001888 :Stasis_1 ;        # disrupts
+    bfo:0000063 :Gain_of_GDC_1 .       # precedes (discrete, non-overlapping events)
+
+:Gain_of_GDC_1
+    cco:ont00001933 :Stasis_2 .        # process_starts
+
+# --- Identity change: Flag ---
+
+:Physical_Flag_1 a cco:ont00000798 ; rdfs:label "Physical Flag 1 (Liberia)" .
+:Physical_Flag_2 a cco:ont00000798 ; rdfs:label "Physical Flag 2 (Panama)" .
+:Vessel1 bfo:0000124 :Physical_Flag_1 , :Physical_Flag_2 .
+
+:Flag_Designation_1 a cco:ont00000686 ; rdfs:label "Liberia Flag Designation" .
+:Flag_Designation_2 a cco:ont00000686 ; rdfs:label "Panama Flag Designation" .
+:Physical_Flag_1 bfo:0000101 :Flag_Designation_1 .
+:Physical_Flag_2 bfo:0000101 :Flag_Designation_2 .
+
+:Government_of_Liberia a cco:ont00000532 ; rdfs:label "Government of Liberia" .
+:Government_of_Panama a cco:ont00000532 ; rdfs:label "Government of Panama" .
+:Flag_Designation_1 cco:ont00001916 :Government_of_Liberia .
+:Flag_Designation_2 cco:ont00001916 :Government_of_Panama .
+
+:Crew_Member_1 a cco:ont00001017 ; rdfs:label "Crew Member (flag detail)" .
+
+:Flag_Change_Region_1
+    a bfo:0000038 ;
+    rdfs:label "Temporal region of the 2026-01-10 flag change" .
+
+:Flag_Change_Record_1
+    a cco:ont00000253 ;
+    rdfs:label "Record of flag change timestamp" ;
+    bfo:0000101 :Flag_Change_Measurement_1 ;
+    cco:ont00001771 "2026-01-10T06:00:00"^^xsd:dateTime .
+
+:Flag_Change_Measurement_1
+    a cco:ont00001163 ;
+    rdfs:label "Measurement of flag change time" .
+
+:Flag_Change_Region_1 cco:ont00001904 :Flag_Change_Measurement_1 .
+
+:Flag_1_Lowered
+    a cco:ont00000357 ;
+    rdfs:label "Flag 1 Lowered" ;
+    bfo:0000063 :Flag_2_Raised ;
+    bfo:0000199 :Flag_Change_Region_1 ;
+    cco:ont00001833 :Crew_Member_1 .   # has_agent
+
+:Flag_2_Raised
+    a cco:ont00000357 ;
+    rdfs:label "Flag 2 Raised" ;
+    cco:ont00001833 :Crew_Member_1 .
+
+:Physical_Flag_1 bfo:0000056 :Flag_1_Lowered .
+:Physical_Flag_2 bfo:0000056 :Flag_2_Raised .
+
+# --- AIS gap: 2026-01-11T06:00 -> 2026-01-14T18:00 (84 hours) ---
+
+:AIS_Employment_1 a cco:ont00000566 ; rdfs:label "AIS Employment Process 1 (Vessel 1, before gap)" .
+:AIS_Employment_2 a cco:ont00000566 ; rdfs:label "AIS Employment Process 2 (Vessel 1, after gap)" .
+:Vessel1 bfo:0000056 :AIS_Employment_1 , :AIS_Employment_2 .
+
+:AIS_Site_1 a bfo:0000029 ; rdfs:label "AIS Site 1" .
+:AIS_Site_2 a bfo:0000029 ; rdfs:label "AIS Site 2" .
+:AIS_Employment_1 cco:ont00001918 :AIS_Site_1 .
+:AIS_Employment_2 cco:ont00001918 :AIS_Site_2 .
+
+:AIS_Gap_Start a bfo:0000203 ; rdfs:label "AIS Gap Start (Vessel 1)" .
+:AIS_Gap_End a bfo:0000203 ; rdfs:label "AIS Gap End (Vessel 1)" .
+
+:AIS_Gap_Start_Measurement a cco:ont00001163 ; rdfs:label "Measurement of AIS Gap Start (Vessel 1)" .
+:AIS_Gap_End_Measurement a cco:ont00001163 ; rdfs:label "Measurement of AIS Gap End (Vessel 1)" .
+
+:AIS_Gap_Start_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :AIS_Gap_Start_Measurement ;
+    cco:ont00001771 "2026-01-11T06:00:00"^^xsd:dateTime .
+
+:AIS_Gap_End_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :AIS_Gap_End_Measurement ;
+    cco:ont00001771 "2026-01-14T18:00:00"^^xsd:dateTime .
+
+:AIS_Gap_Start cco:ont00001904 :AIS_Gap_Start_Measurement .
+:AIS_Gap_End cco:ont00001904 :AIS_Gap_End_Measurement .
+
+:AIS_Employment_1 cco:ont00002081 :AIS_Gap_Start .
+:AIS_Employment_2 cco:ont00002080 :AIS_Gap_End .
+
+:AIS_Gap a bfo:0000008 ; rdfs:label "AIS Gap (Vessel 1)" .
+:AIS_Gap_Start bfo:0000221 :AIS_Gap .
+:AIS_Gap bfo:0000224 :AIS_Gap_End .
+
+:AIS_Employment_1 bfo:0000063 :AIS_Employment_2 .
+
+# --- Ship-to-ship transfer: 2026-01-12T10:00 -> 13:00 (inside the gap) ---
+
+:STS_Transfer_1 a classes:Act_of_Ship_to_Ship_Transfer ; rdfs:label "Ship-to-Ship Transfer 1 (Vessel 1 + Vessel 2)" .
+:Cargo_1 a cco:ont00000556 ; rdfs:label "Cargo 1" .
+
+:STS_Transfer_1_Start a bfo:0000203 ; rdfs:label "STS Transfer 1 Start" .
+:STS_Transfer_1_End a bfo:0000203 ; rdfs:label "STS Transfer 1 End" .
+
+:STS_Transfer_1_Start_Measurement a cco:ont00001163 ; rdfs:label "Measurement of STS Transfer 1 Start" .
+:STS_Transfer_1_End_Measurement a cco:ont00001163 ; rdfs:label "Measurement of STS Transfer 1 End" .
+
+:STS_Transfer_1_Start_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :STS_Transfer_1_Start_Measurement ;
+    cco:ont00001771 "2026-01-12T10:00:00"^^xsd:dateTime .
+
+:STS_Transfer_1_End_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :STS_Transfer_1_End_Measurement ;
+    cco:ont00001771 "2026-01-12T13:00:00"^^xsd:dateTime .
+
+:STS_Transfer_1_Start cco:ont00001904 :STS_Transfer_1_Start_Measurement .
+:STS_Transfer_1_End cco:ont00001904 :STS_Transfer_1_End_Measurement .
+
+:STS_Transfer_Time_1
+    a bfo:0000008 ;
+    rdfs:label "STS Transfer 1 Temporal Region" ;
+    bfo:0000221 :STS_Transfer_1_Start ;
+    bfo:0000224 :STS_Transfer_1_End .
+
+:STS_Transfer_1 bfo:0000199 :STS_Transfer_Time_1 .
+
+:Vessel1 bfo:0000056 :STS_Transfer_1 .
+:Vessel2 bfo:0000056 :STS_Transfer_1 .
+:Cargo_1 bfo:0000056 :STS_Transfer_1 .
+
+:STS_Transfer_Site_1 a bfo:0000029 ; rdfs:label "STS Transfer Site 1" .
+:STS_Transfer_1 cco:ont00001918 :STS_Transfer_Site_1 .
+
+:AIS_Employment_1 bfo:0000063 :STS_Transfer_1 .
+:STS_Transfer_1 bfo:0000063 :AIS_Employment_2 .
+
+#################################################################
+#  VESSEL 3 / VESSEL 4 — clean control pair.
+#  An ordinary ship-to-ship transfer with no identity change and no
+#  AIS gap. Exists so CQ1 returns them (they DID do an STS transfer)
+#  while CQ3/CQ4/CQ5 correctly exclude them.
+#################################################################
+
+:Vessel3 a cco:ont00000440 ; rdfs:label "Vessel 3 (clean)" .
+:Vessel4 a cco:ont00000440 ; rdfs:label "Vessel 4 (clean)" .
+
+:STS_Transfer_2 a classes:Act_of_Ship_to_Ship_Transfer ; rdfs:label "Ship-to-Ship Transfer 2 (Vessel 3 + Vessel 4, routine)" .
+:Cargo_2 a cco:ont00000556 ; rdfs:label "Cargo 2" .
+
+:STS_Transfer_2_Start a bfo:0000203 ; rdfs:label "STS Transfer 2 Start" .
+:STS_Transfer_2_End a bfo:0000203 ; rdfs:label "STS Transfer 2 End" .
+
+:STS_Transfer_2_Start_Measurement a cco:ont00001163 ; rdfs:label "Measurement of STS Transfer 2 Start" .
+:STS_Transfer_2_End_Measurement a cco:ont00001163 ; rdfs:label "Measurement of STS Transfer 2 End" .
+
+:STS_Transfer_2_Start_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :STS_Transfer_2_Start_Measurement ;
+    cco:ont00001771 "2026-02-01T09:00:00"^^xsd:dateTime .
+
+:STS_Transfer_2_End_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :STS_Transfer_2_End_Measurement ;
+    cco:ont00001771 "2026-02-01T11:00:00"^^xsd:dateTime .
+
+:STS_Transfer_2_Start cco:ont00001904 :STS_Transfer_2_Start_Measurement .
+:STS_Transfer_2_End cco:ont00001904 :STS_Transfer_2_End_Measurement .
+
+:STS_Transfer_Time_2
+    a bfo:0000008 ;
+    rdfs:label "STS Transfer 2 Temporal Region" ;
+    bfo:0000221 :STS_Transfer_2_Start ;
+    bfo:0000224 :STS_Transfer_2_End .
+
+:STS_Transfer_2 bfo:0000199 :STS_Transfer_Time_2 .
+
+:Vessel3 bfo:0000056 :STS_Transfer_2 .
+:Vessel4 bfo:0000056 :STS_Transfer_2 .
+:Cargo_2 bfo:0000056 :STS_Transfer_2 .
+
+:STS_Transfer_Site_2 a bfo:0000029 ; rdfs:label "STS Transfer Site 2" .
+:STS_Transfer_2 cco:ont00001918 :STS_Transfer_Site_2 .
+
+#################################################################
+#  VESSEL 5 — AIS gap only, no identity change and no STS transfer.
+#  Exists so CQ2 returns it (the gap IS long enough) while CQ3/CQ4/CQ5
+#  correctly exclude it (nothing else happened around the gap).
+#################################################################
+
+:Vessel5 a cco:ont00000440 ; rdfs:label "Vessel 5 (gap only)" .
+
+:AIS_Employment_3 a cco:ont00000566 ; rdfs:label "AIS Employment Process 3 (Vessel 5, before gap)" .
+:AIS_Employment_4 a cco:ont00000566 ; rdfs:label "AIS Employment Process 4 (Vessel 5, after gap)" .
+:Vessel5 bfo:0000056 :AIS_Employment_3 , :AIS_Employment_4 .
+
+:AIS_Site_3 a bfo:0000029 ; rdfs:label "AIS Site 3" .
+:AIS_Site_4 a bfo:0000029 ; rdfs:label "AIS Site 4" .
+:AIS_Employment_3 cco:ont00001918 :AIS_Site_3 .
+:AIS_Employment_4 cco:ont00001918 :AIS_Site_4 .
+
+:AIS_Gap_Start_2 a bfo:0000203 ; rdfs:label "AIS Gap Start (Vessel 5)" .
+:AIS_Gap_End_2 a bfo:0000203 ; rdfs:label "AIS Gap End (Vessel 5)" .
+
+:AIS_Gap_Start_2_Measurement a cco:ont00001163 ; rdfs:label "Measurement of AIS Gap Start (Vessel 5)" .
+:AIS_Gap_End_2_Measurement a cco:ont00001163 ; rdfs:label "Measurement of AIS Gap End (Vessel 5)" .
+
+:AIS_Gap_Start_2_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :AIS_Gap_Start_2_Measurement ;
+    cco:ont00001771 "2026-03-01T00:00:00"^^xsd:dateTime .
+
+:AIS_Gap_End_2_Record
+    a cco:ont00000253 ;
+    bfo:0000101 :AIS_Gap_End_2_Measurement ;
+    cco:ont00001771 "2026-03-06T00:00:00"^^xsd:dateTime .
+
+:AIS_Gap_Start_2 cco:ont00001904 :AIS_Gap_Start_2_Measurement .
+:AIS_Gap_End_2 cco:ont00001904 :AIS_Gap_End_2_Measurement .
+
+:AIS_Employment_3 cco:ont00002081 :AIS_Gap_Start_2 .
+:AIS_Employment_4 cco:ont00002080 :AIS_Gap_End_2 .
+
+:AIS_Gap_2 a bfo:0000008 ; rdfs:label "AIS Gap (Vessel 5)" .
+:AIS_Gap_Start_2 bfo:0000221 :AIS_Gap_2 .
+:AIS_Gap_2 bfo:0000224 :AIS_Gap_End_2 .
+
+:AIS_Employment_3 bfo:0000063 :AIS_Employment_4 .

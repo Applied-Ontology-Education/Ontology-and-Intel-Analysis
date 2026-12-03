@@ -1,0 +1,64 @@
+flowchart LR
+subgraph LEGEND["Legend"]
+   direction LR
+       LC["Class"]
+       LI["Instance"]
+ end
+   V1["Vessel 1"] -- is_a --> CW["CCO: Watercraft"]
+   N1["Name 1"] -- is_a --> CI["CCO: Code Identifier"]
+   N2["Name 2"] -- is_a --> CI
+   G1["Gain of GDC 1"] -- is_a --> GG["CCO: Gain of GDC"]
+   L1["Loss of GDC 1"] -- is_a --> LG["CCO: Loss of GDC"]
+   S1["Stasis 1"] -- is_a --> SG["CCO: Stasis of GDC"]
+   S2["Stasis 2"] -- is_a --> SG
+   TR1["Temporal Region 1"] -- is_a --> BTR["BFO: Temporal Region"]
+   TR2["Temporal Region 2"] -- is_a --> BTR
+   V1 -- designated_by --> N1 & N2
+   N1 -- participates_in --> L1 & S1
+   N2 -- participates_in --> G1 & S2
+   S1 -- precedes --> L1
+   L1 -- precedes --> G1
+   G1 -- precedes --> S2
+   S1 -- occupies_temporal_region --> TR1
+   S2 -- occupies_temporal_region --> TR2
+
+
+    LC:::cco
+    LI:::instance
+    V1:::instance
+    CW:::cco
+    N1:::instance
+    CI:::cco
+    N2:::instance
+    G1:::instance
+    GG:::cco
+    L1:::instance
+    LG:::cco
+    S1:::instance
+    SG:::cco
+    S2:::instance
+    TR1:::instance
+    BTR:::cco
+    TR2:::instance
+   classDef cco fill:#FFA940,stroke:#9A6A20,color:#000,stroke-width:1px
+   classDef instance fill:#B5A5D5,stroke:#75639B,color:#000,stroke-width:1px
+   linkStyle 0 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 1 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 2 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 3 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 4 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 5 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 6 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 7 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 8 stroke:#FFA940,stroke-width:2px,fill:none
+   linkStyle 9 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 10 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 11 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 12 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 13 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 14 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 15 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 16 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 17 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 18 stroke:#B5A5D5,stroke-width:2px,fill:none
+   linkStyle 19 stroke:#B5A5D5,stroke-width:2px,fill:none

@@ -1,11 +1,6 @@
 # CQ2: Which vessels had an AIS transmission gap longer than a specified
-# duration? Threshold here: 48 hours.
-#
-# Implementation note: rdflib's SPARQL engine computes dateTime - dateTime
-# as xsd:duration, and xsd:duration has no defined total order, so
-# comparing it with < / > is unsupported and silently drops matching rows.
-# This query instead adds the threshold duration to the start time and
-# compares two dateTimes directly, which rdflib supports correctly.
+# duration? Threshold used in query: 48 hours.
+
 
 PREFIX : <https://example.org/maritime-sanctions-evasion/scenario#>
 PREFIX cco: <https://www.commoncoreontologies.org/>
@@ -20,15 +15,15 @@ SELECT ?vessel
        ?gapStartTime ?gapEndTime
 WHERE {
   ?vessel a cco:ont00000440 ;
-          bfo:0000056 ?emp1 , ?emp2 ;
+          bfo:0000056 ?aisEmployment1 , ?aisEmployment2 ;
           rdfs:label ?vesselLabel .
 
-  ?emp1 cco:ont00002081 ?gapStart .
+  ?aisEmployment1 cco:ont00002081 ?gapStart .
   ?gapStart cco:ont00001904 ?gapStartMeasurement .
   ?gapStartRecord bfo:0000101 ?gapStartMeasurement ;
                   cco:ont00001771 ?gapStartTime .
 
-  ?emp2 cco:ont00002080 ?gapEnd .
+  ?aisEmployment2 cco:ont00002080 ?gapEnd .
   ?gapEnd cco:ont00001904 ?gapEndMeasurement .
   ?gapEndRecord bfo:0000101 ?gapEndMeasurement ;
                 cco:ont00001771 ?gapEndTime .

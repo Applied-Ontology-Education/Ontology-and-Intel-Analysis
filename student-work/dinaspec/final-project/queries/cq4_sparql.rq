@@ -27,11 +27,11 @@ WHERE {
   ?transferEndInst cco:ont00001904 ?teMeasurement .
   ?teRecord bfo:0000101 ?teMeasurement ; cco:ont00001771 ?transferEnd .
 
-  ?vessel bfo:0000056 ?emp1 , ?emp2 .
-  ?emp1 cco:ont00002081 ?gapStart .
+  ?vessel bfo:0000056 ?aisEmployment1 , ?aisEmployment2 .
+  ?aisEmployment1 cco:ont00002081 ?gapStart .
   ?gapStart cco:ont00001904 ?gsMeasurement .
   ?gsRecord bfo:0000101 ?gsMeasurement ; cco:ont00001771 ?gapStartTime .
-  ?emp2 cco:ont00002080 ?gapEnd .
+  ?aisEmployment2 cco:ont00002080 ?gapEnd .
   ?gapEnd cco:ont00001904 ?geMeasurement .
   ?geRecord bfo:0000101 ?geMeasurement ; cco:ont00001771 ?gapEndTime .
 

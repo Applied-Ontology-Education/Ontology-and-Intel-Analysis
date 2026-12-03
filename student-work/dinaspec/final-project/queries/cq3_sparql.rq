@@ -1,8 +1,6 @@
 # CQ3: Which vessels experienced an AIS gap within a specified period
 # (72 hours here) after changing their flag and/or name?
-#
-# See cq2 for why this adds the threshold duration to the change time and
-# compares dateTimes, rather than comparing a subtracted duration.
+
 
 PREFIX : <https://example.org/maritime-sanctions-evasion/scenario#>
 PREFIX cco: <https://www.commoncoreontologies.org/>
@@ -35,8 +33,8 @@ WHERE {
   ?changeRecord bfo:0000101 ?changeMeasurement ;
                 cco:ont00001771 ?changeTime .
 
-  ?vessel bfo:0000056 ?emp1 .
-  ?emp1 cco:ont00002081 ?gapStart .
+  ?vessel bfo:0000056 ?aisEmployment1 .
+  ?aisEmployment1 cco:ont00002081 ?gapStart .
   ?gapStart cco:ont00001904 ?gapStartMeasurement .
   ?gapStartRecord bfo:0000101 ?gapStartMeasurement ;
                   cco:ont00001771 ?gapStartTime .

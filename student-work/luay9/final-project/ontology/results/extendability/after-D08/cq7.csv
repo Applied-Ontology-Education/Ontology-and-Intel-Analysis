@@ -1,0 +1,3 @@
+mandateID,signal,firstDue,latestDue,asOf,latestStatus,document,locator
+M05 v1.1,past due,2026-03-15T00:00:00,2026-03-15T00:00:00,2026-04-02T00:00:00,open,"tracker note, 2 April 2026",Row M05 v1.1
+M06 v1.1,due date moved,2026-03-31T00:00:00,2026-04-30T00:00:00,2026-04-02T00:00:00,open,"tracker note, 2 April 2026",Row M06 v1.1

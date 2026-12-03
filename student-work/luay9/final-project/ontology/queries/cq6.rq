@@ -1,0 +1,19 @@
+# CQ6. For each mandate, which documents state it, where in them, and in
+# what exact words? (provenance to the line, v1.0)
+# A source excerpt is about the mandate and is a continuant part of a document.
+# Restrict to one mandate with: VALUES ?mandateID { "M06 v1.1" }
+PREFIX :     <https://github.com/luay9/meeting-mandate#>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mandateID ?document ?locator ?exactWords WHERE {
+  ?ex a :SourceExcerpt ;
+      cco:ont00001808 ?m ;                       # is about
+      :locator ?locator ;
+      :exactWords ?exactWords .
+  ?m a :Mandate .
+  ?doc obo:BFO_0000178 ?ex ; rdfs:label ?document .   # has continuant part
+  ?id cco:ont00001916 ?m ; rdfs:label ?mandateID .     # designates
+}
+ORDER BY ?mandateID ?document

@@ -1,0 +1,17 @@
+# SHACL failure test (v1.0): a mandate with an identifier but no source
+# excerpt, and a status report with no "as of" date and no evidence.
+# OWL is open-world: HermiT finds this consistent, because the missing facts
+# may simply be unknown. The SHACL shapes are closed-world checks on the
+# data we hold, so they must report violations.
+@prefix :    <https://github.com/luay9/meeting-mandate#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+cco:ont00001808 a owl:ObjectProperty .
+cco:ont00001916 a owl:ObjectProperty .
+:dueDate a owl:DatatypeProperty .
+:m99 a owl:NamedIndividual , :Mandate ; rdfs:label "mandate M99 (no source)"@en .
+:id_m99 a owl:NamedIndividual , :MandateIdentifier ; rdfs:label "M99 v1.0" ; cco:ont00001916 :m99 .
+:sr_m99 a owl:NamedIndividual , :MandateStatusReport ; rdfs:label "M99 report, undated"@en ;
+    cco:ont00001808 :m99 ; :dueDate "2026-05-01T00:00:00"^^xsd:dateTime .

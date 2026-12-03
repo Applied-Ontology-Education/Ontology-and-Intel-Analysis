@@ -8,6 +8,7 @@
 @prefix obo:  <http://purl.obolibrary.org/obo/> .
 @prefix cco:  <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
 #  Relation declarations (the same block in every file; see BUILD.md)
@@ -103,3 +104,53 @@ skos:scopeNote  a owl:AnnotationProperty .
 :work_m01_v1_1 a owl:NamedIndividual , cco:ont00000228 ; rdfs:label "narrow programme scope"@en .
 :work_m05_v1_1 a owl:NamedIndividual , cco:ont00000228 ; rdfs:label "assign roles and set KPIs"@en .
 :work_m06_v1_1 a owl:NamedIndividual , cco:ont00000228 ; rdfs:label "close operating model gaps and resubmit"@en .
+
+# v1.0 declarations (provenance and status)
+cco:ont00001808 a owl:ObjectProperty .   # is about
+:exactWords a owl:DatatypeProperty .
+:evidencedBy a owl:ObjectProperty .
+:hasStatus   a owl:ObjectProperty .
+:asOf        a owl:DatatypeProperty .
+:dueDate     a owl:DatatypeProperty .
+:locator     a owl:DatatypeProperty .
+
+#################################################################
+#  v1.0: where each re-issue is stated (CQ6), and the due dates the
+#  minutes set (CQ7). The minutes give no status, so the reports
+#  carry none: a missing fact is left missing, not filled in.
+#################################################################
+
+:minutes_4 obo:BFO_0000178 :ex_m01_v1_1 , :ex_m05_v1_1 , :ex_m06_v1_1 ,   # has continuant part
+                           :sr_m01_v1_1_a , :sr_m05_v1_1_a , :sr_m06_v1_1_a .
+
+:ex_m01_v1_1 a owl:NamedIndividual , :SourceExcerpt ;
+    rdfs:label "minutes 4, item 1"@en ;
+    :locator "Item 1" ;
+    :exactWords "The Chair directed the programme office to narrow the scope agreed under M01 v1.0 (M01 v1.1), due 31 March 2026."@en ;
+    cco:ont00001808 :m01_v1_1 .
+:ex_m05_v1_1 a owl:NamedIndividual , :SourceExcerpt ;
+    rdfs:label "minutes 4, item 2"@en ;
+    :locator "Item 2" ;
+    :exactWords "The Chair directed the programme office to complete the role assignments and set KPIs (M05 v1.1), due 15 March 2026."@en ;
+    cco:ont00001808 :m05_v1_1 .
+:ex_m06_v1_1 a owl:NamedIndividual , :SourceExcerpt ;
+    rdfs:label "minutes 4, item 3"@en ;
+    :locator "Item 3" ;
+    :exactWords "The Chair directed the operations lead to close the gaps in the operating model and resubmit it (M06 v1.1) by 31 March 2026."@en ;
+    cco:ont00001808 :m06_v1_1 .
+
+:sr_m01_v1_1_a a owl:NamedIndividual , :MandateStatusReport ;
+    rdfs:label "M01 v1.1 as of 2026-02-24"@en ;
+    cco:ont00001808 :m01_v1_1 ;
+    :asOf "2026-02-24T00:00:00"^^xsd:dateTime ; :dueDate "2026-03-31T00:00:00"^^xsd:dateTime ;
+    :evidencedBy :ex_m01_v1_1 .
+:sr_m05_v1_1_a a owl:NamedIndividual , :MandateStatusReport ;
+    rdfs:label "M05 v1.1 as of 2026-02-24"@en ;
+    cco:ont00001808 :m05_v1_1 ;
+    :asOf "2026-02-24T00:00:00"^^xsd:dateTime ; :dueDate "2026-03-15T00:00:00"^^xsd:dateTime ;
+    :evidencedBy :ex_m05_v1_1 .
+:sr_m06_v1_1_a a owl:NamedIndividual , :MandateStatusReport ;
+    rdfs:label "M06 v1.1 as of 2026-02-24"@en ;
+    cco:ont00001808 :m06_v1_1 ;
+    :asOf "2026-02-24T00:00:00"^^xsd:dateTime ; :dueDate "2026-03-31T00:00:00"^^xsd:dateTime ;
+    :evidencedBy :ex_m06_v1_1 .

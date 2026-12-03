@@ -5,13 +5,16 @@
 @prefix obo:  <http://purl.obolibrary.org/obo/> .
 @prefix cco:  <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 <https://github.com/luay9/meeting-mandate> a owl:Ontology ;
     dcterms:title "Meeting & Mandate ontology"@en ;
     dcterms:description "Design pattern for executive meetings, the mandates they produce, and the documents that carry them. Built on BFO and CCO (extracted module: cco-module.ttl); aligned to IAO by SKOS mappings only."@en ;
     dcterms:creator "Luay Assidmi" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.1" .
+    owl:versionIRI <https://github.com/luay9/meeting-mandate/1.0> ;
+    owl:versionInfo "1.0" ;
+    rdfs:comment "v1.0 (2026-12-03) adds provenance to the line (SourceExcerpt) and dated status reports (MandateStatusReport), and is checked by SHACL shapes (shapes.ttl) as well as HermiT."@en .
 
 #################################################################
 #  Relation declarations
@@ -34,6 +37,8 @@ cco:ont00001986 a owl:ObjectProperty .   # has output
 cco:ont00001816 a owl:ObjectProperty .   # is output of
 cco:ont00001942 a owl:ObjectProperty .   # prescribes
 cco:ont00001916 a owl:ObjectProperty .   # designates
+obo:BFO_0000176 a owl:ObjectProperty .   # continuant part of
+cco:ont00001808 a owl:ObjectProperty .   # is about
 
 # SKOS mapping properties stay annotations: the IAO alignment must never
 # reach the reasoner.
@@ -41,6 +46,8 @@ skos:exactMatch a owl:AnnotationProperty .
 skos:closeMatch a owl:AnnotationProperty .
 skos:prefLabel  a owl:AnnotationProperty .
 skos:definition a owl:AnnotationProperty .
+skos:inScheme   a owl:AnnotationProperty .
+skos:topConceptOf a owl:AnnotationProperty .
 
 #################################################################
 #  Classes
@@ -130,3 +137,94 @@ skos:definition a owl:AnnotationProperty .
           owl:onProperty cco:ont00001916 ;               # designates
           owl:someValuesFrom :Mandate ] ;
     skos:closeMatch obo:IAO_0020000 .                    # identifier
+
+#################################################################
+#  v1.0: provenance to the line, and dated status reports
+#################################################################
+
+# Source excerpt ⊑ Information Content Entity
+#   and (continuant part of some Document Content Entity)
+#   and (is about some Mandate)
+# One mandate, many excerpts: the same mandate is stated in the minutes and
+# restated in a letter, in different words and even in different languages.
+# That is why the excerpt is a separate entity and not the mandate itself.
+:SourceExcerpt a owl:Class ;
+    rdfs:label "source excerpt"@en ;
+    skos:prefLabel "source excerpt"@en , "مقتطف المصدر"@ar ;
+    skos:definition "An information content entity that is a located part of a document content entity, quoted verbatim, and is about a mandate. It is the evidence, in that document, for what the graph says about the mandate."@en ;
+    rdfs:comment "Addresses the v0.1 limit that provenance stopped at the document. The locator says where in the document (item, section, page); exactWords holds the words verbatim."@en ;
+    rdfs:subClassOf cco:ont00000958 ,                    # Information Content Entity
+        [ a owl:Restriction ;
+          owl:onProperty obo:BFO_0000176 ;               # continuant part of
+          owl:someValuesFrom cco:ont00002039 ] ,         # Document Content Entity
+        [ a owl:Restriction ;
+          owl:onProperty cco:ont00001808 ;               # is about
+          owl:someValuesFrom :Mandate ] .
+
+# Mandate status report ⊑ Descriptive Information Content Entity
+#   and (is about some Mandate)
+# CCO makes Descriptive and Prescriptive ICE disjoint, so nothing can be
+# both a status report and a mandate (failure test 4c).
+:MandateStatusReport a owl:Class ;
+    rdfs:label "mandate status report"@en ;
+    skos:prefLabel "mandate status report"@en , "تقرير حالة التوجيه"@ar ;
+    skos:definition "A descriptive information content entity that is about a mandate and states, as of a given date, its status and the due date then in force."@en ;
+    rdfs:comment "Each report is a new, dated individual. A later report never overwrites an earlier one, so a moved due date stays visible (CQ7). The status is a SKOS concept, not a class: it classifies the report and has no axioms of its own."@en ;
+    rdfs:subClassOf cco:ont00000853 ,                    # Descriptive Information Content Entity
+        [ a owl:Restriction ;
+          owl:onProperty cco:ont00001808 ;               # is about
+          owl:someValuesFrom :Mandate ] .
+
+:evidencedBy a owl:ObjectProperty ;
+    rdfs:label "evidenced by"@en ;
+    skos:prefLabel "evidenced by"@en , "مستند إلى"@ar ;
+    skos:definition "Relates a statement in the graph to the source excerpt it was read from."@en ;
+    rdfs:range :SourceExcerpt ;
+    skos:closeMatch <http://www.w3.org/ns/prov#wasDerivedFrom> .
+
+:hasStatus a owl:ObjectProperty ;
+    rdfs:label "has status"@en ;
+    skos:prefLabel "has status"@en , "حالته"@ar ;
+    skos:definition "Relates a mandate status report to the status value it reports, taken from the mandate status scheme."@en ;
+    rdfs:domain :MandateStatusReport .
+
+:asOf a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "as of"@en ;
+    skos:prefLabel "as of"@en , "بتاريخ"@ar ;
+    skos:definition "The date from which what a status report says counts: the date the source gives, or else the date of the meeting or document. Not the date it was loaded."@en ;
+    rdfs:domain :MandateStatusReport ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "A day, written as midnight (2026-02-24T00:00:00). xsd:dateTime, not xsd:date: xsd:date is not in the OWL 2 datatype map, and HermiT and ROBOT explain reject it."@en .
+
+:dueDate a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "due date"@en ;
+    skos:prefLabel "due date"@en , "تاريخ الاستحقاق"@ar ;
+    skos:definition "The date by which a status report says the work the mandate prescribes is due."@en ;
+    rdfs:domain :MandateStatusReport ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "A day, written as midnight (2026-02-24T00:00:00). xsd:dateTime, not xsd:date: xsd:date is not in the OWL 2 datatype map, and HermiT and ROBOT explain reject it."@en .
+
+:exactWords a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "exact words"@en ;
+    skos:prefLabel "exact words"@en , "النص الحرفي"@ar ;
+    skos:definition "The words of a source excerpt, quoted verbatim in the language of the document."@en ;
+    rdfs:comment "Not CCO 'has text value' (ont00001765): it is deprecated in CCO 2.2, and its domain is Information Bearing Entity, the physical carrier. Used on an excerpt, which is an information content entity, it made HermiT report the ontology inconsistent. CCO's own change note asks for a more specific property, so this is one."@en ;
+    rdfs:domain :SourceExcerpt .
+
+:locator a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "locator"@en ;
+    skos:prefLabel "locator"@en , "الموضع"@ar ;
+    skos:definition "Where in its document a source excerpt is found, such as an item number, section or page."@en ;
+    rdfs:domain :SourceExcerpt ;
+    rdfs:range xsd:string .
+
+# Status values: a controlled vocabulary, not classes.
+:MandateStatusScheme a skos:ConceptScheme ;
+    rdfs:label "mandate status scheme"@en ;
+    skos:prefLabel "mandate status"@en , "حالة التوجيه"@ar .
+:status_open a owl:NamedIndividual , skos:Concept ;
+    rdfs:label "open"@en ; skos:prefLabel "open"@en , "مفتوح"@ar ;
+    skos:inScheme :MandateStatusScheme .
+:status_completed a owl:NamedIndividual , skos:Concept ;
+    rdfs:label "completed"@en ; skos:prefLabel "completed"@en , "مكتمل"@ar ;
+    skos:inScheme :MandateStatusScheme .

@@ -6,7 +6,7 @@ For each document in documents/manifest.tsv, in order:
      so far, and the new one. Reason with HermiT (via ROBOT).
      If the merge is inconsistent, the document is REJECTED and the base stays
      as it was.
-  2. Answer CQ1-CQ5 on the reasoned snapshot.
+  2. Answer CQ1-CQ7 on the reasoned snapshot.
   3. Regression: every answer from the previous accepted snapshot must still
      hold. A row with an empty cell (an OPTIONAL not yet bound) is "still true"
      if a new row agrees on every filled cell: unknown becoming known is depth,
@@ -15,7 +15,7 @@ For each document in documents/manifest.tsv, in order:
 
 Then it writes one named graph per accepted document (program-a.trig), runs the
 X01/X02/X04/V04 queries on it, checks that the incremental build ends with the
-same CQ answers as the one-shot v0.1 build (results/cq*.csv), and writes
+same CQ answers as the one-shot build (results/cq*.csv), and writes
 results/extendability/ingest-log.md and ingest-log.csv.
 
 Run from this folder:  python ingest.py
@@ -37,13 +37,18 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "extendability"
 ROBOT_JAR = os.environ.get("ROBOT_JAR", str(Path.home() / "tools" / "robot.jar"))
 BASE_FILES = ["cco-module.ttl", "meeting-mandate.ttl"]
-CQS = ["cq1", "cq2", "cq3", "cq4", "cq5"]
+CQS = ["cq1", "cq2", "cq3", "cq4", "cq5", "cq6", "cq7"]
+# CQ7 asks about the current state ("as of the latest report"), so a later
+# document may legitimately change its answer: M06 can be completed. Its
+# history is kept in the dated reports, which are never overwritten, and
+# CQ6 (cumulative) is regression-tested. So CQ7 is exempt from the check.
+REGRESSION_EXEMPT = {"cq7"}
 X_QUERIES = ["x01-provenance", "x02-what-changed", "x04-corroboration", "v04-new-terms"]
 GRAPH_NS = "https://github.com/luay9/meeting-mandate/graph/"
 MM = Namespace("https://github.com/luay9/meeting-mandate#")
 DCT = Namespace("http://purl.org/dc/terms/")
 LABEL_PROPS = {SKOS.prefLabel, SKOS.altLabel, SKOS.scopeNote}
-DECLARATION_TYPES = {OWL.ObjectProperty, OWL.AnnotationProperty}
+DECLARATION_TYPES = {OWL.ObjectProperty, OWL.AnnotationProperty, OWL.DatatypeProperty}
 
 
 def robot(args):
@@ -142,6 +147,8 @@ def main():
         broken = []
         if prev_answers:
             for cq in CQS:
+                if cq in REGRESSION_EXEMPT:
+                    continue
                 for old in prev_answers[cq][1]:
                     if not still_holds(old, answers[cq][1]):
                         broken.append(f"{cq}: {old}")
@@ -223,7 +230,7 @@ def main():
         ok = h1 == h0 and sorted(r1) == sorted(r0)
         same.append((cq, ok))
         if not ok:
-            failures.append(f"{cq}: incremental answers differ from the one-shot v0.1 build")
+            failures.append(f"{cq}: incremental answers differ from the one-shot build")
 
     # Keep the repo light: drop the reasoned snapshots, keep the answers
     for d in OUT.glob("after-*/snapshot-reasoned.ttl"):
@@ -263,13 +270,13 @@ def write_log(log, same, failures):
         L.append(f"| {r['id']} | {r['type']} | {r['expected']} | accepted | {r['triples']} "
                  f"| {r['new_individuals']} | {r['facts_on_existing']} | {r['links_into_base']} | {r['classes_reused']} "
                  f"| {r['classes_first_used'] or '—'} | {r['new_owl_classes']} | {r['new_labels']} "
-                 f"| {r['cqs_answered']}/5 | {r['newly_answerable'] or '—'} | {r['regressions']} |")
+                 f"| {r['cqs_answered']}/{len(CQS)} | {r['newly_answerable'] or '—'} | {r['regressions']} |")
     L += ["", "## Words each document added", ""]
     for r in log:
         if r["status"] == "accepted" and (r["labels_added"] or r["parked_terms"]):
             parked = f" · parked as SKOS concept: {r['parked_terms']}" if r["parked_terms"] else ""
             L.append(f"- **{r['id']}**: {r['labels_added'] or 'none'}{parked}")
-    L += ["", "## Incremental build vs. the one-shot v0.1 build", "",
+    L += ["", "## Incremental build vs. the one-shot build", "",
           "| CQ | Same answers as `results/` |", "|---|---|"]
     L += [f"| {cq.upper()} | {'yes' if ok else '**no**'} |" for cq, ok in same]
     L += ["", "## Result", "", "PASS" if not failures else "FAIL:\n\n" + "\n".join(f"- {x}" for x in failures), ""]

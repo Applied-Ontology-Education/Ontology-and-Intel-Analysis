@@ -1,0 +1,27 @@
+Validation Report
+Conforms: False
+Results (4):
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:class :SourceExcerpt ; sh:message Literal("A status report must point to the excerpt it was read from.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :evidencedBy ]
+	Focus Node: <https://github.com/luay9/meeting-mandate#sr_m99>
+	Result Path: :evidencedBy
+	Message: A status report must point to the excerpt it was read from.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:datatype xsd:dateTime ; sh:maxCount Literal("1", datatype=xsd:integer) ; sh:message Literal("A status report needs exactly one 'as of' date, or it can't be put in order.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path :asOf ]
+	Focus Node: <https://github.com/luay9/meeting-mandate#sr_m99>
+	Result Path: :asOf
+	Message: A status report needs exactly one 'as of' date, or it can't be put in order.
+Constraint Violation in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("A status report must be stated as part of a document we hold.") ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path [ sh:inversePath obo:BFO_0000178 ] ]
+	Focus Node: <https://github.com/luay9/meeting-mandate#sr_m99>
+	Result Path: [ sh:inversePath obo:BFO_0000178 ]
+	Message: A status report must be stated as part of a document we hold.
+Constraint Violation in QualifiedValueShapeConstraintComponent (http://www.w3.org/ns/shacl#QualifiedMinCountConstraintComponent):
+	Severity: sh:Violation
+	Source Shape: [ sh:message Literal("A mandate must have at least one source excerpt: a document, a locator and the exact words.") ; sh:path [ sh:inversePath cco:ont00001808 ] ; sh:qualifiedMinCount Literal("1", datatype=xsd:integer) ; sh:qualifiedValueShape [ sh:class :SourceExcerpt ] ]
+	Focus Node: <https://github.com/luay9/meeting-mandate#m99>
+	Result Path: [ sh:inversePath cco:ont00001808 ]
+	Message: A mandate must have at least one source excerpt: a document, a locator and the exact words.

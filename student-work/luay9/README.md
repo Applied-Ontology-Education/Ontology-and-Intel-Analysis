@@ -10,7 +10,8 @@
 |---|---|---|
 | [`presentation-1/`](presentation-1/) | Proposal deck (v2, revised with course material), design pattern, BPMN, Design Pattern Assistant workings | Presentation 1 recorded 2026-09-29; revision 2026-10-17 |
 | [`presentation-1/course-reflection/`](presentation-1/course-reflection/) | How course readings changed the proposal: definition tests, Document Acts, IAO alignment | Done |
-| [`final-project/`](final-project/) | Ontology (`.ttl`) and the 7-part final project packet | Ontology v0.1 built and tested 2026-10-17; packet documents next |
+| [`presentation-2/`](presentation-2/) | Presentation 2 deck (v3) and speaker notes: implementation and sustained extendability | Deck 2026-11-11 |
+| [`final-project/`](final-project/) | **Final Project**: ontology v1.0 (`.ttl`, SHACL, queries, results) and the full packet | v1.0, 2026-12-03 |
 
 ## Plan
 
@@ -20,7 +21,7 @@
 | Week 9 (Oct 19–25) | `.ttl` v0.1: pattern classes, synthetic data, reasoner + CQ queries (done early, 2026-10-17) | this folder |
 | Week 10 (Oct 26–Nov 1) | **Presentation 2**: v2 deck + implementation and testing slides | recording link in GitHub Discussions |
 | Weeks 11–14 | Final project packet (7 parts), revisions from feedback | this folder |
-| Week 15 (Nov 30–Dec 6) | **Final Project** submitted | pull request |
+| Week 15 (Nov 30–Dec 6) | **Final Project** v1.0 submitted (2026-12-03) | pull request |
 
 ## Method
 

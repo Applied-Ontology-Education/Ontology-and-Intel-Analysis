@@ -13,7 +13,7 @@ SELECT DISTINCT ?subject ?predicate ?object ?firstSeenIn WHERE {
   VALUES ?g { <https://github.com/luay9/meeting-mandate/graph/D05> }
   GRAPH ?g { ?s ?p ?o . ?g dcterms:date ?d . }
   FILTER (?s != ?g)
-  FILTER NOT EXISTS { GRAPH ?g { ?s a ?decl } FILTER (?decl IN (owl:ObjectProperty, owl:AnnotationProperty)) }
+  FILTER NOT EXISTS { GRAPH ?g { ?s a ?decl } FILTER (?decl IN (owl:ObjectProperty, owl:AnnotationProperty, owl:DatatypeProperty)) }
   GRAPH ?g0 { ?s ?p0 ?o0 . ?g0 dcterms:date ?d0 ; dcterms:title ?firstSeenIn . }
   FILTER (?d0 < ?d)
   FILTER NOT EXISTS { GRAPH ?g1 { ?s ?p1 ?o1 . ?g1 dcterms:date ?d1 . } FILTER (?d1 < ?d0) }

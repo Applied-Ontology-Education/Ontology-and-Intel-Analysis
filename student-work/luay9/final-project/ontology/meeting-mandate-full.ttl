@@ -36,12 +36,20 @@
 <http://www.w3.org/2004/02/skos/core#example> rdf:type owl:AnnotationProperty .
 
 
+###  http://www.w3.org/2004/02/skos/core#inScheme
+<http://www.w3.org/2004/02/skos/core#inScheme> rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#prefLabel
 <http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty .
 
 
 ###  http://www.w3.org/2004/02/skos/core#scopeNote
 <http://www.w3.org/2004/02/skos/core#scopeNote> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#topConceptOf
+<http://www.w3.org/2004/02/skos/core#topConceptOf> rdf:type owl:AnnotationProperty .
 
 
 ###  https://www.commoncoreontologies.org/ont00001754
@@ -356,6 +364,25 @@
                                              <http://www.w3.org/2004/02/skos/core#example> "A shape inheres in a shaped object; a mass inheres in a material entity"@en .
 
 
+###  https://github.com/luay9/meeting-mandate#evidencedBy
+<https://github.com/luay9/meeting-mandate#evidencedBy> rdf:type owl:ObjectProperty ;
+                                                       rdfs:range <https://github.com/luay9/meeting-mandate#SourceExcerpt> ;
+                                                       rdfs:label "evidenced by"@en ;
+                                                       <http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/ns/prov#wasDerivedFrom> ;
+                                                       <http://www.w3.org/2004/02/skos/core#definition> "Relates a statement in the graph to the source excerpt it was read from."@en ;
+                                                       <http://www.w3.org/2004/02/skos/core#prefLabel> "evidenced by"@en ,
+                                                                                                       "مستند إلى"@ar .
+
+
+###  https://github.com/luay9/meeting-mandate#hasStatus
+<https://github.com/luay9/meeting-mandate#hasStatus> rdf:type owl:ObjectProperty ;
+                                                     rdfs:domain <https://github.com/luay9/meeting-mandate#MandateStatusReport> ;
+                                                     rdfs:label "has status"@en ;
+                                                     <http://www.w3.org/2004/02/skos/core#definition> "Relates a mandate status report to the status value it reports, taken from the mandate status scheme."@en ;
+                                                     <http://www.w3.org/2004/02/skos/core#prefLabel> "has status"@en ,
+                                                                                                     "حالته"@ar .
+
+
 ###  https://www.commoncoreontologies.org/ont00001787
 <https://www.commoncoreontologies.org/ont00001787> rdf:type owl:ObjectProperty ;
                                                    rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000056> ;
@@ -430,6 +457,20 @@
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
+###  https://www.commoncoreontologies.org/ont00001884
+<https://www.commoncoreontologies.org/ont00001884> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001801> ;
+                                                   owl:inverseOf <https://www.commoncoreontologies.org/ont00001980> ;
+                                                   rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   rdfs:range <https://www.commoncoreontologies.org/ont00000127> ;
+                                                   owl:propertyChainAxiom ( <https://www.commoncoreontologies.org/ont00001917>
+                                                                            <http://purl.obolibrary.org/obo/BFO_0000176>
+                                                                          ) ;
+                                                   rdfs:label "condition described by"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "x condition described by y =Def y describes condition x."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
 ###  https://www.commoncoreontologies.org/ont00001916
 <https://www.commoncoreontologies.org/ont00001916> rdf:type owl:ObjectProperty ;
                                                    rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001808> ;
@@ -441,6 +482,17 @@
                                                                                                  "a person's name designates that person" ,
                                                                                                  "a vehicle identification number designates some vehicle" ;
                                                    <http://www.w3.org/2004/02/skos/core#scopeNote> "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00001917
+<https://www.commoncoreontologies.org/ont00001917> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001801> ;
+                                                   owl:inverseOf <https://www.commoncoreontologies.org/ont00001982> ;
+                                                   rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   rdfs:range <https://www.commoncoreontologies.org/ont00000853> ;
+                                                   rdfs:label "described by"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "x described by y =Def y describes x."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
@@ -468,6 +520,33 @@
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
+###  https://www.commoncoreontologies.org/ont00001980
+<https://www.commoncoreontologies.org/ont00001980> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001808> ;
+                                                   rdfs:domain <https://www.commoncoreontologies.org/ont00000127> ;
+                                                   rdfs:range <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   owl:propertyChainAxiom ( <http://purl.obolibrary.org/obo/BFO_0000178>
+                                                                            <https://www.commoncoreontologies.org/ont00001982>
+                                                                          ) ;
+                                                   rdfs:label "describes condition"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "p describes_condition c iff p is an instance of a Performance Specification and c is an instance of Entity and p has part d, and d is an instance of a Descriptive Information Content Entity, and p prescribes an entity s, and d describes c, and c is an entity that is causally relevant to s existing as prescribed by p."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00001982
+<https://www.commoncoreontologies.org/ont00001982> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001808> ;
+                                                   rdfs:domain <https://www.commoncoreontologies.org/ont00000853> ;
+                                                   rdfs:range <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   rdfs:label "describes"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "x describes y iff x is an instance of Descriptive Information Content Entity, and y is an instance of Entity, such that x is_about the characteristics that identify y."@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#example> "the content of a newspaper article describes some current event" ,
+                                                                                                 "the content of a visitor's log describes some facility visit" ,
+                                                                                                 "the content of an accident report describes some accident" ;
+                                                   <http://www.w3.org/2004/02/skos/core#scopeNote> "It is possible that this relation should be a functional property, that is for all x, y, z if x describes y and x describes z then y = z. For example, if a financial report x describes the quarterly results of a company y and that same financial report describes the quarterly results of a company z, then it should be inferred that companies y and z are the same. We refrained from classifying the relation as a functional property on the concern that descriptions are multifaceted and so consequently it may be that the same report would contain descriptions of multiple entities."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
 ###  https://www.commoncoreontologies.org/ont00001986
 <https://www.commoncoreontologies.org/ont00001986> rdf:type owl:ObjectProperty ;
                                                    rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000057> ;
@@ -488,6 +567,56 @@
                                                    <http://www.w3.org/2004/02/skos/core#definition> "x has output y =Def y is output of x."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001754> "https://en.wikipedia.org/w/index.php?title=IPO_model&oldid=1024398398"^^xsd:anyURI ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://github.com/luay9/meeting-mandate#asOf
+<https://github.com/luay9/meeting-mandate#asOf> rdf:type owl:DatatypeProperty ,
+                                                         owl:FunctionalProperty ;
+                                                rdfs:domain <https://github.com/luay9/meeting-mandate#MandateStatusReport> ;
+                                                rdfs:range xsd:dateTime ;
+                                                rdfs:comment "A day, written as midnight (2026-02-24T00:00:00). xsd:dateTime, not xsd:date: xsd:date is not in the OWL 2 datatype map, and HermiT and ROBOT explain reject it."@en ;
+                                                rdfs:label "as of"@en ;
+                                                <http://www.w3.org/2004/02/skos/core#definition> "The date from which what a status report says counts: the date the source gives, or else the date of the meeting or document. Not the date it was loaded."@en ;
+                                                <http://www.w3.org/2004/02/skos/core#prefLabel> "as of"@en ,
+                                                                                                "بتاريخ"@ar .
+
+
+###  https://github.com/luay9/meeting-mandate#dueDate
+<https://github.com/luay9/meeting-mandate#dueDate> rdf:type owl:DatatypeProperty ,
+                                                            owl:FunctionalProperty ;
+                                                   rdfs:domain <https://github.com/luay9/meeting-mandate#MandateStatusReport> ;
+                                                   rdfs:range xsd:dateTime ;
+                                                   rdfs:comment "A day, written as midnight (2026-02-24T00:00:00). xsd:dateTime, not xsd:date: xsd:date is not in the OWL 2 datatype map, and HermiT and ROBOT explain reject it."@en ;
+                                                   rdfs:label "due date"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "The date by which a status report says the work the mandate prescribes is due."@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#prefLabel> "due date"@en ,
+                                                                                                   "تاريخ الاستحقاق"@ar .
+
+
+###  https://github.com/luay9/meeting-mandate#exactWords
+<https://github.com/luay9/meeting-mandate#exactWords> rdf:type owl:DatatypeProperty ,
+                                                               owl:FunctionalProperty ;
+                                                      rdfs:domain <https://github.com/luay9/meeting-mandate#SourceExcerpt> ;
+                                                      rdfs:comment "Not CCO 'has text value' (ont00001765): it is deprecated in CCO 2.2, and its domain is Information Bearing Entity, the physical carrier. Used on an excerpt, which is an information content entity, it made HermiT report the ontology inconsistent. CCO's own change note asks for a more specific property, so this is one."@en ;
+                                                      rdfs:label "exact words"@en ;
+                                                      <http://www.w3.org/2004/02/skos/core#definition> "The words of a source excerpt, quoted verbatim in the language of the document."@en ;
+                                                      <http://www.w3.org/2004/02/skos/core#prefLabel> "exact words"@en ,
+                                                                                                      "النص الحرفي"@ar .
+
+
+###  https://github.com/luay9/meeting-mandate#locator
+<https://github.com/luay9/meeting-mandate#locator> rdf:type owl:DatatypeProperty ,
+                                                            owl:FunctionalProperty ;
+                                                   rdfs:domain <https://github.com/luay9/meeting-mandate#SourceExcerpt> ;
+                                                   rdfs:range xsd:string ;
+                                                   rdfs:label "locator"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "Where in its document a source excerpt is found, such as an item number, section or page."@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#prefLabel> "locator"@en ,
+                                                                                                   "الموضع"@ar .
 
 
 #################################################################
@@ -763,6 +892,16 @@
                                              <http://www.w3.org/2004/02/skos/core#example> "As for fiat point, fiat line, fiat surface, site"@en .
 
 
+###  http://www.w3.org/2004/02/skos/core#Concept
+<http://www.w3.org/2004/02/skos/core#Concept> rdf:type owl:Class ;
+                                              rdfs:subClassOf owl:Thing .
+
+
+###  http://www.w3.org/2004/02/skos/core#ConceptScheme
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> rdf:type owl:Class ;
+                                                    rdfs:subClassOf owl:Thing .
+
+
 ###  https://github.com/luay9/meeting-mandate#DecisionMeeting
 <https://github.com/luay9/meeting-mandate#DecisionMeeting> rdf:type owl:Class ;
                                                            owl:equivalentClass [ owl:intersectionOf ( <https://www.commoncoreontologies.org/ont00000144>
@@ -836,6 +975,20 @@
                                                                                                              "معرّف التوجيه"@ar .
 
 
+###  https://github.com/luay9/meeting-mandate#MandateStatusReport
+<https://github.com/luay9/meeting-mandate#MandateStatusReport> rdf:type owl:Class ;
+                                                               rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty <https://www.commoncoreontologies.org/ont00001808> ;
+                                                                                 owl:someValuesFrom <https://github.com/luay9/meeting-mandate#Mandate>
+                                                                               ] ;
+                                                               rdfs:comment "Each report is a new, dated individual. A later report never overwrites an earlier one, so a moved due date stays visible (CQ7). The status is a SKOS concept, not a class: it classifies the report and has no axioms of its own."@en ;
+                                                               rdfs:label "mandate status report"@en ;
+                                                               <http://www.w3.org/2004/02/skos/core#definition> "A descriptive information content entity that is about a mandate and states, as of a given date, its status and the due date then in force."@en ;
+                                                               <http://www.w3.org/2004/02/skos/core#prefLabel> "mandate status report"@en ,
+                                                                                                               "تقرير حالة التوجيه"@ar .
+
+
 ###  https://github.com/luay9/meeting-mandate#MeetingMinutes
 <https://github.com/luay9/meeting-mandate#MeetingMinutes> rdf:type owl:Class ;
                                                           rdfs:subClassOf <https://www.commoncoreontologies.org/ont00002043> ;
@@ -866,12 +1019,43 @@
                                                                                                           "خطاب رسمي"@ar .
 
 
+###  https://github.com/luay9/meeting-mandate#SourceExcerpt
+<https://github.com/luay9/meeting-mandate#SourceExcerpt> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ,
+                                                                         [ rdf:type owl:Restriction ;
+                                                                           owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000176> ;
+                                                                           owl:someValuesFrom <https://www.commoncoreontologies.org/ont00002039>
+                                                                         ] ,
+                                                                         [ rdf:type owl:Restriction ;
+                                                                           owl:onProperty <https://www.commoncoreontologies.org/ont00001808> ;
+                                                                           owl:someValuesFrom <https://github.com/luay9/meeting-mandate#Mandate>
+                                                                         ] ;
+                                                         rdfs:comment "Addresses the v0.1 limit that provenance stopped at the document. The locator says where in the document (item, section, page); exactWords holds the words verbatim."@en ;
+                                                         rdfs:label "source excerpt"@en ;
+                                                         <http://www.w3.org/2004/02/skos/core#definition> "An information content entity that is a located part of a document content entity, quoted verbatim, and is about a mandate. It is the evidence, in that document, for what the graph says about the mandate."@en ;
+                                                         <http://www.w3.org/2004/02/skos/core#prefLabel> "source excerpt"@en ,
+                                                                                                         "مقتطف المصدر"@ar .
+
+
 ###  https://www.commoncoreontologies.org/ont00000005
 <https://www.commoncoreontologies.org/ont00000005> rdf:type owl:Class ;
                                                    rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000015> ;
                                                    rdfs:label "Act"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#definition> "A Process in which at least one Agent plays a causative role."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00000127
+<https://www.commoncoreontologies.org/ont00000127> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000965> ,
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty <https://www.commoncoreontologies.org/ont00001980> ;
+                                                                     owl:someValuesFrom <http://purl.obolibrary.org/obo/BFO_0000001>
+                                                                   ] ;
+                                                   rdfs:label "Performance Specification"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "A Prescriptive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#example> "Maximum Speed at high altitude; Rate of Ascent at 10 degrees celsius with nominal payload." ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
 ###  https://www.commoncoreontologies.org/ont00000133
@@ -1075,10 +1259,29 @@
                                                                          rdf:type owl:Class
                                                                        ] ;
                                                    rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ;
-                                                   owl:disjointWith <https://www.commoncoreontologies.org/ont00000965> ;
+                                                   owl:disjointWith <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                    <https://www.commoncoreontologies.org/ont00000965> ;
                                                    rdfs:label "Designative Information Content Entity"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#altLabel> "Designative ICE"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#definition> "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00000853
+<https://www.commoncoreontologies.org/ont00000853> rdf:type owl:Class ;
+                                                   owl:equivalentClass [ owl:intersectionOf ( <https://www.commoncoreontologies.org/ont00000958>
+                                                                                              [ rdf:type owl:Restriction ;
+                                                                                                owl:onProperty <https://www.commoncoreontologies.org/ont00001982> ;
+                                                                                                owl:someValuesFrom <http://purl.obolibrary.org/obo/BFO_0000001>
+                                                                                              ]
+                                                                                            ) ;
+                                                                         rdf:type owl:Class
+                                                                       ] ;
+                                                   rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ;
+                                                   owl:disjointWith <https://www.commoncoreontologies.org/ont00000965> ;
+                                                   rdfs:label "Descriptive Information Content Entity"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#altLabel> "Descriptive ICE"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "An Information Content Entity that describes some Entity."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
@@ -1237,6 +1440,15 @@
 #################################################################
 #    Individuals
 #################################################################
+
+###  https://github.com/luay9/meeting-mandate#MandateStatusScheme
+<https://github.com/luay9/meeting-mandate#MandateStatusScheme> rdf:type owl:NamedIndividual ,
+                                                                        owl:Thing ,
+                                                                        <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
+                                                               rdfs:label "mandate status scheme"@en ;
+                                                               <http://www.w3.org/2004/02/skos/core#prefLabel> "mandate status"@en ,
+                                                                                                               "حالة التوجيه"@ar .
+
 
 ###  https://github.com/luay9/meeting-mandate#attendees_1
 <https://github.com/luay9/meeting-mandate#attendees_1> rdf:type owl:NamedIndividual ,
@@ -1482,6 +1694,160 @@
                                                          rdfs:label "documenting meeting 4"@en .
 
 
+###  https://github.com/luay9/meeting-mandate#ex_m01_v1_0
+<https://github.com/luay9/meeting-mandate#ex_m01_v1_0> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m01_v1_0> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the programme office to define the scope of Program A (M01 v1.0)."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 2" ;
+                                                       rdfs:label "minutes 1, item 2"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m01_v1_1
+<https://github.com/luay9/meeting-mandate#ex_m01_v1_1> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m01_v1_1> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the programme office to narrow the scope agreed under M01 v1.0 (M01 v1.1), due 31 March 2026."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 1" ;
+                                                       rdfs:label "minutes 4, item 1"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m02_v1_0
+<https://github.com/luay9/meeting-mandate#ex_m02_v1_0> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m02_v1_0> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the partnerships lead to draft incentive terms for partners (M02 v1.0)."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 3" ;
+                                                       rdfs:label "minutes 1, item 3"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m05_v1_0
+<https://github.com/luay9/meeting-mandate#ex_m05_v1_0> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m05_v1_0> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the programme office to assign roles for Program A (M05 v1.0)."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 2" ;
+                                                       rdfs:label "minutes 2, item 2"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m05_v1_1
+<https://github.com/luay9/meeting-mandate#ex_m05_v1_1> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m05_v1_1> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the programme office to complete the role assignments and set KPIs (M05 v1.1), due 15 March 2026."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 2" ;
+                                                       rdfs:label "minutes 4, item 2"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m06_v1_0
+<https://github.com/luay9/meeting-mandate#ex_m06_v1_0> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m06_v1_0> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the operations lead to design the programme operating model (M06 v1.0)."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 4" ;
+                                                       rdfs:label "minutes 2, item 4"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m06_v1_1
+<https://github.com/luay9/meeting-mandate#ex_m06_v1_1> rdf:type owl:NamedIndividual ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                owl:Thing ,
+                                                                <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                <https://www.commoncoreontologies.org/ont00000958> ;
+                                                       <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
+                                                       <https://github.com/luay9/meeting-mandate#exactWords> "The Chair directed the operations lead to close the gaps in the operating model and resubmit it (M06 v1.1) by 31 March 2026."@en ;
+                                                       <https://github.com/luay9/meeting-mandate#locator> "Item 3" ;
+                                                       rdfs:label "minutes 4, item 3"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_m06_v1_1_letter
+<https://github.com/luay9/meeting-mandate#ex_m06_v1_1_letter> rdf:type owl:NamedIndividual ,
+                                                                       <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                       <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                       <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                       owl:Thing ,
+                                                                       <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                                       <https://www.commoncoreontologies.org/ont00000958> ;
+                                                              <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
+                                                              <https://github.com/luay9/meeting-mandate#exactWords> "نذكّر بالتكليف رقم M06 v1.1: سدّ فجوات نموذج التشغيل وإعادة تقديمه في موعد أقصاه 31 مارس 2026."@ar ;
+                                                              <https://github.com/luay9/meeting-mandate#locator> "Paragraph 2" ;
+                                                              rdfs:label "letter 1, paragraph 2"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_tr_m01
+<https://github.com/luay9/meeting-mandate#ex_tr_m01> rdf:type owl:NamedIndividual ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                              owl:Thing ,
+                                                              <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                              <https://www.commoncoreontologies.org/ont00000958> ;
+                                                     <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m01_v1_1> ;
+                                                     <https://github.com/luay9/meeting-mandate#exactWords> "M01 v1.1: narrowed scope approved on 28 March 2026. Status: completed."@en ;
+                                                     <https://github.com/luay9/meeting-mandate#locator> "Row M01 v1.1" ;
+                                                     rdfs:label "tracker 1, row M01 v1.1"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_tr_m05
+<https://github.com/luay9/meeting-mandate#ex_tr_m05> rdf:type owl:NamedIndividual ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                              owl:Thing ,
+                                                              <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                              <https://www.commoncoreontologies.org/ont00000958> ;
+                                                     <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m05_v1_1> ;
+                                                     <https://github.com/luay9/meeting-mandate#exactWords> "M05 v1.1: roles assigned; KPIs not yet set. Due 15 March 2026. Status: open."@en ;
+                                                     <https://github.com/luay9/meeting-mandate#locator> "Row M05 v1.1" ;
+                                                     rdfs:label "tracker 1, row M05 v1.1"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#ex_tr_m06
+<https://github.com/luay9/meeting-mandate#ex_tr_m06> rdf:type owl:NamedIndividual ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                              owl:Thing ,
+                                                              <https://github.com/luay9/meeting-mandate#SourceExcerpt> ,
+                                                              <https://www.commoncoreontologies.org/ont00000958> ;
+                                                     <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
+                                                     <https://github.com/luay9/meeting-mandate#exactWords> "M06 v1.1: resubmission moved to 30 April 2026. Status: open."@en ;
+                                                     <https://github.com/luay9/meeting-mandate#locator> "Row M06 v1.1" ;
+                                                     rdfs:label "tracker 1, row M06 v1.1"@en .
+
+
 ###  https://github.com/luay9/meeting-mandate#id_m01_v1_0
 <https://github.com/luay9/meeting-mandate#id_m01_v1_0> rdf:type owl:NamedIndividual ,
                                                                 <http://purl.obolibrary.org/obo/BFO_0000001> ,
@@ -1590,7 +1956,8 @@
                                                              <https://www.commoncoreontologies.org/ont00000958> ,
                                                              <https://www.commoncoreontologies.org/ont00002001> ,
                                                              <https://www.commoncoreontologies.org/ont00002039> ;
-                                                    <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#id_m06_v1_1> ,
+                                                    <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#ex_m06_v1_1_letter> ,
+                                                                                                 <https://github.com/luay9/meeting-mandate#id_m06_v1_1> ,
                                                                                                  <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
                                                     rdfs:label "follow-up letter on M06 v1.1"@en .
 
@@ -1792,7 +2159,9 @@
                                                               <https://www.commoncoreontologies.org/ont00002001> ,
                                                               <https://www.commoncoreontologies.org/ont00002039> ,
                                                               <https://www.commoncoreontologies.org/ont00002043> ;
-                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#id_m01_v1_0> ,
+                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#ex_m01_v1_0> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#ex_m02_v1_0> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#id_m01_v1_0> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#id_m02_v1_0> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#m01_v1_0> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#m02_v1_0> ;
@@ -1810,7 +2179,9 @@
                                                               <https://www.commoncoreontologies.org/ont00002001> ,
                                                               <https://www.commoncoreontologies.org/ont00002039> ,
                                                               <https://www.commoncoreontologies.org/ont00002043> ;
-                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#id_m05_v1_0> ,
+                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#ex_m05_v1_0> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#ex_m06_v1_0> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#id_m05_v1_0> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#id_m06_v1_0> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#m05_v1_0> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#m06_v1_0> ;
@@ -1838,16 +2209,24 @@
                                                               <http://purl.obolibrary.org/obo/BFO_0000031> ,
                                                               owl:Thing ,
                                                               <https://github.com/luay9/meeting-mandate#MeetingMinutes> ,
+                                                              <https://www.commoncoreontologies.org/ont00000127> ,
                                                               <https://www.commoncoreontologies.org/ont00000958> ,
+                                                              <https://www.commoncoreontologies.org/ont00000965> ,
                                                               <https://www.commoncoreontologies.org/ont00002001> ,
                                                               <https://www.commoncoreontologies.org/ont00002039> ,
                                                               <https://www.commoncoreontologies.org/ont00002043> ;
-                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#id_m01_v1_1> ,
+                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#ex_m01_v1_1> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#ex_m05_v1_1> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#ex_m06_v1_1> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#id_m01_v1_1> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#id_m05_v1_1> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#id_m06_v1_1> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#m01_v1_1> ,
                                                                                                   <https://github.com/luay9/meeting-mandate#m05_v1_1> ,
-                                                                                                  <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
+                                                                                                  <https://github.com/luay9/meeting-mandate#m06_v1_1> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#sr_m01_v1_1_a> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#sr_m05_v1_1_a> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#sr_m06_v1_1_a> ;
                                                      rdfs:label "minutes of meeting 4"@en .
 
 
@@ -1947,6 +2326,159 @@
                                                                 <https://www.commoncoreontologies.org/ont00001017> ,
                                                                 <https://www.commoncoreontologies.org/ont00001262> ;
                                                        rdfs:label "secretary 1"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#sr_m01_v1_1_a
+<https://github.com/luay9/meeting-mandate#sr_m01_v1_1_a> rdf:type owl:NamedIndividual ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                  owl:Thing ,
+                                                                  <https://github.com/luay9/meeting-mandate#MandateStatusReport> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000958> ;
+                                                         <https://github.com/luay9/meeting-mandate#evidencedBy> <https://github.com/luay9/meeting-mandate#ex_m01_v1_1> ;
+                                                         <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m01_v1_1> ;
+                                                         <https://github.com/luay9/meeting-mandate#asOf> "2026-02-24T00:00:00"^^xsd:dateTime ;
+                                                         <https://github.com/luay9/meeting-mandate#dueDate> "2026-03-31T00:00:00"^^xsd:dateTime ;
+                                                         rdfs:label "M01 v1.1 as of 2026-02-24"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#sr_m01_v1_1_b
+<https://github.com/luay9/meeting-mandate#sr_m01_v1_1_b> rdf:type owl:NamedIndividual ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                  owl:Thing ,
+                                                                  <https://github.com/luay9/meeting-mandate#MandateStatusReport> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000958> ;
+                                                         <https://github.com/luay9/meeting-mandate#evidencedBy> <https://github.com/luay9/meeting-mandate#ex_tr_m01> ;
+                                                         <https://github.com/luay9/meeting-mandate#hasStatus> <https://github.com/luay9/meeting-mandate#status_completed> ;
+                                                         <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m01_v1_1> ;
+                                                         <https://github.com/luay9/meeting-mandate#asOf> "2026-04-02T00:00:00"^^xsd:dateTime ;
+                                                         <https://github.com/luay9/meeting-mandate#dueDate> "2026-03-31T00:00:00"^^xsd:dateTime ;
+                                                         rdfs:label "M01 v1.1 as of 2026-04-02"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#sr_m05_v1_1_a
+<https://github.com/luay9/meeting-mandate#sr_m05_v1_1_a> rdf:type owl:NamedIndividual ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                  owl:Thing ,
+                                                                  <https://github.com/luay9/meeting-mandate#MandateStatusReport> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000958> ;
+                                                         <https://github.com/luay9/meeting-mandate#evidencedBy> <https://github.com/luay9/meeting-mandate#ex_m05_v1_1> ;
+                                                         <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m05_v1_1> ;
+                                                         <https://github.com/luay9/meeting-mandate#asOf> "2026-02-24T00:00:00"^^xsd:dateTime ;
+                                                         <https://github.com/luay9/meeting-mandate#dueDate> "2026-03-15T00:00:00"^^xsd:dateTime ;
+                                                         rdfs:label "M05 v1.1 as of 2026-02-24"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#sr_m05_v1_1_b
+<https://github.com/luay9/meeting-mandate#sr_m05_v1_1_b> rdf:type owl:NamedIndividual ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                  owl:Thing ,
+                                                                  <https://github.com/luay9/meeting-mandate#MandateStatusReport> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000958> ;
+                                                         <https://github.com/luay9/meeting-mandate#evidencedBy> <https://github.com/luay9/meeting-mandate#ex_tr_m05> ;
+                                                         <https://github.com/luay9/meeting-mandate#hasStatus> <https://github.com/luay9/meeting-mandate#status_open> ;
+                                                         <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m05_v1_1> ;
+                                                         <https://github.com/luay9/meeting-mandate#asOf> "2026-04-02T00:00:00"^^xsd:dateTime ;
+                                                         <https://github.com/luay9/meeting-mandate#dueDate> "2026-03-15T00:00:00"^^xsd:dateTime ;
+                                                         rdfs:label "M05 v1.1 as of 2026-04-02"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#sr_m06_v1_1_a
+<https://github.com/luay9/meeting-mandate#sr_m06_v1_1_a> rdf:type owl:NamedIndividual ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                  owl:Thing ,
+                                                                  <https://github.com/luay9/meeting-mandate#MandateStatusReport> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000958> ;
+                                                         <https://github.com/luay9/meeting-mandate#evidencedBy> <https://github.com/luay9/meeting-mandate#ex_m06_v1_1> ;
+                                                         <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
+                                                         <https://github.com/luay9/meeting-mandate#asOf> "2026-02-24T00:00:00"^^xsd:dateTime ;
+                                                         <https://github.com/luay9/meeting-mandate#dueDate> "2026-03-31T00:00:00"^^xsd:dateTime ;
+                                                         rdfs:label "M06 v1.1 as of 2026-02-24"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#sr_m06_v1_1_b
+<https://github.com/luay9/meeting-mandate#sr_m06_v1_1_b> rdf:type owl:NamedIndividual ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                  <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                                  owl:Thing ,
+                                                                  <https://github.com/luay9/meeting-mandate#MandateStatusReport> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                  <https://www.commoncoreontologies.org/ont00000958> ;
+                                                         <https://github.com/luay9/meeting-mandate#evidencedBy> <https://github.com/luay9/meeting-mandate#ex_tr_m06> ;
+                                                         <https://github.com/luay9/meeting-mandate#hasStatus> <https://github.com/luay9/meeting-mandate#status_open> ;
+                                                         <https://www.commoncoreontologies.org/ont00001808> <https://github.com/luay9/meeting-mandate#m06_v1_1> ;
+                                                         <https://github.com/luay9/meeting-mandate#asOf> "2026-04-02T00:00:00"^^xsd:dateTime ;
+                                                         <https://github.com/luay9/meeting-mandate#dueDate> "2026-04-30T00:00:00"^^xsd:dateTime ;
+                                                         rdfs:label "M06 v1.1 as of 2026-04-02"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#status_completed
+<https://github.com/luay9/meeting-mandate#status_completed> rdf:type owl:NamedIndividual ,
+                                                                     owl:Thing ,
+                                                                     <http://www.w3.org/2004/02/skos/core#Concept> ;
+                                                            rdfs:label "completed"@en ;
+                                                            <http://www.w3.org/2004/02/skos/core#inScheme> <https://github.com/luay9/meeting-mandate#MandateStatusScheme> ;
+                                                            <http://www.w3.org/2004/02/skos/core#prefLabel> "completed"@en ,
+                                                                                                            "مكتمل"@ar .
+
+
+###  https://github.com/luay9/meeting-mandate#status_open
+<https://github.com/luay9/meeting-mandate#status_open> rdf:type owl:NamedIndividual ,
+                                                                owl:Thing ,
+                                                                <http://www.w3.org/2004/02/skos/core#Concept> ;
+                                                       rdfs:label "open"@en ;
+                                                       <http://www.w3.org/2004/02/skos/core#inScheme> <https://github.com/luay9/meeting-mandate#MandateStatusScheme> ;
+                                                       <http://www.w3.org/2004/02/skos/core#prefLabel> "open"@en ,
+                                                                                                       "مفتوح"@ar .
+
+
+###  https://github.com/luay9/meeting-mandate#tracker_1
+<https://github.com/luay9/meeting-mandate#tracker_1> rdf:type owl:NamedIndividual ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                              <http://purl.obolibrary.org/obo/BFO_0000031> ,
+                                                              owl:Thing ,
+                                                              <https://www.commoncoreontologies.org/ont00000127> ,
+                                                              <https://www.commoncoreontologies.org/ont00000958> ,
+                                                              <https://www.commoncoreontologies.org/ont00000965> ,
+                                                              <https://www.commoncoreontologies.org/ont00002001> ,
+                                                              <https://www.commoncoreontologies.org/ont00002039> ,
+                                                              <https://www.commoncoreontologies.org/ont00002043> ;
+                                                     <http://purl.obolibrary.org/obo/BFO_0000178> <https://github.com/luay9/meeting-mandate#ex_tr_m01> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#ex_tr_m05> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#ex_tr_m06> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#sr_m01_v1_1_b> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#sr_m05_v1_1_b> ,
+                                                                                                  <https://github.com/luay9/meeting-mandate#sr_m06_v1_1_b> ;
+                                                     rdfs:label "tracker note, 2 April 2026"@en .
+
+
+###  https://github.com/luay9/meeting-mandate#tracker_file_1
+<https://github.com/luay9/meeting-mandate#tracker_file_1> rdf:type owl:NamedIndividual ,
+                                                                   <http://purl.obolibrary.org/obo/BFO_0000001> ,
+                                                                   <http://purl.obolibrary.org/obo/BFO_0000002> ,
+                                                                   <http://purl.obolibrary.org/obo/BFO_0000004> ,
+                                                                   <http://purl.obolibrary.org/obo/BFO_0000030> ,
+                                                                   <http://purl.obolibrary.org/obo/BFO_0000040> ,
+                                                                   owl:Thing ,
+                                                                   <https://www.commoncoreontologies.org/ont00000253> ;
+                                                          <http://purl.obolibrary.org/obo/BFO_0000101> <https://github.com/luay9/meeting-mandate#tracker_1> ;
+                                                          rdfs:label "tracker file 1"@en .
 
 
 ###  https://github.com/luay9/meeting-mandate#work_m01_v1_0

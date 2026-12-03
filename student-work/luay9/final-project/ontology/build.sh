@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rebuild the Meeting & Mandate ontology and every file in results/ from scratch.
 # Run from this folder:  bash build.sh /path/to/CommonCoreOntologiesMerged.ttl
-# Tested with ROBOT 1.9.10, Java 25, CCO v2.2 (2026-08-13). See BUILD.md.
+# Tested with ROBOT 1.9.10, Java 25, CCO v2.2 (2026-08-13), pySHACL 0.40.1. See BUILD.md.
 set -euo pipefail
 
 CCO="${1:?usage: bash build.sh /path/to/CommonCoreOntologiesMerged.ttl}"
@@ -40,6 +40,15 @@ $R merge $ONTO --input tests/bad-mandate-person.ttl \
 $R merge $ONTO --input tests/no-authority-probe.ttl \
   reason --reasoner hermit --axiom-generators "ClassAssertion" --include-indirect true \
   query --query queries/checks/decision-meetings.rq results/probe-no-authority.csv
+# 4c (v1.0). A status report that is also a mandate must make the ontology inconsistent.
+if $R merge $ONTO --input tests/status-is-mandate.ttl reason --reasoner hermit \
+     > results/step8c-inconsistency.txt 2>&1; then
+  echo "FAIL: status-is-mandate.ttl was not reported inconsistent" >&2; exit 1
+fi
+grep -v "^WARNING:" results/step8c-inconsistency.txt > results/step8.tmp || true
+mv results/step8.tmp results/step8c-inconsistency.txt
+$R merge $ONTO --input tests/status-is-mandate.ttl \
+  explain --reasoner hermit --mode inconsistency --explanation results/step8c-explanation.md
 
 echo "5. Answer the competency questions"
 $R query --input meeting-mandate-full.ttl \
@@ -47,15 +56,28 @@ $R query --input meeting-mandate-full.ttl \
   --query queries/cq2.rq results/cq2.csv \
   --query queries/cq3.rq results/cq3.csv \
   --query queries/cq4.rq results/cq4.csv \
-  --query queries/cq5.rq results/cq5.csv
+  --query queries/cq5.rq results/cq5.csv \
+  --query queries/cq6.rq results/cq6.csv \
+  --query queries/cq7.rq results/cq7.csv
 
 echo "6. Quality report (this ontology only, not CCO)"
 $R report --input meeting-mandate.ttl --profile report-profile.txt \
   --fail-on none --output results/report.tsv
 
+echo "6b. SHACL: closed-world checks on the data (v1.0)"
+python -m pyshacl -s shapes.ttl meeting-mandate-full.ttl > results/shacl-report.txt
+# The unsourced-mandate probe is consistent for HermiT (open world) and must fail SHACL.
+$R merge $ONTO --input tests/unsourced-mandate.ttl \
+  reason --reasoner hermit --axiom-generators "SubClass ClassAssertion" --include-indirect true \
+  --output results/probe-unsourced-reasoned.ttl
+if python -m pyshacl -s shapes.ttl results/probe-unsourced-reasoned.ttl > results/shacl-probe-unsourced.txt; then
+  echo "FAIL: unsourced-mandate.ttl passed SHACL" >&2; exit 1
+fi
+rm results/probe-unsourced-reasoned.ttl
+
 echo "7. Sustained extendability: ingest the documents one at a time"
 # Each document in documents/ is merged onto the documents accepted before it,
-# reasoned with HermiT and queried with CQ1-CQ5. A document that makes the base
+# reasoned with HermiT and queried with CQ1-CQ7. A document that makes the base
 # inconsistent is rejected; an earlier answer that stops holding fails the build.
 python ingest.py
 

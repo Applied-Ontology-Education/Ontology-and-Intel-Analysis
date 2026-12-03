@@ -418,6 +418,20 @@
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
+###  https://www.commoncoreontologies.org/ont00001884
+<https://www.commoncoreontologies.org/ont00001884> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001801> ;
+                                                   owl:inverseOf <https://www.commoncoreontologies.org/ont00001980> ;
+                                                   rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   rdfs:range <https://www.commoncoreontologies.org/ont00000127> ;
+                                                   owl:propertyChainAxiom ( <https://www.commoncoreontologies.org/ont00001917>
+                                                                            <http://purl.obolibrary.org/obo/BFO_0000176>
+                                                                          ) ;
+                                                   rdfs:label "condition described by"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "x condition described by y =Def y describes condition x."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
 ###  https://www.commoncoreontologies.org/ont00001916
 <https://www.commoncoreontologies.org/ont00001916> rdf:type owl:ObjectProperty ;
                                                    rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001808> ;
@@ -429,6 +443,17 @@
                                                                                                  "a person's name designates that person" ,
                                                                                                  "a vehicle identification number designates some vehicle" ;
                                                    <http://www.w3.org/2004/02/skos/core#scopeNote> "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00001917
+<https://www.commoncoreontologies.org/ont00001917> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001801> ;
+                                                   owl:inverseOf <https://www.commoncoreontologies.org/ont00001982> ;
+                                                   rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   rdfs:range <https://www.commoncoreontologies.org/ont00000853> ;
+                                                   rdfs:label "described by"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "x described by y =Def y describes x."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
@@ -453,6 +478,33 @@
                                                    <http://www.w3.org/2004/02/skos/core#example> "A blueprint prescribes some artifact or facility by being a model for it." ,
                                                                                                  "A professional code of conduct prescribes some realizations of a profession (role) by giving rules for how the bearer should act in those realizations." ,
                                                                                                  "An operations plan prescribes an operation by enumerating the tasks that need to be performed in order to achieve the objectives of the operation." ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00001980
+<https://www.commoncoreontologies.org/ont00001980> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001808> ;
+                                                   rdfs:domain <https://www.commoncoreontologies.org/ont00000127> ;
+                                                   rdfs:range <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   owl:propertyChainAxiom ( <http://purl.obolibrary.org/obo/BFO_0000178>
+                                                                            <https://www.commoncoreontologies.org/ont00001982>
+                                                                          ) ;
+                                                   rdfs:label "describes condition"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "p describes_condition c iff p is an instance of a Performance Specification and c is an instance of Entity and p has part d, and d is an instance of a Descriptive Information Content Entity, and p prescribes an entity s, and d describes c, and c is an entity that is causally relevant to s existing as prescribed by p."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00001982
+<https://www.commoncoreontologies.org/ont00001982> rdf:type owl:ObjectProperty ;
+                                                   rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001808> ;
+                                                   rdfs:domain <https://www.commoncoreontologies.org/ont00000853> ;
+                                                   rdfs:range <http://purl.obolibrary.org/obo/BFO_0000001> ;
+                                                   rdfs:label "describes"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "x describes y iff x is an instance of Descriptive Information Content Entity, and y is an instance of Entity, such that x is_about the characteristics that identify y."@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#example> "the content of a newspaper article describes some current event" ,
+                                                                                                 "the content of a visitor's log describes some facility visit" ,
+                                                                                                 "the content of an accident report describes some accident" ;
+                                                   <http://www.w3.org/2004/02/skos/core#scopeNote> "It is possible that this relation should be a functional property, that is for all x, y, z if x describes y and x describes z then y = z. For example, if a financial report x describes the quarterly results of a company y and that same financial report describes the quarterly results of a company z, then it should be inferred that companies y and z are the same. We refrained from classifying the relation as a functional property on the concern that descriptions are multifaceted and so consequently it may be that the same report would contain descriptions of multiple entities."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 
@@ -758,6 +810,19 @@
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
 
 
+###  https://www.commoncoreontologies.org/ont00000127
+<https://www.commoncoreontologies.org/ont00000127> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000965> ,
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty <https://www.commoncoreontologies.org/ont00001980> ;
+                                                                     owl:someValuesFrom <http://purl.obolibrary.org/obo/BFO_0000001>
+                                                                   ] ;
+                                                   rdfs:label "Performance Specification"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "A Prescriptive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#example> "Maximum Speed at high altitude; Rate of Ascent at 10 degrees celsius with nominal payload." ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
 ###  https://www.commoncoreontologies.org/ont00000133
 <https://www.commoncoreontologies.org/ont00000133> rdf:type owl:Class ;
                                                    rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000402> ;
@@ -959,10 +1024,29 @@
                                                                          rdf:type owl:Class
                                                                        ] ;
                                                    rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ;
-                                                   owl:disjointWith <https://www.commoncoreontologies.org/ont00000965> ;
+                                                   owl:disjointWith <https://www.commoncoreontologies.org/ont00000853> ,
+                                                                    <https://www.commoncoreontologies.org/ont00000965> ;
                                                    rdfs:label "Designative Information Content Entity"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#altLabel> "Designative ICE"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#definition> "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+
+###  https://www.commoncoreontologies.org/ont00000853
+<https://www.commoncoreontologies.org/ont00000853> rdf:type owl:Class ;
+                                                   owl:equivalentClass [ owl:intersectionOf ( <https://www.commoncoreontologies.org/ont00000958>
+                                                                                              [ rdf:type owl:Restriction ;
+                                                                                                owl:onProperty <https://www.commoncoreontologies.org/ont00001982> ;
+                                                                                                owl:someValuesFrom <http://purl.obolibrary.org/obo/BFO_0000001>
+                                                                                              ]
+                                                                                            ) ;
+                                                                         rdf:type owl:Class
+                                                                       ] ;
+                                                   rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ;
+                                                   owl:disjointWith <https://www.commoncoreontologies.org/ont00000965> ;
+                                                   rdfs:label "Descriptive Information Content Entity"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#altLabel> "Descriptive ICE"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "An Information Content Entity that describes some Entity."@en ;
                                                    <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
 
 

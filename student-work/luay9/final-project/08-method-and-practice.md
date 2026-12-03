@@ -29,13 +29,13 @@ The MVP's files are **not** in this repository. They are part of a separate, unp
 
 ## 8.2 The explainer clips: a watch guide
 
-I made eight short, silent, text-only clips that teach the MVP method to beginners. Three of them show most directly how the method connects to this course. **Total: about 24 minutes.** Pause whenever you need to. They use the Arabic worked example described above, not Program A.
+I made eight short, silent, text-only clips that teach the MVP method to beginners. Three of them show most directly how the method connects to this course. **Total: about 24 minutes.** The clips are not in this repository (the submission guide keeps recordings out of it); they were sent to the instructor by email. Pause whenever you need to. They use the Arabic worked example described above, not Program A.
 
-| Clip | Length | Link |
+| Clip | Length | File (sent by email) |
 |---|---:|---|
-| Chapter 4: Model only what you need | 6:53 | *[unlisted link to be added]* |
-| Chapter 5: Trace every answer | 8:59 | *[unlisted link to be added]* |
-| Chapter 7: Now use your own topic | 8:27 | *[unlisted link to be added]* |
+| Chapter 4: Model only what you need | 6:53 | `chapter-4-model.mp4` |
+| Chapter 5: Trace every answer | 8:59 | `chapter-5-trace.mp4` |
+| Chapter 7: Now use your own topic | 8:27 | `chapter-7-your-topic.mp4` |
 
 ### Chapter 4: Model only what you need
 

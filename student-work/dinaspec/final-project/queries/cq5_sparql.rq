@@ -1,11 +1,9 @@
 # CQ5: Which vessels exhibit a specified sequence of identity/flag change,
 # AIS gap, and ship-to-ship transfer within a defined window? (7-day window
-# here, measured from the change to the end of the AIS gap. "Identity
+# here, measured from identity change to the end of the AIS gap. "Identity
 # change" here covers both identifier change (MMSI/name) and flag change,
 # consistent with how CQ3 defines it.)
-#
-# See cq2 for why this adds the threshold duration to a dateTime and
-# compares dateTimes, rather than comparing a subtracted duration.
+
 PREFIX : <https://example.org/maritime-sanctions-evasion/scenario#>
 PREFIX classes: <https://example.org/maritime-sanctions-evasion#>
 PREFIX cco: <https://www.commoncoreontologies.org/>
@@ -45,11 +43,11 @@ WHERE {
            cco:ont00001771 ?changeTime .
 
   # Step 2: AIS gap, starting after the identity change
-  ?vessel bfo:0000056 ?emp1 , ?emp2 .
-  ?emp1 cco:ont00002081 ?gapStart .
+  ?vessel bfo:0000056 ?aisEmployment1 , ?aisEmployment2 .
+  ?aisEmployment1 cco:ont00002081 ?gapStart .
   ?gapStart cco:ont00001904 ?gsMeasurement .
   ?gsRecord bfo:0000101 ?gsMeasurement ; cco:ont00001771 ?gapStartTime .
-  ?emp2 cco:ont00002080 ?gapEnd .
+  ?aisEmployment2 cco:ont00002080 ?gapEnd .
   ?gapEnd cco:ont00001904 ?geMeasurement .
   ?geRecord bfo:0000101 ?geMeasurement ; cco:ont00001771 ?gapEndTime .
 

@@ -1,0 +1,1 @@
+2026-12-03 14:02:51,388 ERROR org.obolibrary.robot.ReasonerHelper - The ontology is inconsistent. TIP: use a tool like Protege to find explanations

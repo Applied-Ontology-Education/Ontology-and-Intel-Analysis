@@ -1,0 +1,31 @@
+# CQ7. As of the latest report on each mandate, which mandates are not
+# completed and are either past due or have had their due date moved?
+# Give the first and latest due dates and the line the latest report rests on.
+# This is an indicator question: it reads the history of dated reports,
+# which are never overwritten. A mandate whose latest report is "completed"
+# is left out; so is one whose latest report states no due date.
+PREFIX :     <https://github.com/luay9/meeting-mandate#>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?mandateID ?signal ?firstDue ?latestDue ?asOf ?latestStatus ?document ?locator WHERE {
+  # the latest report on the mandate
+  ?r a :MandateStatusReport ; cco:ont00001808 ?m ; :asOf ?asOf ; :dueDate ?latestDue ;
+     :evidencedBy ?ex .
+  ?m a :Mandate .
+  FILTER NOT EXISTS { ?r2 a :MandateStatusReport ; cco:ont00001808 ?m ; :asOf ?a2 . FILTER (?a2 > ?asOf) }
+  # the earliest report that gives a due date
+  ?r0 a :MandateStatusReport ; cco:ont00001808 ?m ; :asOf ?a0 ; :dueDate ?firstDue .
+  FILTER NOT EXISTS { ?r3 a :MandateStatusReport ; cco:ont00001808 ?m ; :asOf ?a3 ; :dueDate ?d3 . FILTER (?a3 < ?a0) }
+  FILTER NOT EXISTS { ?r :hasStatus :status_completed }
+  OPTIONAL { ?r :hasStatus ?s . ?s rdfs:label ?st }
+  BIND (COALESCE(?st, "not stated") AS ?latestStatus)
+  BIND (IF(?latestDue > ?firstDue, "due date moved",
+        IF(?latestDue < ?asOf, "past due", "")) AS ?signal)
+  FILTER (?signal != "")
+  ?ex :locator ?locator .
+  ?doc obo:BFO_0000178 ?ex ; rdfs:label ?document .   # has continuant part
+  ?id cco:ont00001916 ?m ; rdfs:label ?mandateID .     # designates
+}
+ORDER BY ?mandateID

@@ -1,0 +1,63 @@
+# SHACL shapes for the Meeting & Mandate ontology (v1.0).
+#
+# OWL and SHACL do different jobs here:
+#   - OWL (meeting-mandate.ttl) says what is true of every mandate, excerpt or
+#     report by definition, and HermiT finds contradictions. It is open-world:
+#     a missing fact is unknown, not false.
+#   - SHACL says what the data we hold must contain before we trust an answer.
+#     It is closed-world: a missing source is a violation.
+# Example: "every source excerpt is part of some document" is an OWL axiom
+# (true by definition). "Every mandate we hold has an excerpt we can show" is
+# a SHACL rule: a mandate could exist without one, but we can't defend it.
+#
+# Run on the reasoned file, so inferred types are present:
+#   pyshacl -s shapes.ttl meeting-mandate-full.ttl
+
+@prefix :     <https://github.com/luay9/meeting-mandate#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+
+:MandateShape a sh:NodeShape ;
+    sh:targetClass :Mandate ;
+    sh:property [
+        sh:path [ sh:inversePath cco:ont00001916 ] ;          # designated by
+        sh:qualifiedValueShape [ sh:class :MandateIdentifier ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "A mandate must have an identifier, or the same mandate can't be recognised in another document." ] ;
+    sh:property [
+        sh:path [ sh:inversePath cco:ont00001808 ] ;          # is the subject of
+        sh:qualifiedValueShape [ sh:class :SourceExcerpt ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "A mandate must have at least one source excerpt: a document, a locator and the exact words." ] .
+
+:SourceExcerptShape a sh:NodeShape ;
+    sh:targetClass :SourceExcerpt ;
+    sh:property [ sh:path :locator ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "A source excerpt needs exactly one locator." ] ;
+    sh:property [ sh:path :exactWords ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:message "A source excerpt needs exactly one exact text." ] ;
+    sh:property [ sh:path [ sh:inversePath obo:BFO_0000178 ] ; sh:minCount 1 ;
+        sh:message "A source excerpt must be stated as part of a document we hold." ] ;
+    sh:property [ sh:path cco:ont00001808 ; sh:minCount 1 ; sh:class :Mandate ;
+        sh:message "A source excerpt must be about a mandate." ] .
+
+:MandateStatusReportShape a sh:NodeShape ;
+    sh:targetClass :MandateStatusReport ;
+    sh:property [ sh:path cco:ont00001808 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Mandate ;
+        sh:message "A status report must be about exactly one mandate." ] ;
+    sh:property [ sh:path :asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "A status report needs exactly one 'as of' date, or it can't be put in order." ] ;
+    sh:property [ sh:path :dueDate ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path :hasStatus ; sh:maxCount 1 ;
+        sh:in ( :status_open :status_completed ) ;
+        sh:message "Status, when the source gives one, must come from the mandate status scheme." ] ;
+    sh:property [ sh:path :evidencedBy ; sh:minCount 1 ; sh:class :SourceExcerpt ;
+        sh:message "A status report must point to the excerpt it was read from." ] ;
+    sh:property [ sh:path [ sh:inversePath obo:BFO_0000178 ] ; sh:minCount 1 ;
+        sh:message "A status report must be stated as part of a document we hold." ] .

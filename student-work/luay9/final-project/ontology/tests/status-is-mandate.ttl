@@ -1,0 +1,7 @@
+# Failure test 4c (v1.0): a status report typed as a mandate.
+# A status report describes; a mandate prescribes. CCO makes Descriptive and
+# Prescriptive Information Content Entity disjoint, so HermiT must report
+# the ontology inconsistent.
+@prefix :    <https://github.com/luay9/meeting-mandate#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+:sr_m06_v1_1_b a :Mandate .

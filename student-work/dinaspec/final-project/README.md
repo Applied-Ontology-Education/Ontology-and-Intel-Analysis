@@ -6,12 +6,10 @@
 
 ## 1. Ontology Artifact
 
-The ontology imports the full Common Core Ontologies (CCO) merged release and BFO
-(via CCO), and adds exactly one new class,
-`Act of Ship to Ship Transfer`, as a subclass of CCO's `Act of Cargo
-Transportation` (`ont00000595`). All other instances, (vessels, identifiers,
+The ontology imports the full Common Core Ontologies (CCO), and adds exactly one new class, Act of Ship to Ship Transfer, as a subclass of CCO's Act of Cargo
+Transportation. All other instances, (vessels, identifiers,
 identity change events, flags, AIS gaps, timestamps) are modeled using
-existing CCO/BFO vocabulary with no other new classes or object properties
+existing CCO vocabulary with no other new classes or object properties
 introduced. 
 
 ---
@@ -26,18 +24,16 @@ List). This is a database of individuals, groups, companies, and vessels whose
 assets are blocked and U.S. persons are generally prohibited from
 doing business with. Other jurisdictions maintain their own, separate lists, and
 designation is not consistent across them: a vessel blacklisted by the
-U.S. may not appear on the European Union's list at all. Since being on the list itself is jurisdiction dependent, a better analysis of suspicious activity depends on behavior: identity change, AIS gaps, and
-ship-to-ship (STS) transfers used to evade surveillance, regardless of
+U.S. may not appear on the European Union's list at all. Therefore, a better analysis of suspicious activity depends on behavior: identity change, AIS gaps, and
+ship-to-ship (STS) transfers, regardless of
 which list is doing the watching.
 
 No single one of these behaviors is inherently suspicious. AIS gaps occur
 for seemingly normal reasons (equipment failure, piracy risk-zone transits,
-congested traffic lanes. Flags, names, MMSIs, and ownership change for ordinary
+congested traffic lanes). Flags, names, MMSIs, and ownership change for ordinary
 commercial reasons, and STS transfers are routine in commercial shipping,
 most commonly for refueling. The analytic problem is not
-detecting any one of these behaviors, but it is detecting when they
-*co-occur in a specific temporal sequence* that is a clearer indicator of
-evasion.
+detecting any one of these behaviors, but it is detecting when they simultaneously occur in a specific temporal sequence.
 
 ---
 
@@ -45,13 +41,13 @@ evasion.
 
 Detecting those patterns is exactly what this ontology is built to do: it
 represents vessel identity, flag changes, AIS gaps, and ship-to-ship
-transfers as interrelated events, connected by the temporal relationships
+transfers, connected by the temporal relationships
 between them, so that a specific sequence can be queried.
 
 **This ontology represents:**
 
 - Vessels and their identifiers (MMSI, IMO number, name), linked via
-  CCO's `designates`/`designated by` relation pair
+  CCO's designates/designated by relation pair
 - Identity change, flag change, AIS gaps, and ship-to-ship transfers as timestamped events
 - The temporal relationships between these events (precedence, overlap, and 
   duration threshold comparisons) needed to answer the five competency
@@ -60,8 +56,7 @@ between them, so that a specific sequence can be queried.
 **This ontology deliberately does not represent:**
 
 - **Sanctions-list membership or jurisdiction.** As discussed above, no
-  specific list (OFAC SDN, EU, or otherwise) is modeled, and no attempt is
-  made to reconcile their inconsistencies.
+  specific list (OFAC SDN, EU, or otherwise) is modeled.
 - **Beneficial or corporate ownership.** CQ3, as originally worded,
   referenced a change of "owner." Ownership was
   scoped out of this project: modeling corporate ownership structures,
@@ -79,8 +74,7 @@ between them, so that a specific sequence can be queried.
 
 ## 4. Competency Questions and Intended Analytic Uses
 
-Each competency question corresponds to a tested SPARQL query run against the synthetic scenario data. Results for all five
-are saved in `results/cq_test_results.txt`.
+Each competency question corresponds to a tested SPARQL query run against the synthetic scenario data.
 
 | # | Competency Question | Analytic purpose |
 |---|---|---|
@@ -108,37 +102,35 @@ The scenario was syntheically created with five vessels:
 
 ### Key Classes
 
-- **`Act of Ship to Ship Transfer`** (new class): subclass
-  of CCO's `Act of Cargo Transportation` (`ont00000595`). Represents a
+- **Act of Ship to Ship Transfer** (new class): subclass
+  of CCO's Act of Cargo Transportation. Represents a
   Payload moved from one Watercraft to another at sea. Deliberately kept
   as a thin subclass rather than a heavily axiomatized class because the
-  competency questions need to identify *that* a transfer occurred and
+  competency questions need to identify that a transfer occurred and
   *when*, not characterize cargo type or legality, which is out of scope.
-- **`Watercraft`** (`ont00000440`, reused): CCO's existing class for
-  vessels, inherited through `Vehicle` → `Material Artifact` →
-  `Object` → `Material Entity` → `Independent Continuant` → `Continuant` →
-  `Entity`.
-- **`Stasis`, `Loss of Generically Dependent Continuant`, `Gain of
-  Generically Dependent Continuant`** (`ont00000335`, `ont00000542`,
-  `ont00000013`, reused): a CCO pattern for representing a
+- **Watercraft**: CCO's existing class for
+  vessels, inherited through Vehicle → Material Artifact →
+  Object → Material Entity → Independent Continuant → Continuant →
+  Entity.
+- **Stasis, Loss of GDC, Gain of GDC** : a CCO pattern for representing a
   change of GDC a bearer carries over time. Used to
   model a vessel's identity change.
 
 
 ### Key Relations
 
-- `participates_in` (`bfo:0000056`): links a continuant (a vessel, an
+- participates_in: links a continuant (a vessel, an
   identifier, a physical flag) to a process it takes part in (an identity
   change, an AIS-employment period, an STS transfer)
-- `location_of` (`bfo:0000124`): links a vessel to the physical flag
+- location_of: links a vessel to the physical flag
   object it has
-- `designates` / `designated_by` (`ont00001916` / `ont00001879`): links a
+- designates / designated_by: links a
   Designative Information Content Entity (an identifier) to the entity it
   denotes (a government, for a flag designation; a vessel, for its
   name/MMSI/IMO number)
-- `precedes` (`bfo:0000063`), with `disrupts` (`ont00001888`) and
-  `process_starts` (`ont00001933`) used in places for a more specific
-  ordering: sequences the Stasis/Loss/Gain-of-GDC events that make up an
+- precedes, with disrupts and
+  process_starts used in places for a more specific
+  ordering: sequences the Stasis/Loss/Gain of GDC events that make up an
   identity change
 
 ### Design Pattern Diagrams
@@ -146,9 +138,7 @@ The scenario was syntheically created with five vessels:
 Before writing any Turtle, I built a set of Mermaid diagrams 
 laying out the classes, instances, and relations for each pattern this
 ontology models: MMSI change, name change, flag change, AIS gap, and
-their combination with a ship-to-ship transfer. The synthetic scenario file
-(`scenarios/maritime-sanctions-evasion-scenario.ttl`) implements these
-diagrams directly. 
+their combination with a ship-to-ship transfer. 
 
 ---
 
@@ -158,10 +148,8 @@ diagrams directly.
 - Common Core Ontologies (CCO): the great majority of all classes, relations,
   and modeling patterns in this ontology are reused directly from CCO, with
   only one new class added.
-- Basic Formal Ontology (BFO), imported through CCO,  supplies
-  the top-level continuant/occurrent distinctions and core relations
-  used throughout.
-  
+- Basic Formal Ontology (BFO), imported through CCO, supplies the top-level continuant/occurrent distinctions this ontology is built on.
+
 **Scholarly / standards sources:**
 - U.S. Department of State, U.S. Department of the Treasury, and U.S.
   Coast Guard (2020). *Sanctions Advisory for the Maritime Industry,
@@ -179,11 +167,7 @@ diagrams directly.
 
 This ontology demonstrates that a small set of
 publicly documented sanctions evasion indicators can be formally modeled
-and queried. An analyst (or an automated triage system) could
-use the same query pattern as CQ5 to generate ranked alerts from a live
-AIS and vessel registry feed, prioritizing vessels that show the full
-temporal sequence over those exhibiting only one trait. This works to reduce
-the false positive volume that a single indicator approach would produce.
+and queried. An analyst could use the same query pattern as CQ5 to generate alerts from a live AIS and vessel registry feed, prioritizing vessels that show the full temporal sequence over those exhibiting only one trait. This works to reduce the false positive volume that a single indicator approach would produce.
 
 **Limitations:**
 - **Ownership is out of scope** (Section 3). A vessel that evades purely through
@@ -197,9 +181,9 @@ the false positive volume that a single indicator approach would produce.
 
 
 **What a more mature or operational system would need:**
-- A real data ingestion pipeline mapping live AIS messages and vessel
+- A real data ingestion pipeline mapping live AIS data and vessel
   registry records into this ontology's individuals
-- Explicit ownership/beneficial-ownership modeling, to satisfy CQ3's full
+- Explicit ownership modeling to satisfy CQ3's full
   original scope
 
 
@@ -215,15 +199,15 @@ exit code 0 and no inconsistency reported.
 **2. Reasoner caught modeling errors, fixed.** Three genuine logical
 contradictions were caught by HermiT during development, not by manual
 review:
-   - `bearer_of` (has SDC range) used for a GDC identifier
-   - `has_participant` was used in the wrong direction
-   - `has_date_value` (has Information Bearing Entity domain) asserted
+   - bearer_of (has SDC range) used for a GDC identifier
+   - has_participant was used in the wrong direction
+   - has_date_value (has Information Bearing Entity domain) asserted
      directly on a Measurement ICE (a GDC)
 
 **3. Competency question evaluation against engineered test cases.** Five
-vessels were specifically constructed (Section 4) so that each competency
-question has both vessels that *should* match and vessels that share only
-one superficial trait and *should not* match. All five SPARQL queries
+vessels were specifically constructed so that each competency
+question has both vessels that should  match and vessels that share only
+one superficial trait and should not match. All five SPARQL queries
 were run against the scenario and
 produced exactly the expected results: CQ1 matched all 4
 STS involved vessels; CQ2 matched the 2 vessels with long gaps; CQ3, CQ4,
@@ -235,7 +219,7 @@ one for the flag change.
 **4. Inferred classification inspection.** Materializing inferred class
 assertions over a
 named individual (Vessel1) showed no additional inferred type beyond its
-asserted `Watercraft` type. This was confirmed to be the expected
+asserted Watercraft type. This was confirmed to be the expected
 behavior of ROBOT's direct type materialization (it reports only the most
 specific type per individual) rather than evidence of a problem, and the
 full asserted superclass chain (Watercraft → Vehicle → Material Artifact →

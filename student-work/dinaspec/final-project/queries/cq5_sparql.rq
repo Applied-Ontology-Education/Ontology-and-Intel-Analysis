@@ -1,0 +1,83 @@
+# CQ5: Which vessels exhibit a specified sequence of identity/flag change,
+# AIS gap, and ship-to-ship transfer within a defined window? (7-day window
+# here, measured from identity change to the end of the AIS gap. "Identity
+# change" here covers both identifier change (MMSI/name) and flag change,
+# consistent with how CQ3 defines it.)
+
+PREFIX : <https://example.org/maritime-sanctions-evasion/scenario#>
+PREFIX classes: <https://example.org/maritime-sanctions-evasion#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?vessel
+       (SAMPLE(?vesselLabel) AS ?vesselName)
+       (GROUP_CONCAT(DISTINCT ?il; separator=", ") AS ?identifiers)
+       (GROUP_CONCAT(DISTINCT ?fl; separator=", ") AS ?flag)
+       ?changeTime ?gapStartTime ?gapEndTime ?transferStart ?transferEnd
+WHERE {
+  ?vessel rdfs:label ?vesselLabel .
+
+  # Step 1: identity change
+  # Branch A: identifier change (MMSI/name via Loss of GDC)
+  # Branch B: flag change (Act of Motion)
+  {
+    {
+      ?vessel cco:ont00001879 ?identifier .
+      ?identifier bfo:0000056 ?change .
+      ?change a cco:ont00000542 .
+    }
+    UNION
+    {
+      ?vessel bfo:0000124 ?flag_ .
+      ?flag_ bfo:0000056 ?change .
+      ?change a cco:ont00000357 .
+    }
+  }
+
+  # Retrieve the time of either type of identity change
+  ?change bfo:0000199 ?changeRegion .
+  ?changeRegion cco:ont00001904 ?cMeasurement .
+  ?cRecord bfo:0000101 ?cMeasurement ;
+           cco:ont00001771 ?changeTime .
+
+  # Step 2: AIS gap, starting after the identity change
+  ?vessel bfo:0000056 ?aisEmployment1 , ?aisEmployment2 .
+  ?aisEmployment1 cco:ont00002081 ?gapStart .
+  ?gapStart cco:ont00001904 ?gsMeasurement .
+  ?gsRecord bfo:0000101 ?gsMeasurement ; cco:ont00001771 ?gapStartTime .
+  ?aisEmployment2 cco:ont00002080 ?gapEnd .
+  ?gapEnd cco:ont00001904 ?geMeasurement .
+  ?geRecord bfo:0000101 ?geMeasurement ; cco:ont00001771 ?gapEndTime .
+
+  # Step 3: ship-to-ship transfer, overlapping the gap
+  ?vessel bfo:0000056 ?transfer .
+  ?transfer a classes:Act_of_Ship_to_Ship_Transfer ;
+            bfo:0000199 ?transferRegion .
+  ?transferRegion bfo:0000221 ?tStartInst ; bfo:0000224 ?tEndInst .
+  ?tStartInst cco:ont00001904 ?tsMeasurement .
+  ?tsRecord bfo:0000101 ?tsMeasurement ; cco:ont00001771 ?transferStart .
+  ?tEndInst cco:ont00001904 ?teMeasurement .
+  ?teRecord bfo:0000101 ?teMeasurement ; cco:ont00001771 ?transferEnd .
+
+  BIND(?changeTime + "P7D"^^xsd:duration AS ?deadline)
+  FILTER (?gapStartTime > ?changeTime)
+  FILTER (?transferStart <= ?gapEndTime && ?transferEnd >= ?gapStartTime)
+  FILTER (?gapEndTime <= ?deadline)
+
+  OPTIONAL {
+    ?vessel cco:ont00001879 ?ident .
+    ?ident rdfs:label ?identLabel .
+  }
+  OPTIONAL {
+    ?vessel bfo:0000124 ?physFlag .
+    ?physFlag bfo:0000101 ?flagICE .
+    ?flagICE cco:ont00001916 ?flagCountry .
+    ?flagCountry rdfs:label ?flagLabel .
+  }
+  BIND(COALESCE(?identLabel, "") AS ?il)
+  BIND(COALESCE(?flagLabel, "") AS ?fl)
+}
+GROUP BY ?vessel ?changeTime ?gapStartTime ?gapEndTime ?transferStart ?transferEnd
+ORDER BY ?vessel

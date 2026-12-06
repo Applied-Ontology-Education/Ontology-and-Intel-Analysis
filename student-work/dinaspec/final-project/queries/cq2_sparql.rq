@@ -1,0 +1,48 @@
+# CQ2: Which vessels had an AIS transmission gap longer than a specified
+# duration? Threshold used in query: 48 hours.
+
+
+PREFIX : <https://example.org/maritime-sanctions-evasion/scenario#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?vessel
+       (SAMPLE(?vesselLabel) AS ?vesselName)
+       (GROUP_CONCAT(DISTINCT ?il; separator=", ") AS ?identifiers)
+       (GROUP_CONCAT(DISTINCT ?fl; separator=", ") AS ?flag)
+       ?gapStartTime ?gapEndTime
+WHERE {
+  ?vessel a cco:ont00000440 ;
+          bfo:0000056 ?aisEmployment1 , ?aisEmployment2 ;
+          rdfs:label ?vesselLabel .
+
+  ?aisEmployment1 cco:ont00002081 ?gapStart .
+  ?gapStart cco:ont00001904 ?gapStartMeasurement .
+  ?gapStartRecord bfo:0000101 ?gapStartMeasurement ;
+                  cco:ont00001771 ?gapStartTime .
+
+  ?aisEmployment2 cco:ont00002080 ?gapEnd .
+  ?gapEnd cco:ont00001904 ?gapEndMeasurement .
+  ?gapEndRecord bfo:0000101 ?gapEndMeasurement ;
+                cco:ont00001771 ?gapEndTime .
+
+  BIND(?gapStartTime + "PT48H"^^xsd:duration AS ?threshold)
+  FILTER (?gapEndTime > ?threshold)
+
+  OPTIONAL {
+    ?vessel cco:ont00001879 ?ident .
+    ?ident rdfs:label ?identLabel .
+  }
+  OPTIONAL {
+    ?vessel bfo:0000124 ?physFlag .
+    ?physFlag bfo:0000101 ?flagICE .
+    ?flagICE cco:ont00001916 ?flagCountry .
+    ?flagCountry rdfs:label ?flagLabel .
+  }
+  BIND(COALESCE(?identLabel, "") AS ?il)
+  BIND(COALESCE(?flagLabel, "") AS ?fl)
+}
+GROUP BY ?vessel ?gapStartTime ?gapEndTime
+ORDER BY ?vessel

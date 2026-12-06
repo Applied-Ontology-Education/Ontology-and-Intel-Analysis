@@ -31,8 +31,6 @@
 # --- Identity change: MMSI (Stasis / Loss / Gain of GDC) ---
 # Per the course Mermaid diagrams: the IDENTIFIER (a GDC) is the
 # participant in the Stasis/Loss/Gain processes, not the vessel.
-# participates_in's domain explicitly permits GDCs (confirmed against
-# the real merged CCO file), so this is a correct use of the relation.
 
 :MMSI_1 a cco:ont00000077 ; rdfs:label "MMSI 123456789 (old)" .
 :MMSI_2 a cco:ont00000077 ; rdfs:label "MMSI 987654321 (new)" .
@@ -77,7 +75,7 @@
 
 :Loss_of_GDC_1
     cco:ont00001888 :Stasis_1 ;        # disrupts
-    bfo:0000063 :Gain_of_GDC_1 .       # precedes (discrete, non-overlapping events)
+    bfo:0000063 :Gain_of_GDC_1 .       # precedes 
 
 :Gain_of_GDC_1
     cco:ont00001933 :Stasis_2 .        # process_starts

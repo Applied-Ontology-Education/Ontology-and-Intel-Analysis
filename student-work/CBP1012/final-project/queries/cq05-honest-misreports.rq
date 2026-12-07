@@ -1,0 +1,13 @@
+# CQ5. Which sources sincerely reported claims assessed inaccurate WITHOUT deceptive intent? (truly non-deceptive honest misreports; OWA-safe via SPARQL NOT EXISTS)
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?source ?claim WHERE {
+  ?act a drv:SincereInaccurateAssertion ;
+       cco:ont00001833 ?source ;
+       drv:communicatesClaim ?claim .
+  ?claim a drv:ClaimAssessedInaccurate .
+  FILTER NOT EXISTS { ?act a drv:DeceptiveAct }
+}

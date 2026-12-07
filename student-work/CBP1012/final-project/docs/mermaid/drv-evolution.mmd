@@ -1,0 +1,34 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Arial, Helvetica, sans-serif', 'fontSize': '14px', 'lineColor': '#B45309', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#CBD5E1', 'edgeLabelBackground': '#FFFFFF', 'primaryTextColor': '#0F172A'}, 'flowchart': {'nodeSpacing': 26, 'rankSpacing': 60, 'padding': 12}}}%%
+flowchart LR
+    classDef old fill:#E8ECEF,stroke:#64748B,stroke-width:2px,color:#0F172A
+    classDef new fill:#DCEBFA,stroke:#1D4ED8,stroke-width:2px,color:#0F172A
+    classDef legend fill:#FFFFFF,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+
+    subgraph V01["v0.1 (Presentation 1 — Initial Pattern)"]
+        direction TB
+        O1["<b>1. FalseStatement</b><br/>Built-in subclass of Statement<br/><i>(cannot represent analyst disagreement)</i>"]:::old
+        O2["<b>2. Traditional LIE-T</b><br/>Assertion AND communicates some FalseStatement<br/>AND realizes some IntentionToDeceive"]:::old
+        O3["<b>3. Communication-only deception</b><br/>Intention under obo:BFO_0000017<br/><i>(misses decoys; no Person-only constraint)</i>"]:::old
+        O4["<b>4. Flat conclusions & no SHACL</b><br/>No transitive ancestry; OWA gaps<br/><i>(no completeness validation)</i>"]:::old
+    end
+
+    subgraph V11["v1.1 (Presentation 2 & Final Project — Tested OWL + SHACL)"]
+        direction TB
+        N1["<b>1. Symmetric Analytic Assessments</b><br/>drv:VeracityAssessment & drv:SincerityAssessment<br/><i>(ContestedClaim & ContestedSincerityAssertion; Rule of Objectivity)</i>"]:::new
+        N2["<b>2. Lackey's LIE-L (Assessment Layer)</b><br/>drv:Lie = drv:AssertionAssessedInsincere<br/>AND obo:BFO_0000055 some drv:DeceptiveIntention (deceive | conceal)"]:::new
+        N3["<b>3. DisplayAct + BFO:disposition (Person only)</b><br/>drv:DisplayAct + drv:isInducedBy for decoys;<br/>drv:Intention subClassOf obo:BFO_0000016 inhering in cco:ont00001262 only"]:::new
+        N4["<b>4. Transitive Ancestry + SPARQL + SHACL</b><br/>drv:hasEvidentialAncestor; OWA-safe CQ5 & CQ7;<br/>SHACL min/max 1 shapes (85/85 checks; 1,472 CCO+BFO classes)"]:::new
+    end
+
+    subgraph LEGEND["Legend & Base URIs / IRIs"]
+        direction TB
+        L1["<b>Grey Box:</b> v0.1 Initial Design (Presentation 1)"]:::old
+        L2["<b>Blue Box:</b> v1.1 Upgraded & Tested Design (Presentation 2 / Final)"]:::new
+        L3["<b>Amber Arrow (==>):</b> Design revision motivated by edge-case & BFO/OWA testing<br/><b>drv:</b> https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#<br/><b>cco:</b> https://www.commoncoreontologies.org/  |  <b>obo:</b> http://purl.obolibrary.org/obo/"]:::legend
+    end
+
+    O1 ==> N1
+    O2 ==> N2
+    O3 ==> N3
+    O4 ==> N4
+    V11 ~~~ LEGEND

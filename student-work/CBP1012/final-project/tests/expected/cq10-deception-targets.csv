@@ -1,0 +1,6 @@
+intention,bearer,target,act
+orchidDeceiveIntention,sourceOrchid,bdia,orchidStatement1
+orchidDeceiveIntention,sourceOrchid,bdia,orchidStatement2
+redlandDeceiveIntention,redlandDeceptionCommander,bdia,decoyDeployment
+spokespersonDeceiveIntention,redlandSpokesperson,bdia,spokespersonStatement
+detaineeConcealIntention,detaineeK,bdia,detaineeStatement

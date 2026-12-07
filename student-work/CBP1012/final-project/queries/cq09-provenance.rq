@@ -1,0 +1,13 @@
+# CQ9. For the conclusion 'Port Kessel is Redland's main effort', trace every evidential ancestor back to the act and agent that produced it.
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT DISTINCT ?ancestor ?act ?agent WHERE {
+  ex:conclusionMainEffort drv:basedOnEvidence+ ?ancestor .
+  { ?act drv:communicatesClaim ?ancestor }
+  UNION { ?ancestor drv:isInducedBy ?act }
+  UNION { ?act drv:producesConclusion ?ancestor }
+  ?act cco:ont00001833 ?agent .
+}

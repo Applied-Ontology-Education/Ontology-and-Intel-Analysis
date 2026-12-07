@@ -1,0 +1,11 @@
+# CQ4. Which lies communicated a claim that was assessed accurate? (why truth value alone cannot represent deception)
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?act ?claim WHERE {
+  ?act a drv:LieWithAccurateContent ;
+       drv:communicatesClaim ?claim .
+  ?claim a drv:ClaimAssessedAccurate .
+}

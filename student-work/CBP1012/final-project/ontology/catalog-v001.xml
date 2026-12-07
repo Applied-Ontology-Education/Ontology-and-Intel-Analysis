@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <!-- Local DRV modules -->
+    <uri name="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv" uri="drv-core.ttl"/>
+    <uri name="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/1.2.0/drv-core" uri="drv-core.ttl"/>
+    <uri name="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/cco-alignment" uri="drv-cco-alignment.ttl"/>
+    <uri name="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples" uri="drv-examples.ttl"/>
+
+    <!-- BFO 2020 Core -->
+    <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl" uri="../imports/bfo-core.ttl"/>
+    <uri name="http://purl.obolibrary.org/obo/bfo.owl" uri="../imports/bfo-core.ttl"/>
+
+    <!-- Common Core Ontologies (CCO 2.0, release 2026-08-13) -->
+    <uri name="https://www.commoncoreontologies.org/AgentOntology" uri="../imports/cco-AgentOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/ArtifactOntology" uri="../imports/cco-ArtifactOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/CurrencyUnitOntology" uri="../imports/cco-CurrencyUnitOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/EventOntology" uri="../imports/cco-EventOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/ExtendedRelationOntology" uri="../imports/cco-ExtendedRelationOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/FacilityOntology" uri="../imports/cco-FacilityOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/GeospatialOntology" uri="../imports/cco-GeospatialOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/InformationEntityOntology" uri="../imports/cco-InformationEntityOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/QualityOntology" uri="../imports/cco-QualityOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/TimeOntology" uri="../imports/cco-TimeOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/UnitsOfMeasureOntology" uri="../imports/cco-UnitsOfMeasureOntology.ttl"/>
+</catalog>

@@ -1,0 +1,43 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Arial, Helvetica, sans-serif', 'fontSize': '14px', 'lineColor': '#475569', 'clusterBkg': '#F8FAFC', 'clusterBorder': '#CBD5E1', 'edgeLabelBackground': '#FFFFFF', 'primaryTextColor': '#0F172A'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 28, 'rankSpacing': 60, 'padding': 12}}}%%
+flowchart LR
+    classDef row fill:#1B365D,stroke:#1B365D,stroke-width:2px,color:#FFFFFF
+    classDef deceptive fill:#FEF3C7,stroke:#B45309,stroke-width:2.5px,color:#0F172A
+    classDef honest fill:#E6F4EA,stroke:#15803D,stroke-width:2px,color:#0F172A
+    classDef neutral fill:#E8ECEF,stroke:#64748B,stroke-width:2px,color:#0F172A
+    classDef note fill:#FFFFFF,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+
+    subgraph GRID["Truth Value Is Not Enough: Assessed Sincerity & Deceptive Intention Define Deception"]
+        direction LR
+        S1["<b>Assessed INSINCERE</b><br/>drv:AssertionAssessedInsincere"]:::row
+        S2["<b>Assessed SINCERE</b><br/>drv:AssertionAssessedSincere"]:::row
+        S3["<b>No Assertion (Physical Act)</b><br/>drv:DisplayAct<br/>(disjoint w/ cco:ont00000402)"]:::row
+
+        D1["<b>drv:Lie</b> (subClassOf drv:DeceptiveAct)<br/>drv:DeceitfulLie | drv:ConcealingLie<br/><i>Claim may be accurate OR inaccurate</i>"]:::deceptive
+        N1["<b>Insincere, no deceptive aim</b><br/>Not a drv:Lie under Lackey LIE-L<br/><i>(rare; left unclassified)</i>"]:::neutral
+
+        D2["<b>drv:Palter</b> (subClassOf drv:DeceptiveAct)<br/>Sincere words used to mislead<br/><i>If inaccurate: also drv:SincereInaccurateAssertion</i>"]:::deceptive
+        H2["<b>Non-deceptive sincere assertion</b><br/>If drv:ClaimAssessedInaccurate + no drv:DeceptiveAct:<br/><b>HONEST MISREPORT (SPARQL CQ5)</b>"]:::honest
+
+        D3["<b>drv:DeceptiveDisplay</b> (subClassOf drv:DeceptiveAct)<br/>Inflatable decoys, camouflage<br/><i>Deception with zero words</i>"]:::deceptive
+        N3["<b>Ordinary physical activity</b><br/>No deceptive intention realized"]:::neutral
+
+        S1 -->|"realizes drv:DeceptiveIntention<br/>(obo:BFO_0000055)"| D1
+        S1 -.->|"no deceptive intention"| N1
+
+        S2 -->|"realizes drv:DeceptiveIntention<br/>(obo:BFO_0000055)"| D2
+        S2 -.->|"no deceptive intention (CQ5)"| H2
+
+        S3 -->|"realizes drv:DeceptiveIntention<br/>(obo:BFO_0000055)"| D3
+        S3 -.->|"no deceptive intention"| N3
+    end
+
+    subgraph LEGEND["Legend & Base URIs / IRIs"]
+        direction TB
+        L1["<b>Navy Box:</b> Assertion / Act Category"]:::row
+        L2["<b>Amber Box:</b> drv:DeceptiveAct (realizes drv:DeceptiveIntention)"]:::deceptive
+        L3["<b>Green Box:</b> Non-deceptive Honest Misreport (SPARQL CQ5)"]:::honest
+        L4["<b>Grey Box:</b> Unclassified / Ordinary Activity"]:::neutral
+        L5["<b>Arrows:</b> Solid = realizes deceptive intent · Dashed = no deceptive intent<br/><b>Note:</b> drv:ClaimAssessedInaccurate can occur in ANY branch.<br/><b>drv:</b> https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#<br/><b>cco:</b> https://www.commoncoreontologies.org/  |  <b>obo:</b> http://purl.obolibrary.org/obo/"]:::note
+    end
+
+    GRID ~~~ LEGEND

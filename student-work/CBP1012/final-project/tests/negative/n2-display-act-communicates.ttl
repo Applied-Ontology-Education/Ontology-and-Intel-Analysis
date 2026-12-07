@@ -1,0 +1,9 @@
+# N2: a decoy (display act) cannot also communicate a claim (DisplayAct disjoint with Act of Communication; communicatesClaim has domain Act of Communication).
+@prefix drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix : <urn:drv-negative-test#> .
+
+:decoy a drv:DisplayAct ; drv:communicatesClaim :c .
+:c a drv:Claim .

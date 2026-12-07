@@ -1,0 +1,44 @@
+@prefix drv:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+#################################################################
+#  DRV ↔ CCO alignment module (optional)
+#
+#  Kept separate from drv-core.ttl on purpose: these axioms make
+#  claims ABOUT imported CCO terms. Someone who disagrees with them
+#  can drop this file and keep the rest of DRV unchanged.
+#################################################################
+
+<https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/cco-alignment>
+    a owl:Ontology ;
+    owl:imports <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv> ;
+    owl:versionInfo "1.2.0" ;
+    dcterms:title "DRV — CCO alignment axioms"@en .
+
+# Alignment axiom A1:
+# CCO's Act of Deceptive Communication (cco:ont00000971, imported via
+# cco:EventOntology) is defined as "intended to mislead". In DRV terms
+# that means it realizes an intention to deceive. So every CCO Act of
+# Deceptive Communication is classified by the reasoner as a
+# drv:DeceptiveAct. The reverse does NOT hold: DRV deceptive acts also
+# include decoys (no communication) and concealing lies (no intent to
+# mislead, only to hide).
+cco:ont00000971 rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:IntentionToDeceive ] .
+
+# Alignment note A2 (annotation only, not an axiom):
+cco:ont00000971 skos:scopeNote "DRV alignment note: CCO's definition also requires 'distortion or falsification of evidence' and a reaction 'prejudicial to the interests of the audience'. Paltering (true statements used to mislead) does not falsify evidence, and some deception benefits its target, so DRV's DeceptiveAct is deliberately broader than this CCO class."@en .
+
+# Alignment axiom A3:
+# In CCO, Person (an Animal / Organism / BFO:object) and Organization
+# (a Group of Agents / BFO:object aggregate) are never co-instantiated,
+# though CCO does not declare them explicitly disjoint. Declaring
+# Person owl:disjointWith Organization here allows HermiT to reject any
+# mental disposition (drv:Intention) asserted to inhere in an Organization
+# (negative test N5).
+cco:ont00001262 owl:disjointWith cco:ont00001180 .

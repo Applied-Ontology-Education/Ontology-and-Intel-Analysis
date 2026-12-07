@@ -1,0 +1,13 @@
+# CQ2. Which assertions are lies, who told them, and was each lie deceitful (aimed at a false belief) or concealing (aimed at hiding information)?
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?act ?agent ?kind WHERE {
+  ?act a drv:Lie ;
+       cco:ont00001833 ?agent .
+  OPTIONAL { ?act a drv:DeceitfulLie . BIND("deceitful" AS ?k1) }
+  OPTIONAL { ?act a drv:ConcealingLie . BIND("concealing" AS ?k2) }
+  BIND(COALESCE(?k1, ?k2, "unspecified") AS ?kind)
+}

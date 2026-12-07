@@ -1,0 +1,12 @@
+# CQ8. Which claims have conflicting veracity assessments, and who holds each view?
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?claim ?assessor ?value WHERE {
+  ?claim a drv:ContestedClaim .
+  ?assessment drv:assesses ?claim ;
+              drv:hasAssessor ?assessor ;
+              drv:hasVeracityValue ?value .
+}

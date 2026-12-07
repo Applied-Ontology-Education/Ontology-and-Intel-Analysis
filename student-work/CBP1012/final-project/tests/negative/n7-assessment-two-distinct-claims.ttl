@@ -1,0 +1,10 @@
+# N7: one veracity assessment cannot assess two distinct claims (FunctionalProperty drv:assesses + owl:differentFrom).
+@prefix drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix : <urn:drv-negative-test#> .
+
+:c1 a drv:Claim .
+:c2 a drv:Claim ; owl:differentFrom :c1 .
+:a a drv:VeracityAssessment ; drv:assesses :c1 , :c2 ; drv:hasVeracityValue drv:accurate .

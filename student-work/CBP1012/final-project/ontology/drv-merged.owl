@@ -1,0 +1,1735 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:cco="https://www.commoncoreontologies.org/"
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:drv="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#"
+   xmlns:obo="http://purl.obolibrary.org/obo/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b19">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#spokespersonStatement"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b20"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb97">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Lie"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb98"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionNoOffensive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdfs:label xml:lang="en">Redland is not preparing a land offensive this season.</rdfs:label>
+    <drv:basedOnEvidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNoCrossing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">veracity value</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb9"/>
+    <skos:definition xml:lang="en">A descriptive information content entity used in a veracity assessment to record whether the assessed claim was judged to correspond to reality.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb84">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#LieWithAccurateContent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">lie with accurate content</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb95"/>
+    <skos:definition xml:lang="en">A lie that communicates a claim assessed accurate: the liar was assessed to believe it false, but it was in fact judged true.</skos:definition>
+    <skos:scopeNote xml:lang="en">Exists to show that truth value alone is insufficient to represent deception.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sourceBirch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">HUMINT source BIRCH</rdfs:label>
+    <obo:BFO_0000196 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#birchSourceRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#birchStatement1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdfs:label xml:lang="en">BIRCH report statement</rdfs:label>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sourceBirch"/>
+    <drv:communicatesClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystARole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalystRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assessConclA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionAmphibious"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNeverMetCourier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">Detainee K has never met the courier.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00001833">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has agent</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000057"/>
+    <owl:inverseOf rdf:resource="https://www.commoncoreontologies.org/ont00001787"/>
+    <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <rdfs:range rdf:resource="https://www.commoncoreontologies.org/ont00001017"/>
+    <skos:definition xml:lang="en">x has agent y =Def y agent in x.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/AgentOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb61">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityAssessment"/>
+    <owl:someValuesFrom rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb62"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ContestedSincerityAssertion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">contested sincerity assertion</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb68"/>
+    <skos:definition xml:lang="en">An assertion that at least one sincerity assessment judges sincere and at least one judges insincere.</skos:definition>
+    <skos:scopeNote xml:lang="en">Symmetric with ContestedClaim: two analysts may disagree on whether a source believed what they said without triggering an OWL contradiction.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb111">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasEvidentialAncestor"/>
+    <owl:someValuesFrom rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb112"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandSpokesperson">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Redland MoD spokesperson</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb10"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sincAssess001">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <drv:assessesSincerityOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidStatement1"/>
+    <drv:hasSincerityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionRoutineExercise">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdfs:label xml:lang="en">Current Redland troop activity is a routine exercise only.</rdfs:label>
+    <drv:basedOnEvidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimExerciseSchedule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#assessesSincerityOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">assesses sincerity of</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://www.commoncoreontologies.org/ont00001808"/>
+    <owl:inverseOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityAssessment"/>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <rdfs:range rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <skos:definition xml:lang="en">Relates a sincerity assessment to the single assertion (act of representative communication) whose asserter's sincerity it judges. A functional specialization of CCO 'is about'.</skos:definition>
+    <skos:scopeNote xml:lang="en">Symmetric with drv:assesses. Mandatory min 1 / max 1 completeness is enforced by SHACL.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess004a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyObjects"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveDisplay">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">deceptive display</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb79"/>
+    <skos:definition xml:lang="en">A display act that realizes a deceptive intention, e.g. deploying decoys. Deception with no statement at all.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb32">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000197"/>
+    <owl:allValuesFrom rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ConcealingLie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">concealing lie</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb91"/>
+    <skos:definition xml:lang="en">A lie that realizes an intention to conceal information, e.g. Lackey's coercion-lies and bald-faced lies. LIE-T cannot classify these as lies; LIE-L, which DRV adopts, can.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceitfulLie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">deceitful lie</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb87"/>
+    <skos:definition xml:lang="en">A lie that realizes an intention to deceive (to create a false belief). The traditional LIE-T case.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystB">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Analyst B</rdfs:label>
+    <obo:BFO_0000196 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystBRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000379">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Act of Representative Communication</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000402"/>
+    <skos:definition xml:lang="en">An Act of Communication that commits a speaker to the truth of the expressed content.</skos:definition>
+    <skos:scopeNote xml:lang="en">DRV uses this CCO class as its notion of ASSERTION (Lackey's 'states that p'). Jokes, irony and play-acting are communication but not representative communication, so they can never be classified as lies.</skos:scopeNote>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/EventOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess001">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimBrigadeAtKessel"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b2">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimBrigadeAtKessel"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb86">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb84"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Intention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">intention</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000016"/>
+    <rdfs:subClassOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb31"/>
+    <rdfs:subClassOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb32"/>
+    <skos:definition xml:lang="en">A disposition (mental disposition) that inheres in a person and is realized in acts the person performs in order to bring about some intended outcome.</skos:definition>
+    <skos:scopeNote xml:lang="en">Placed under BFO:disposition (BFO_0000016) rather than directly under BFO:realizable entity (BFO_0000017), because in BFO 2020 realizable entity is exhaustively partitioned into disposition and role. Inheres ONLY in a Person (cco:ont00001262), never in an Organization (BFO:object aggregate): organizations lack minds, so organizational deception is anchored via an individual commander's intention realized in an act performed in the organization's operation.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityValue"/>
+    <rdfs:label xml:lang="en">insincere</rdfs:label>
+    <skos:definition xml:lang="en">Judgment that the asserter believed the asserted claim to be false at the time of asserting it.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb59">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb53"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb72">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#containsClaim"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedInaccurate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DisplayAct">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">display act</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000005"/>
+    <owl:disjointWith rdf:resource="https://www.commoncoreontologies.org/ont00000402"/>
+    <skos:definition xml:lang="en">An act that creates or changes perceptible physical features of the world (e.g. decoys, camouflage, staged movements) so that observers form beliefs, without communicating any claim.</skos:definition>
+    <skos:scopeNote xml:lang="en">Disjoint with Act of Communication. This captures deception in which the deceiver never states anything at all.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystE">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Analyst E</rdfs:label>
+    <obo:BFO_0000196 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystERole"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b14">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionRoutineExercise"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb50">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedAccurate"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb51"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00002043">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Report</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000958"/>
+    <skos:definition xml:lang="en">A Document Content entity that conveys an account of some event, situation, or the result of some observation or inquiry.</skos:definition>
+    <rdfs:comment xml:lang="en">In CCO, Report is a subclass of Document Content Entity, itself an Information Content Entity; the intermediate classes are omitted here.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/InformationEntityOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb105">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedSincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb106"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isInducedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is induced by</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isInfluencedBy"/>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:range rdf:resource="https://www.commoncoreontologies.org/ont00000005"/>
+    <skos:definition xml:lang="en">Relates a claim to an act that did not communicate the claim but causally shaped its formation, e.g. an imagery report about objects that are decoys.</skos:definition>
+    <skos:example xml:lang="en">An imagery claim '40 armoured vehicles at Port Kessel' is induced by the act of deploying inflatable decoys.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb76">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb26">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb27"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#spokespersonStatement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdfs:label xml:lang="en">Redland MoD press statement</rdfs:label>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandSpokesperson"/>
+    <drv:communicatesClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNoCrossing"/>
+    <obo:BFO_0000055 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#spokespersonDeceiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">veracity assessment</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticAssessment"/>
+    <owl:disjointWith rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <skos:definition xml:lang="en">An analytic assessment in which an agent judges whether a single claim corresponds to reality, with a veracity value and, optionally, a confidence level.</skos:definition>
+    <skos:scopeNote xml:lang="en">KEY DESIGN DECISION: DRV never asserts that a claim IS true or false. It records who judged it accurate or inaccurate, with what confidence. Uniqueness (max 1 claim, max 1 value) is enforced in OWL via FunctionalProperty + AllDifferent; mandatory min 1 / max 1 completeness is enforced by SHACL to avoid OWA false passes.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analysisA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystA"/>
+    <drv:producesConclusion rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionAmphibious"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb53">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityAssessment"/>
+    <owl:someValuesFrom rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb54"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess003b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#lowConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystB"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001180"/>
+    <rdfs:label xml:lang="en">Blueland Defence Intelligence Agency (fictional)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb65">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb63"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#undetermined">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityValue"/>
+    <rdfs:label xml:lang="en">undetermined</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb39">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb40"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb20">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincerityUndetermined"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb102">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb100"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb16">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#lowConfidence"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityValue"/>
+    <rdfs:label xml:lang="en">inaccurate</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb42">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isAssessedBy"/>
+    <owl:someValuesFrom rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb43"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b8">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNeverMetCourier"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedInaccurate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">claim assessed inaccurate</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb33"/>
+    <skos:definition xml:lang="en">A claim that some veracity assessment judges inaccurate. DRV's assessment-level representation of a 'false statement'.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sincAssess003b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <drv:assessesSincerityOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#birchStatement1"/>
+    <drv:hasSincerityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#lowConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00001262">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000030"/>
+    <skos:definition xml:lang="en">An Animal that is a member of the species Homo sapiens.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/AgentOntology"/>
+    <owl:disjointWith rdf:resource="https://www.commoncoreontologies.org/ont00001180"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb60">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb66"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">deceptive intention</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Intention"/>
+    <skos:definition xml:lang="en">An intention of a person to be deceptive toward some agent or organization: to bring about a false belief in them, or to conceal information from them.</skos:definition>
+    <dcterms:source xml:lang="en">Lackey, J. (2013). Lies and deception: an unhappy divorce. Analysis 73(2), 236-247.</dcterms:source>
+    <skos:scopeNote xml:lang="en">No covering axiom: Lackey says her deceive/conceal split 'does not fully capture all of the ways of being deceptive', so DeceptiveIntention is left open to further subtypes.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasConfidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">has confidence</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticAssessment"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ConfidenceLevel"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb55">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityValue"/>
+    <owl:hasValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincere"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001180"/>
+    <rdfs:label xml:lang="en">BDIA post-event validation cell (fictional)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb101">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedSincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb102"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000020">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">specifically dependent continuant</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb35">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb37"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/cco-alignment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionInfo>1.1.0</owl:versionInfo>
+    <dcterms:title xml:lang="en">DRV — CCO alignment axioms</dcterms:title>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb8">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincerityUndetermined"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#producesConclusion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">produces conclusion</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <owl:inverseOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isConclusionOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptionTaintedConclusion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">deception-tainted conclusion</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb110"/>
+    <skos:definition xml:lang="en">An analytic conclusion with at least one evidential ancestor that was communicated in, or induced by, a deceptive act.</skos:definition>
+    <skos:scopeNote xml:lang="en">'Tainted' does not mean wrong: a conclusion can rest on deceptive input and still be accurate.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">analytic conclusion</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:subClassOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb29"/>
+    <skos:definition xml:lang="en">A claim that is the output of an intelligence analysis act, as opposed to a claim received from a source.</skos:definition>
+    <skos:scopeNote xml:lang="en">Modeled as a kind of Claim so that the same veracity machinery applies to analysts' outputs and to sources' inputs.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assessConclE">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionRoutineExercise"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedAccurate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">claim assessed accurate</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb41"/>
+    <skos:definition xml:lang="en">A claim that some veracity assessment judges accurate.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb41">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb47"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000054">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has realization</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess006">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNeverMetCourier"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#lowConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Analyst A</rdfs:label>
+    <obo:BFO_0000196 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystARole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sincAssess006">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <drv:assessesSincerityOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeStatement"/>
+    <drv:hasSincerityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb85">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedInsincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb86"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b11">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionMainEffort"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionMainEffort">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdfs:label xml:lang="en">Port Kessel is Redland's main effort.</rdfs:label>
+    <drv:basedOnEvidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionAmphibious"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has sincerity assessment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000003">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">occurrent</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000001"/>
+    <owl:disjointWith rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isDirectedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is directed at</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Intention"/>
+    <rdfs:range rdf:resource="https://www.commoncoreontologies.org/ont00001017"/>
+    <skos:definition xml:lang="en">Relates an intention to the agent (person or organization) it is aimed at, e.g. the intended victim of a deception.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb70">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedInsincere"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000030">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">object</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb36">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasVeracityValue"/>
+    <owl:hasValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00001180">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Organization</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000027"/>
+    <skos:definition xml:lang="en">A Group of Agents which can be the bearer of roles, has members, and has a set of organization rules.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/AgentOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sincAssess005">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <drv:assessesSincerityOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#spokespersonStatement"/>
+    <drv:hasSincerityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincere"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analysisE">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystE"/>
+    <drv:producesConclusion rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionRoutineExercise"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#communicatesClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">communicates claim</rdfs:label>
+    <rdfs:domain rdf:resource="https://www.commoncoreontologies.org/ont00000402"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <owl:inverseOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isClaimCommunicatedIn"/>
+    <skos:definition xml:lang="en">Relates an act of communication to a claim whose content the act conveys to its audience.</skos:definition>
+    <skos:scopeNote xml:lang="en">Deliberately NOT a sub-property of BFO 'has participant': in BFO a generically dependent continuant takes part in a process only through a concretization. Routing through information bearing entities is listed as future work.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb27">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb28"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb117">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptionTaintedConclusion"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#MistakenConclusion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">mistaken conclusion</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb107"/>
+    <skos:definition xml:lang="en">An analytic conclusion assessed inaccurate.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeConcealIntention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToConceal"/>
+    <obo:BFO_0000197 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeK"/>
+    <drv:isDirectedAt rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdia"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasEvidentialAncestor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">has evidential ancestor</rdfs:label>
+    <skos:definition xml:lang="en">Transitive closure of 'based on evidence': a claim reachable from a conclusion through one or more evidential steps. Lets the reasoner flag a conclusion that rests on another conclusion that rests on deceptive input.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#containsClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">contains claim</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000178"/>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <skos:definition xml:lang="en">Relates an intelligence report to a claim that is a continuant part of the report's content.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimBrigadeAtKessel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">The 3rd Armoured Brigade is massing at Port Kessel.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess007">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimExerciseSchedule"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b20">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeStatement"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincerityUndetermined">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityValue"/>
+    <rdfs:label xml:lang="en">sincerity undetermined</rdfs:label>
+    <skos:definition xml:lang="en">Judgment that available evidence does not determine whether the asserter believed the claim. Under OWA, if no sincerity assessment exists at all, simply omit it.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb103">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb105"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasAssessor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has assessor</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticAssessment"/>
+    <rdfs:range rdf:resource="https://www.commoncoreontologies.org/ont00001017"/>
+    <skos:definition xml:lang="en">Relates an analytic assessment (veracity or sincerity) to the agent (person or organization) responsible for it.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveAct">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">deceptive act</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb75"/>
+    <skos:definition xml:lang="en">An act that realizes a deceptive intention of its agent.</skos:definition>
+    <skos:scopeNote xml:lang="en">Defined by intention, not by outcome or truth value: a deceptive act may communicate only accurate claims (paltering), or no claim at all (a decoy), and it may fail to deceive anyone.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#assesses">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">assesses</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://www.commoncoreontologies.org/ont00001808"/>
+    <owl:inverseOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isAssessedBy"/>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <skos:definition xml:lang="en">Relates a veracity assessment to the single claim whose accuracy it judges. A functional specialization of CCO 'is about'.</skos:definition>
+    <skos:scopeNote xml:lang="en">Declared FunctionalProperty (max 1 claim per assessment; tested with AllDifferent in OWL). Mandatory min 1 / max 1 data completeness is enforced by SHACL (validation/drv-shapes.shacl.ttl).</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">claim</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
+    <skos:definition xml:lang="en">A descriptive information content entity that represents some entity as being a certain way, and which can therefore be judged accurate or inaccurate.</skos:definition>
+    <skos:example xml:lang="en">'The 3rd Armoured Brigade is massing at Port Kessel.'</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#report003">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport"/>
+    <rdfs:label xml:lang="en">IMINT report 003</rdfs:label>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyObjects"/>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyArmour"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb83">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb85"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000366">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Act of Information Processing</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000228"/>
+    <skos:definition xml:lang="en">A Planned Act in which one or more input Information Content Entities are received, manipulated, transferred, or stored by an Agent.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/EventOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincere">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityValue"/>
+    <rdfs:label xml:lang="en">sincere</rdfs:label>
+    <skos:definition xml:lang="en">Judgment that the asserter believed the asserted claim at the time of asserting it.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb54">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb56"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionIRI rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/1.1.0/drv-core"/>
+    <owl:versionInfo>1.1.0</owl:versionInfo>
+    <dcterms:title xml:lang="en">Deception and Report Veracity Ontology (DRV) — core</dcterms:title>
+    <dcterms:description xml:lang="en">An ontology design pattern and small domain ontology for distinguishing false claims, lies, deceptive acts, incorrect intelligence reports, and mistaken analytic conclusions. Built on BFO 2020 and the Common Core Ontologies (CCO); reused terms are declared MIREOT-style so the module reasons without importing all of CCO.</dcterms:description>
+    <dcterms:creator>CBP1012</dcterms:creator>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <rdfs:comment xml:lang="en">Uses only fictional, synthetic content. Course project: Ontology Engineering and Intelligence Analysis, Fall 2026.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#birchSourceRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SourceRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimVarnDepotEmpty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">The Varn fuel depot is empty.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb25">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb26"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">sincerity assessment</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticAssessment"/>
+    <skos:definition xml:lang="en">An analytic assessment in which an agent judges whether the asserter of a single act of representative communication believed the communicated claim (sincere), believed it false (insincere), or could not be determined.</skos:definition>
+    <skos:scopeNote xml:lang="en">Symmetric with VeracityAssessment: avoids attaching epistemic states ('unknown') directly to processes (Rule of Objectivity), avoids process-to-ICE shortcuts, and lets analysts disagree on a source's sincerity without OWL contradiction (see ContestedSincerityAssertion). Mandatory min 1 / max 1 completeness is enforced by SHACL.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToConceal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">intention to conceal</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention"/>
+    <skos:definition xml:lang="en">A deceptive intention to hide information or evidence from the agent it is directed at, without necessarily aiming to make them believe anything false.</skos:definition>
+    <skos:example xml:lang="en">A coerced witness who denies seeing a meeting intends to conceal her testimony, not to make the court believe the meeting did not happen.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb34">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isAssessedBy"/>
+    <owl:someValuesFrom rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb35"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000002">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">continuant</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000001"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb57">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb55"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionInfo>1.1.0</owl:versionInfo>
+    <dcterms:title xml:lang="en">DRV test scenario GREY HARBOR (fictional)</dcterms:title>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb62">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb64"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000004">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">independent continuant</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionAmphibious">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdfs:label xml:lang="en">Redland is preparing an amphibious assault from Port Kessel.</rdfs:label>
+    <drv:basedOnEvidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimBrigadeAtKessel"/>
+    <drv:basedOnEvidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyArmour"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb45">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb46"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000056">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">participates in</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000031">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">generically dependent continuant</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb56">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb57"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedInsincere">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">assertion assessed insincere</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb60"/>
+    <skos:definition xml:lang="en">An assertion (act of representative communication) that some sincerity assessment judges insincere.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4bf705dbfd8f4b9b9ae945e3773733b9b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToDeceive"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000178">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has continuant part</rdfs:label>
+    <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/BFO_0000002"/>
+    <skos:definition xml:lang="en">b has continuant part c =Def c continuant part of b</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">sincerity value</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb5"/>
+    <skos:definition xml:lang="en">A descriptive information content entity used in a sincerity assessment to record whether an assessor judged the asserter to believe the asserted claim (sincere), believe it false (insincere), or could not determine sincerity (undetermined).</skos:definition>
+    <skos:scopeNote xml:lang="en">Values live on SincerityAssessment ICEs rather than directly on the communication act. This obeys the Rule of Objectivity (an epistemic 'undetermined' belongs to an assessment, not to the act in reality) and lets two analysts disagree on sincerity without contradiction.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystBRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalystRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000017">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">realizable entity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000020"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isClaimCommunicatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is claim communicated in</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isInfluencedBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b5">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyObjects"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000228">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Planned Act</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000005"/>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/EventOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandDeceptionCommander">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Redland operational deception commander</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb19">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb20"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystERole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalystRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb116">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#MistakenConclusion"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb117"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000015">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">process</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000003"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+    <owl:disjointWith rdf:resource="https://www.commoncoreontologies.org/ont00000958"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b13">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionNoOffensive"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b14"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assessConclA2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionMainEffort"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb14"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00001808">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is about</rdfs:label>
+    <skos:definition xml:lang="en">x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/ExtendedRelationOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb14">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb15"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SourceRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">source role</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    <skos:definition xml:lang="en">A role borne by a person or organization in virtue of providing information to an intelligence organization.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">has sincerity value</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">intelligence analysis act</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000366"/>
+    <skos:definition xml:lang="en">An act of information processing in which an analyst evaluates claims and produces one or more analytic conclusions.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidSourceRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SourceRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">intelligence report</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00002043"/>
+    <rdfs:subClassOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb30"/>
+    <skos:definition xml:lang="en">A report that conveys information collected or produced for an intelligence purpose, and that contains one or more claims.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb37">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb38"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb94">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb92"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess002">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimVarnDepotEmpty"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000023">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">role</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000017"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidStatement2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdfs:label xml:lang="en">ORCHID debrief statement 2</rdfs:label>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sourceOrchid"/>
+    <drv:communicatesClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimVarnDepotEmpty"/>
+    <obo:BFO_0000055 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidDeceiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Palter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">palter</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb99"/>
+    <skos:definition xml:lang="en">An assertion assessed sincere that realizes a deceptive intention: saying what one believes true in order to mislead.</skos:definition>
+    <skos:example xml:lang="en">A spokesperson truthfully states 'no troops have crossed the border' to suggest that no attack is planned.</skos:example>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000402">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Act of Communication</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000228"/>
+    <skos:definition xml:lang="en">A Planned Act in which the objective is to create a concretization of some Information Content Entity in one or more recipients.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/EventOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#report004">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport"/>
+    <rdfs:label xml:lang="en">OSINT report 004</rdfs:label>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNoCrossing"/>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimExerciseSchedule"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb77">
+    <rdf:first rdf:resource="https://www.commoncoreontologies.org/ont00000005"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb78"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isInfluencedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is influenced by</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:range rdf:resource="https://www.commoncoreontologies.org/ont00000005"/>
+    <skos:definition xml:lang="en">Relates a claim to an act that either communicated it or causally shaped its formation. Parent of 'is claim communicated in' and 'is induced by'; lets one axiom catch both routes by which deception reaches an analyst.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidStatement1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdfs:label xml:lang="en">ORCHID debrief statement 1</rdfs:label>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sourceOrchid"/>
+    <drv:communicatesClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimBrigadeAtKessel"/>
+    <obo:BFO_0000055 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidDeceiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess004b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyArmour"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b6">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyArmour"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb28">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#lowConfidence"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystCRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalystRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb47">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb48"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000196">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">bearer of</rdfs:label>
+    <owl:inverseOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000197"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000853">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Descriptive Information Content Entity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000958"/>
+    <skos:definition xml:lang="en">An Information Content Entity that describes some Entity.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/InformationEntityOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb63">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasSincerityValue"/>
+    <owl:hasValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000001">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">entity</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityValue"/>
+    <rdfs:label xml:lang="en">accurate</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb7">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ConfidenceLevel"/>
+    <rdfs:label xml:lang="en">high confidence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000055">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">realizes</rdfs:label>
+    <owl:inverseOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000054"/>
+    <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/BFO_0000017"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assessConclC">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionNoOffensive"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IncorrectReport">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">incorrect report</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb71"/>
+    <skos:definition xml:lang="en">An intelligence report that contains at least one claim assessed inaccurate.</skos:definition>
+    <skos:scopeNote xml:lang="en">A property of the document, says nothing about the source's honesty: an incorrect report can come from an honest source, and a lying source can produce a report with no inaccurate claims.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasVeracityValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">has veracity value</rdfs:label>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb75">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb77"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptionInducedError">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">deception-induced error</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb115"/>
+    <skos:definition xml:lang="en">A mistaken conclusion that is also deception-tainted: the analyst was (at least partly) deceived.</skos:definition>
+    <skos:scopeNote xml:lang="en">The complement, a mistaken conclusion with NO deceptive ancestry, cannot be defined in OWL because of the open-world assumption. DRV answers it with a SPARQL query instead (CQ7).</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b4">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000057">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has participant</rdfs:label>
+    <owl:inverseOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000056"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#report001">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport"/>
+    <rdfs:label xml:lang="en">HUMINT report 001 (from ORCHID)</rdfs:label>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimBrigadeAtKessel"/>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimVarnDepotEmpty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidDeceiveIntention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToDeceive"/>
+    <obo:BFO_0000197 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sourceOrchid"/>
+    <drv:isDirectedAt rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdia"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandDeceiveIntention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToDeceive"/>
+    <obo:BFO_0000197 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandDeceptionCommander"/>
+    <drv:isDirectedAt rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdia"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb29">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isConclusionOf"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ConfidenceLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">confidence level</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb13"/>
+    <skos:definition xml:lang="en">A descriptive information content entity expressing how much confidence an assessor places in an assessment, following the high / moderate / low scale used in US analytic tradecraft standards (ICD 203).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">MV Corrin is a Redland naval auxiliary vessel.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb104">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#communicatesClaim"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedInaccurate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess003">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb52">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb58"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeStatement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdfs:label xml:lang="en">Detainee K interview statement</rdfs:label>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeK"/>
+    <drv:communicatesClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNeverMetCourier"/>
+    <obo:BFO_0000055 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeConcealIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assessConclB">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionCorrinSupport"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimExerciseSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">Redland announced its annual autumn exercise schedule.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#decoyDeployment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DisplayAct"/>
+    <rdfs:label xml:lang="en">Deployment of inflatable decoy armour at Port Kessel</rdfs:label>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandDeceptionCommander"/>
+    <obo:BFO_0000057 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandArmedForces"/>
+    <obo:BFO_0000055 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandDeceiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb71">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb73"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb3">
+    <rdf:first rdf:resource="http://purl.obolibrary.org/obo/BFO_0000020"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb21">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000197">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">inheres in</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sincAssess003">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <drv:assessesSincerityOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#birchStatement1"/>
+    <drv:hasSincerityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincere"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#lowConfidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ConfidenceLevel"/>
+    <rdfs:label xml:lang="en">low confidence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb88">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToDeceive"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb48">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb42"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000971">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Act of Deceptive Communication</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000402"/>
+    <rdfs:subClassOf rdf:nodeID="n4bf705dbfd8f4b9b9ae945e3773733b9b1"/>
+    <skos:definition xml:lang="en">Ac Act of Communication intended to mislead the audience by distortion or falsification of evidence and induce a reaction that is prejudicial to the interests of the audience.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/EventOntology"/>
+    <skos:scopeNote xml:lang="en">DRV alignment note: CCO's definition also requires 'distortion or falsification of evidence' and a reaction 'prejudicial to the interests of the audience'. Paltering (true statements used to mislead) does not falsify evidence, and some deception benefits its target, so DRV's DeceptiveAct is deliberately broader than this CCO class.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sincAssess002">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <drv:assessesSincerityOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidStatement2"/>
+    <drv:hasSincerityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#insincere"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#assess005">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#VeracityAssessment"/>
+    <drv:assesses rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNoCrossing"/>
+    <drv:hasVeracityValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <drv:hasConfidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#highConfidence"/>
+    <drv:hasAssessor rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdiaValidationCell"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b9">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimExerciseSchedule"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b10"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb10">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analysisA2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystA"/>
+    <drv:producesConclusion rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionMainEffort"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Lie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">lie</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb83"/>
+    <skos:definition xml:lang="en">An assertion (act of representative communication) assessed insincere that realizes a deceptive intention of the asserter.</skos:definition>
+    <dcterms:source xml:lang="en">Formalizes Lackey's LIE-L at the analytic assessment layer: A lies to B iff (i) A states that p to B, (ii) A is assessed to believe that p is false and (iii) A intends to be deceptive to B in stating that p.</dcterms:source>
+    <skos:scopeNote xml:lang="en">Truth value of the claim plays no role in the definition: a lie whose content turns out accurate is still a lie (see drv:LieWithAccurateContent). Because sincerity is modeled via SincerityAssessment rather than a functional property on the act, Lie and Palter are not declared disjoint: if two assessors disagree on sincerity of a deceptive act, both classifications surface cleanly alongside ContestedSincerityAssertion.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb40">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb34"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb95">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb97"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyArmour">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">About 40 armoured vehicles are present at Port Kessel.</rdfs:label>
+    <drv:isInducedBy rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#decoyDeployment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToDeceive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">intention to deceive</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention"/>
+    <owl:disjointWith rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToConceal"/>
+    <skos:definition xml:lang="en">A deceptive intention to bring about a false belief in the agent it is directed at (Lackey's 'deceit').</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000040">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">material entity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000004"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedSincere">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">assertion assessed sincere</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb52"/>
+    <skos:definition xml:lang="en">An assertion (act of representative communication) that some sincerity assessment judges sincere.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb96">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#communicatesClaim"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedAccurate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb91">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb93"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb23">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb24"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb44">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasVeracityValue"/>
+    <owl:hasValue rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb78">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb76"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00001017">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Agent</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+    <skos:definition xml:lang="en">A Material Entity that bears an Agent Capability.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/AgentOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNoCrossing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">No Redland troops have crossed the Blueland border.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ContestedClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">contested claim</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb49"/>
+    <skos:definition xml:lang="en">A claim that at least one veracity assessment judges accurate and at least one judges inaccurate.</skos:definition>
+    <skos:scopeNote xml:lang="en">This is why ClaimAssessedAccurate and ClaimAssessedInaccurate are NOT declared disjoint: analysts disagree, and that disagreement is analytically valuable rather than a logical contradiction.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb90">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb88"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb33">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb39"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b7">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimNoCrossing"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#detaineeK">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Detainee K</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb81">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DisplayAct"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb82"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticAssessment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">analytic assessment</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000853"/>
+    <skos:definition xml:lang="en">A descriptive information content entity in which an assessor records a fallible, confidence-rated judgment about a claim or assertion.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimFortyObjects">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <rdfs:label xml:lang="en">About 40 vehicle-shaped objects are present at Port Kessel.</rdfs:label>
+    <drv:isInducedBy rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#decoyDeployment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb107">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb108"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb58">
+    <rdf:first rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb59"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000005">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Act</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <skos:definition xml:lang="en">A Process in which at least one Agent plays a causative role.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/EventOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb6">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb89">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Lie"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb90"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b3">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimVarnDepotEmpty"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b16">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidStatement1"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b17"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b17">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidStatement2"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b18"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb80">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveIntention"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000016">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">disposition</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000017"/>
+    <owl:disjointWith rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalystRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">analyst role</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    <skos:definition xml:lang="en">A role borne by a person in virtue of being responsible for evaluating information and producing analytic conclusions.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionCorrinSupport">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdfs:label xml:lang="en">MV Corrin is resupplying Redland naval units.</rdfs:label>
+    <drv:basedOnEvidence rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb30">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#containsClaim"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#spokespersonDeceiveIntention">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToDeceive"/>
+    <obo:BFO_0000197 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandSpokesperson"/>
+    <drv:isDirectedAt rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#bdia"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb69">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AssertionAssessedSincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb70"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#example">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb110">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb113"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb112">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isInfluencedBy"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#DeceptiveAct"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb24">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#undetermined"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b12">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionCorrinSupport"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b13"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb106">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb104"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb64">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincerityAssessment"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb65"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb115">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb116"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb74">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb72"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb93">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Lie"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb94"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb82">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb80"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb31">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000197"/>
+    <owl:someValuesFrom rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#SincereInaccurateAssertion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">sincere inaccurate assertion</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb103"/>
+    <skos:definition xml:lang="en">An assertion assessed sincere that communicates a claim assessed inaccurate.</skos:definition>
+    <skos:scopeNote xml:lang="en">Deliberately NOT called 'HonestMisreport': under OWL's open-world assumption, an OWL defined class cannot exclude DeceptiveAct without breaking OWA semantics, so a mistaken palter (sincere + deceptive + inaccurate) also satisfies this class. Truly non-deceptive honest misreports are identified in SPARQL (CQ5) via FILTER NOT EXISTS { ?act a drv:DeceptiveAct }.</skos:scopeNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb109">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedInaccurate"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb92">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000055"/>
+    <owl:someValuesFrom rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntentionToConceal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00000958">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Information Content Entity</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    <skos:definition xml:lang="en">A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity.</skos:definition>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/InformationEntityOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystC">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">Analyst C</rdfs:label>
+    <obo:BFO_0000196 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystCRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb68">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb69"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#basedOnEvidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">based on evidence</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#hasEvidentialAncestor"/>
+    <rdfs:domain rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdfs:range rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#Claim"/>
+    <skos:definition xml:lang="en">Relates an analytic conclusion to a claim the analyst directly relied on as evidence for it.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb79">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb81"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb87">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb89"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb18">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#sincere"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb19"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ConfidenceLevel"/>
+    <rdfs:label xml:lang="en">moderate confidence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb66">
+    <rdf:first rdf:resource="https://www.commoncoreontologies.org/ont00000379"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb67"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isAssessedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is assessed by</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analysisB">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystB"/>
+    <drv:producesConclusion rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionCorrinSupport"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b18">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#birchStatement1"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b19"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb11">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#inaccurate"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb12"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb4">
+    <rdf:first rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#isConclusionOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">is conclusion of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000027">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">object aggregate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+    <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb51">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#ClaimAssessedInaccurate"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb49">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb50"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb22">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#accurate"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb23"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb43">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb45"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b10">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionAmphibious"/>
+    <rdf:rest rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b11"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb98">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb96"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.commoncoreontologies.org/ont00001787">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">agent in</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000056"/>
+    <rdfs:domain rdf:resource="https://www.commoncoreontologies.org/ont00001017"/>
+    <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <rdfs:isDefinedBy rdf:resource="https://www.commoncoreontologies.org/AgentOntology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#sourceOrchid">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001262"/>
+    <rdfs:label xml:lang="en">HUMINT source ORCHID</rdfs:label>
+    <obo:BFO_0000196 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#orchidSourceRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb67">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb61"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#redlandArmedForces">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://www.commoncoreontologies.org/ont00001180"/>
+    <rdfs:label xml:lang="en">Redland Armed Forces (fictional)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb46">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb44"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb12">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#undetermined"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb99">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb101"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#report002">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport"/>
+    <rdfs:label xml:lang="en">HUMINT report 002 (from BIRCH)</rdfs:label>
+    <drv:containsClaim rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#claimCorrinNaval"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analysisC">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceAnalysisAct"/>
+    <cco:ont00001833 rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#analystC"/>
+    <drv:producesConclusion rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#conclusionNoOffensive"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb114">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb111"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb18"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb108">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb109"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b15">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n53398b40447d4bfe8608ffb43dbbe9b3b16"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb73">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#IntelligenceReport"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb74"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb2">
+    <rdf:first rdf:resource="http://purl.obolibrary.org/obo/BFO_0000004"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb15">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#moderateConfidence"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb16"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb113">
+    <rdf:first rdf:resource="https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#AnalyticConclusion"/>
+    <rdf:rest rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb114"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb38">
+    <rdf:first rdf:nodeID="n4345c64c9c5f488fa75c43db7ddf36cdb36"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+</rdf:RDF>

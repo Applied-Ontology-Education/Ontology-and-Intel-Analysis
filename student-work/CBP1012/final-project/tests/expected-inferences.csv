@@ -1,0 +1,49 @@
+individual,class,expected,why
+orchidStatement1,Lie,true,assessed insincere assertion + deceptive intention
+orchidStatement1,DeceitfulLie,true,intention is an IntentionToDeceive
+orchidStatement1,ConcealingLie,false,no intention to conceal
+orchidStatement1,DeceptiveAct,true,realizes a deceptive intention
+orchidStatement1,SincereInaccurateAssertion,false,assessed insincere only
+orchidStatement2,Lie,true,assessed insincere + deceptive intention even though content is accurate
+orchidStatement2,LieWithAccurateContent,true,claim assessed accurate
+orchidStatement2,SincereInaccurateAssertion,false,assessed insincere only
+birchStatement1,SincereInaccurateAssertion,true,assessed sincere + claim assessed inaccurate
+birchStatement1,ContestedSincerityAssertion,true,sincAssess003 (sincere) vs sincAssess003b (insincere) without contradiction
+birchStatement1,Lie,false,no deceptive intention
+birchStatement1,DeceptiveAct,false,no deceptive intention
+birchStatement1,Palter,false,no deceptive intention
+spokespersonStatement,Palter,true,assessed sincere + deceptive intention
+spokespersonStatement,DeceptiveAct,true,realizes a deceptive intention
+spokespersonStatement,Lie,false,assessed sincere only
+spokespersonStatement,SincereInaccurateAssertion,false,claim assessed accurate
+detaineeStatement,Lie,true,LIE-L: assessed insincere + intention to conceal
+detaineeStatement,ConcealingLie,true,intention is an IntentionToConceal
+detaineeStatement,DeceitfulLie,false,no intention to deceive
+decoyDeployment,DeceptiveDisplay,true,display act + deceptive intention
+decoyDeployment,DeceptiveAct,true,realizes a deceptive intention
+decoyDeployment,Lie,false,not an assertion
+claimBrigadeAtKessel,ClaimAssessedInaccurate,true,assess001
+claimBrigadeAtKessel,ClaimAssessedAccurate,false,no accurate assessment
+claimVarnDepotEmpty,ClaimAssessedAccurate,true,assess002
+claimVarnDepotEmpty,ClaimAssessedInaccurate,false,no inaccurate assessment
+claimCorrinNaval,ContestedClaim,true,assess003 vs assess003b
+claimFortyObjects,ClaimAssessedAccurate,true,observation is accurate
+claimFortyObjects,ClaimAssessedInaccurate,false,observation is accurate
+claimFortyArmour,ClaimAssessedInaccurate,true,interpretation is inaccurate
+claimNoCrossing,ClaimAssessedAccurate,true,palter content is true
+claimNoCrossing,ClaimAssessedInaccurate,false,palter content is true
+claimNeverMetCourier,ClaimAssessedInaccurate,true,assess006
+report001,IncorrectReport,true,contains claimBrigadeAtKessel
+report002,IncorrectReport,true,contains claimCorrinNaval
+report003,IncorrectReport,true,contains claimFortyArmour
+report004,IncorrectReport,false,all contained claims assessed accurate
+conclusionAmphibious,MistakenConclusion,true,assessConclA
+conclusionAmphibious,DeceptionTaintedConclusion,true,rests on a lie and a decoy-induced claim
+conclusionAmphibious,DeceptionInducedError,true,mistaken + tainted
+conclusionMainEffort,DeceptionTaintedConclusion,true,two hops via transitive hasEvidentialAncestor
+conclusionMainEffort,DeceptionInducedError,true,mistaken + tainted
+conclusionCorrinSupport,MistakenConclusion,true,assessConclB
+conclusionCorrinSupport,DeceptionTaintedConclusion,false,non-deceptive source only
+conclusionNoOffensive,DeceptionInducedError,true,palter: deception through a true statement
+conclusionRoutineExercise,MistakenConclusion,true,assessConclE
+conclusionRoutineExercise,DeceptionTaintedConclusion,false,accurate non-deceptive evidence only

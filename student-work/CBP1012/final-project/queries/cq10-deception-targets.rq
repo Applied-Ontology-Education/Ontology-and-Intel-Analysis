@@ -1,0 +1,12 @@
+# CQ10. Who held each deceptive intention, who was it aimed at, and which acts carried it out?
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?intention ?bearer ?target ?act WHERE {
+  ?intention a drv:DeceptiveIntention ;
+             obo:BFO_0000197 ?bearer ;
+             drv:isDirectedAt ?target .
+  ?act obo:BFO_0000055 ?intention .
+}

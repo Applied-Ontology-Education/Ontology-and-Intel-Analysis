@@ -1,0 +1,513 @@
+@prefix :     <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix drv:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+#################################################################
+#  DRV — Deception and Report Veracity Ontology (core module)
+#
+#  Purpose: keep five things apart that intelligence data tends to
+#  collapse into one "bad info" flag:
+#     (1) a false statement      -> drv:ClaimAssessedInaccurate
+#     (2) a lie                  -> drv:Lie
+#     (3) a deceptive act        -> drv:DeceptiveAct
+#     (4) an incorrect report    -> drv:IncorrectReport
+#     (5) a mistaken conclusion  -> drv:MistakenConclusion
+#
+#  Module map (see ../README.md):
+#     drv-core.ttl            this file: TBox only, no individuals
+#                             except value-partition members
+#     drv-cco-alignment.ttl   optional alignment axioms to CCO
+#     drv-examples.ttl        fictional test scenario (ABox)
+#################################################################
+
+<https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv>
+    a owl:Ontology ;
+    owl:versionIRI <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/1.1.0/drv-core> ;
+    owl:versionInfo "1.1.0" ;
+    dcterms:title "Deception and Report Veracity Ontology (DRV) — core"@en ;
+    dcterms:description "An ontology design pattern and small domain ontology for distinguishing false claims, lies, deceptive acts, incorrect intelligence reports, and mistaken analytic conclusions. Built on BFO 2020 and the Common Core Ontologies (CCO); reused terms are declared MIREOT-style so the module reasons without importing all of CCO."@en ;
+    dcterms:creator "CBP1012" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:comment "Uses only fictional, synthetic content. Course project: Ontology Engineering and Intelligence Analysis, Fall 2026."@en .
+
+#################################################################
+#  Annotation properties
+#################################################################
+
+skos:definition a owl:AnnotationProperty .
+skos:example    a owl:AnnotationProperty .
+skos:scopeNote  a owl:AnnotationProperty .
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+#################################################################
+#  Reused terms (MIREOT). IRIs verified against BFO 2020 core and
+#  CCO release 2026-08-13. Labels/parents copied, not altered.
+#################################################################
+
+# --- BFO 2020 classes ---
+obo:BFO_0000001 a owl:Class ; rdfs:label "entity"@en ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000002 a owl:Class ; rdfs:label "continuant"@en ; rdfs:subClassOf obo:BFO_0000001 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000003 a owl:Class ; rdfs:label "occurrent"@en ; rdfs:subClassOf obo:BFO_0000001 ; owl:disjointWith obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000015 a owl:Class ; rdfs:label "process"@en ; rdfs:subClassOf obo:BFO_0000003 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000004 a owl:Class ; rdfs:label "independent continuant"@en ; rdfs:subClassOf obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000040 a owl:Class ; rdfs:label "material entity"@en ; rdfs:subClassOf obo:BFO_0000004 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000030 a owl:Class ; rdfs:label "object"@en ; rdfs:subClassOf obo:BFO_0000040 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000027 a owl:Class ; rdfs:label "object aggregate"@en ; rdfs:subClassOf obo:BFO_0000040 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000020 a owl:Class ; rdfs:label "specifically dependent continuant"@en ; rdfs:subClassOf obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000031 a owl:Class ; rdfs:label "generically dependent continuant"@en ; rdfs:subClassOf obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000017 a owl:Class ; rdfs:label "realizable entity"@en ; rdfs:subClassOf obo:BFO_0000020 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000016 a owl:Class ; rdfs:label "disposition"@en ; rdfs:subClassOf obo:BFO_0000017 ; owl:disjointWith obo:BFO_0000023 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000023 a owl:Class ; rdfs:label "role"@en ; rdfs:subClassOf obo:BFO_0000017 ; rdfs:isDefinedBy obo:bfo.owl .
+
+# BFO 2020 top-level continuant partition
+[] a owl:AllDisjointClasses ;
+    owl:members ( obo:BFO_0000004 obo:BFO_0000020 obo:BFO_0000031 ) .
+
+# --- BFO 2020 relations ---
+obo:BFO_0000057 a owl:ObjectProperty ; rdfs:label "has participant"@en ; owl:inverseOf obo:BFO_0000056 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000056 a owl:ObjectProperty ; rdfs:label "participates in"@en ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000055 a owl:ObjectProperty ; rdfs:label "realizes"@en ; owl:inverseOf obo:BFO_0000054 ;
+    rdfs:domain obo:BFO_0000015 ; rdfs:range obo:BFO_0000017 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000054 a owl:ObjectProperty ; rdfs:label "has realization"@en ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000178 a owl:ObjectProperty ; rdfs:label "has continuant part"@en ;
+    rdfs:domain obo:BFO_0000002 ; rdfs:range obo:BFO_0000002 ;
+    skos:definition "b has continuant part c =Def c continuant part of b"@en ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000196 a owl:ObjectProperty ; rdfs:label "bearer of"@en ; owl:inverseOf obo:BFO_0000197 ; rdfs:isDefinedBy obo:bfo.owl .
+obo:BFO_0000197 a owl:ObjectProperty ; rdfs:label "inheres in"@en ; rdfs:isDefinedBy obo:bfo.owl .
+
+# --- CCO classes ---
+cco:ont00001017 a owl:Class ; rdfs:label "Agent"@en ; rdfs:subClassOf obo:BFO_0000040 ;
+    skos:definition "A Material Entity that bears an Agent Capability."@en ; rdfs:isDefinedBy cco:AgentOntology .
+cco:ont00001262 a owl:Class ; rdfs:label "Person"@en ; rdfs:subClassOf obo:BFO_0000030 ;
+    skos:definition "An Animal that is a member of the species Homo sapiens."@en ; rdfs:isDefinedBy cco:AgentOntology .
+cco:ont00001180 a owl:Class ; rdfs:label "Organization"@en ; rdfs:subClassOf obo:BFO_0000027 ;
+    skos:definition "A Group of Agents which can be the bearer of roles, has members, and has a set of organization rules."@en ; rdfs:isDefinedBy cco:AgentOntology .
+cco:ont00000958 a owl:Class ; rdfs:label "Information Content Entity"@en ; rdfs:subClassOf obo:BFO_0000031 ;
+    skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ; rdfs:isDefinedBy cco:InformationEntityOntology .
+cco:ont00000853 a owl:Class ; rdfs:label "Descriptive Information Content Entity"@en ; rdfs:subClassOf cco:ont00000958 ;
+    skos:definition "An Information Content Entity that describes some Entity."@en ; rdfs:isDefinedBy cco:InformationEntityOntology .
+cco:ont00002043 a owl:Class ; rdfs:label "Report"@en ; rdfs:subClassOf cco:ont00000958 ;
+    skos:definition "A Document Content entity that conveys an account of some event, situation, or the result of some observation or inquiry."@en ;
+    rdfs:comment "In CCO, Report is a subclass of Document Content Entity, itself an Information Content Entity; the intermediate classes are omitted here."@en ;
+    rdfs:isDefinedBy cco:InformationEntityOntology .
+cco:ont00000005 a owl:Class ; rdfs:label "Act"@en ; rdfs:subClassOf obo:BFO_0000015 ;
+    skos:definition "A Process in which at least one Agent plays a causative role."@en ; rdfs:isDefinedBy cco:EventOntology .
+cco:ont00000228 a owl:Class ; rdfs:label "Planned Act"@en ; rdfs:subClassOf cco:ont00000005 ; rdfs:isDefinedBy cco:EventOntology .
+cco:ont00000402 a owl:Class ; rdfs:label "Act of Communication"@en ; rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A Planned Act in which the objective is to create a concretization of some Information Content Entity in one or more recipients."@en ; rdfs:isDefinedBy cco:EventOntology .
+cco:ont00000379 a owl:Class ; rdfs:label "Act of Representative Communication"@en ; rdfs:subClassOf cco:ont00000402 ;
+    skos:definition "An Act of Communication that commits a speaker to the truth of the expressed content."@en ;
+    skos:scopeNote "DRV uses this CCO class as its notion of ASSERTION (Lackey's 'states that p'). Jokes, irony and play-acting are communication but not representative communication, so they can never be classified as lies."@en ;
+    rdfs:isDefinedBy cco:EventOntology .
+cco:ont00000366 a owl:Class ; rdfs:label "Act of Information Processing"@en ; rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A Planned Act in which one or more input Information Content Entities are received, manipulated, transferred, or stored by an Agent."@en ; rdfs:isDefinedBy cco:EventOntology .
+
+# --- CCO relations ---
+cco:ont00001808 a owl:ObjectProperty ; rdfs:label "is about"@en ;
+    skos:definition "x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y."@en ; rdfs:isDefinedBy cco:ExtendedRelationOntology .
+cco:ont00001833 a owl:ObjectProperty ; rdfs:label "has agent"@en ; rdfs:subPropertyOf obo:BFO_0000057 ; owl:inverseOf cco:ont00001787 ;
+    rdfs:domain obo:BFO_0000015 ; rdfs:range cco:ont00001017 ;
+    skos:definition "x has agent y =Def y agent in x."@en ; rdfs:isDefinedBy cco:AgentOntology .
+cco:ont00001787 a owl:ObjectProperty ; rdfs:label "agent in"@en ; rdfs:subPropertyOf obo:BFO_0000056 ;
+    rdfs:domain cco:ont00001017 ; rdfs:range obo:BFO_0000015 ; rdfs:isDefinedBy cco:AgentOntology .
+
+# Upper-level disjointness used by the negative tests
+obo:BFO_0000015 owl:disjointWith cco:ont00000958 .
+
+#################################################################
+#  DRV assessment value partitions
+#  (Used strictly on AnalyticAssessment ICEs, never directly on
+#   world processes or claims — respects Rule of Objectivity and
+#   permits analyst disagreement without OWL contradiction.)
+#################################################################
+
+drv:SincerityValue a owl:Class ;
+    rdfs:label "sincerity value"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( drv:sincere drv:insincere drv:sincerityUndetermined ) ] ;
+    skos:definition "A descriptive information content entity used in a sincerity assessment to record whether an assessor judged the asserter to believe the asserted claim (sincere), believe it false (insincere), or could not determine sincerity (undetermined)."@en ;
+    skos:scopeNote "Values live on SincerityAssessment ICEs rather than directly on the communication act. This obeys the Rule of Objectivity (an epistemic 'undetermined' belongs to an assessment, not to the act in reality) and lets two analysts disagree on sincerity without contradiction."@en .
+
+drv:sincere a owl:NamedIndividual , drv:SincerityValue ; rdfs:label "sincere"@en ;
+    skos:definition "Judgment that the asserter believed the asserted claim at the time of asserting it."@en .
+drv:insincere a owl:NamedIndividual , drv:SincerityValue ; rdfs:label "insincere"@en ;
+    skos:definition "Judgment that the asserter believed the asserted claim to be false at the time of asserting it."@en .
+drv:sincerityUndetermined a owl:NamedIndividual , drv:SincerityValue ; rdfs:label "sincerity undetermined"@en ;
+    skos:definition "Judgment that available evidence does not determine whether the asserter believed the claim. Under OWA, if no sincerity assessment exists at all, simply omit it."@en .
+
+drv:VeracityValue a owl:Class ;
+    rdfs:label "veracity value"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( drv:accurate drv:inaccurate drv:undetermined ) ] ;
+    skos:definition "A descriptive information content entity used in a veracity assessment to record whether the assessed claim was judged to correspond to reality."@en .
+
+drv:accurate a owl:NamedIndividual , drv:VeracityValue ; rdfs:label "accurate"@en .
+drv:inaccurate a owl:NamedIndividual , drv:VeracityValue ; rdfs:label "inaccurate"@en .
+drv:undetermined a owl:NamedIndividual , drv:VeracityValue ; rdfs:label "undetermined"@en .
+
+drv:ConfidenceLevel a owl:Class ;
+    rdfs:label "confidence level"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( drv:highConfidence drv:moderateConfidence drv:lowConfidence ) ] ;
+    skos:definition "A descriptive information content entity expressing how much confidence an assessor places in an assessment, following the high / moderate / low scale used in US analytic tradecraft standards (ICD 203)."@en .
+
+drv:highConfidence a owl:NamedIndividual , drv:ConfidenceLevel ; rdfs:label "high confidence"@en .
+drv:moderateConfidence a owl:NamedIndividual , drv:ConfidenceLevel ; rdfs:label "moderate confidence"@en .
+drv:lowConfidence a owl:NamedIndividual , drv:ConfidenceLevel ; rdfs:label "low confidence"@en .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( drv:sincere drv:insincere drv:sincerityUndetermined ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( drv:accurate drv:inaccurate drv:undetermined ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( drv:highConfidence drv:moderateConfidence drv:lowConfidence ) .
+
+#################################################################
+#  DRV object properties
+#################################################################
+
+drv:communicatesClaim a owl:ObjectProperty ;
+    rdfs:label "communicates claim"@en ;
+    rdfs:domain cco:ont00000402 ;
+    rdfs:range drv:Claim ;
+    owl:inverseOf drv:isClaimCommunicatedIn ;
+    skos:definition "Relates an act of communication to a claim whose content the act conveys to its audience."@en ;
+    skos:scopeNote "Deliberately NOT a sub-property of BFO 'has participant': in BFO a generically dependent continuant takes part in a process only through a concretization. Routing through information bearing entities is listed as future work."@en .
+
+drv:isClaimCommunicatedIn a owl:ObjectProperty ;
+    rdfs:label "is claim communicated in"@en ;
+    rdfs:subPropertyOf drv:isInfluencedBy .
+
+drv:isInducedBy a owl:ObjectProperty ;
+    rdfs:label "is induced by"@en ;
+    rdfs:subPropertyOf drv:isInfluencedBy ;
+    rdfs:domain drv:Claim ;
+    rdfs:range cco:ont00000005 ;
+    skos:definition "Relates a claim to an act that did not communicate the claim but causally shaped its formation, e.g. an imagery report about objects that are decoys."@en ;
+    skos:example "An imagery claim '40 armoured vehicles at Port Kessel' is induced by the act of deploying inflatable decoys."@en .
+
+drv:isInfluencedBy a owl:ObjectProperty ;
+    rdfs:label "is influenced by"@en ;
+    rdfs:domain drv:Claim ;
+    rdfs:range cco:ont00000005 ;
+    skos:definition "Relates a claim to an act that either communicated it or causally shaped its formation. Parent of 'is claim communicated in' and 'is induced by'; lets one axiom catch both routes by which deception reaches an analyst."@en .
+
+drv:containsClaim a owl:ObjectProperty ;
+    rdfs:label "contains claim"@en ;
+    rdfs:subPropertyOf obo:BFO_0000178 ;
+    rdfs:domain drv:IntelligenceReport ;
+    rdfs:range drv:Claim ;
+    skos:definition "Relates an intelligence report to a claim that is a continuant part of the report's content."@en .
+
+drv:assesses a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "assesses"@en ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    owl:inverseOf drv:isAssessedBy ;
+    rdfs:domain drv:VeracityAssessment ;
+    rdfs:range drv:Claim ;
+    skos:definition "Relates a veracity assessment to the single claim whose accuracy it judges. A functional specialization of CCO 'is about'."@en ;
+    skos:scopeNote "Declared FunctionalProperty (max 1 claim per assessment; tested with AllDifferent in OWL). Mandatory min 1 / max 1 data completeness is enforced by SHACL (validation/drv-shapes.shacl.ttl)."@en .
+
+drv:isAssessedBy a owl:ObjectProperty ;
+    rdfs:label "is assessed by"@en .
+
+drv:assessesSincerityOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "assesses sincerity of"@en ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    owl:inverseOf drv:hasSincerityAssessment ;
+    rdfs:domain drv:SincerityAssessment ;
+    rdfs:range cco:ont00000379 ;
+    skos:definition "Relates a sincerity assessment to the single assertion (act of representative communication) whose asserter's sincerity it judges. A functional specialization of CCO 'is about'."@en ;
+    skos:scopeNote "Symmetric with drv:assesses. Mandatory min 1 / max 1 completeness is enforced by SHACL."@en .
+
+drv:hasSincerityAssessment a owl:ObjectProperty ;
+    rdfs:label "has sincerity assessment"@en .
+
+drv:hasVeracityValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has veracity value"@en ;
+    rdfs:domain drv:VeracityAssessment ;
+    rdfs:range drv:VeracityValue .
+
+drv:hasSincerityValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has sincerity value"@en ;
+    rdfs:domain drv:SincerityAssessment ;
+    rdfs:range drv:SincerityValue .
+
+drv:hasConfidence a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has confidence"@en ;
+    rdfs:domain drv:AnalyticAssessment ;
+    rdfs:range drv:ConfidenceLevel .
+
+drv:hasAssessor a owl:ObjectProperty ;
+    rdfs:label "has assessor"@en ;
+    rdfs:domain drv:AnalyticAssessment ;
+    rdfs:range cco:ont00001017 ;
+    skos:definition "Relates an analytic assessment (veracity or sincerity) to the agent (person or organization) responsible for it."@en .
+
+drv:basedOnEvidence a owl:ObjectProperty ;
+    rdfs:label "based on evidence"@en ;
+    rdfs:subPropertyOf drv:hasEvidentialAncestor ;
+    rdfs:domain drv:AnalyticConclusion ;
+    rdfs:range drv:Claim ;
+    skos:definition "Relates an analytic conclusion to a claim the analyst directly relied on as evidence for it."@en .
+
+drv:hasEvidentialAncestor a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "has evidential ancestor"@en ;
+    skos:definition "Transitive closure of 'based on evidence': a claim reachable from a conclusion through one or more evidential steps. Lets the reasoner flag a conclusion that rests on another conclusion that rests on deceptive input."@en .
+
+drv:producesConclusion a owl:ObjectProperty ;
+    rdfs:label "produces conclusion"@en ;
+    rdfs:domain drv:IntelligenceAnalysisAct ;
+    rdfs:range drv:AnalyticConclusion ;
+    owl:inverseOf drv:isConclusionOf .
+
+drv:isConclusionOf a owl:ObjectProperty ;
+    rdfs:label "is conclusion of"@en .
+
+drv:isDirectedAt a owl:ObjectProperty ;
+    rdfs:label "is directed at"@en ;
+    rdfs:domain drv:Intention ;
+    rdfs:range cco:ont00001017 ;
+    skos:definition "Relates an intention to the agent (person or organization) it is aimed at, e.g. the intended victim of a deception."@en .
+
+#################################################################
+#  DRV primitive classes
+#################################################################
+
+drv:Claim a owl:Class ;
+    rdfs:label "claim"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:definition "A descriptive information content entity that represents some entity as being a certain way, and which can therefore be judged accurate or inaccurate."@en ;
+    skos:example "'The 3rd Armoured Brigade is massing at Port Kessel.'"@en .
+
+drv:AnalyticConclusion a owl:Class ;
+    rdfs:label "analytic conclusion"@en ;
+    rdfs:subClassOf drv:Claim ,
+        [ a owl:Restriction ; owl:onProperty drv:isConclusionOf ; owl:someValuesFrom drv:IntelligenceAnalysisAct ] ;
+    skos:definition "A claim that is the output of an intelligence analysis act, as opposed to a claim received from a source."@en ;
+    skos:scopeNote "Modeled as a kind of Claim so that the same veracity machinery applies to analysts' outputs and to sources' inputs."@en .
+
+drv:IntelligenceReport a owl:Class ;
+    rdfs:label "intelligence report"@en ;
+    rdfs:subClassOf cco:ont00002043 ,
+        [ a owl:Restriction ; owl:onProperty drv:containsClaim ; owl:someValuesFrom drv:Claim ] ;
+    skos:definition "A report that conveys information collected or produced for an intelligence purpose, and that contains one or more claims."@en .
+
+drv:AnalyticAssessment a owl:Class ;
+    rdfs:label "analytic assessment"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:definition "A descriptive information content entity in which an assessor records a fallible, confidence-rated judgment about a claim or assertion."@en .
+
+drv:VeracityAssessment a owl:Class ;
+    rdfs:label "veracity assessment"@en ;
+    rdfs:subClassOf drv:AnalyticAssessment ;
+    owl:disjointWith drv:SincerityAssessment ;
+    skos:definition "An analytic assessment in which an agent judges whether a single claim corresponds to reality, with a veracity value and, optionally, a confidence level."@en ;
+    skos:scopeNote "KEY DESIGN DECISION: DRV never asserts that a claim IS true or false. It records who judged it accurate or inaccurate, with what confidence. Uniqueness (max 1 claim, max 1 value) is enforced in OWL via FunctionalProperty + AllDifferent; mandatory min 1 / max 1 completeness is enforced by SHACL to avoid OWA false passes."@en .
+
+drv:SincerityAssessment a owl:Class ;
+    rdfs:label "sincerity assessment"@en ;
+    rdfs:subClassOf drv:AnalyticAssessment ;
+    skos:definition "An analytic assessment in which an agent judges whether the asserter of a single act of representative communication believed the communicated claim (sincere), believed it false (insincere), or could not be determined."@en ;
+    skos:scopeNote "Symmetric with VeracityAssessment: avoids attaching epistemic states ('unknown') directly to processes (Rule of Objectivity), avoids process-to-ICE shortcuts, and lets analysts disagree on a source's sincerity without OWL contradiction (see ContestedSincerityAssertion). Mandatory min 1 / max 1 completeness is enforced by SHACL."@en .
+
+drv:Intention a owl:Class ;
+    rdfs:label "intention"@en ;
+    rdfs:subClassOf obo:BFO_0000016 ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ; owl:allValuesFrom cco:ont00001262 ] ;
+    skos:definition "A disposition (mental disposition) that inheres in a person and is realized in acts the person performs in order to bring about some intended outcome."@en ;
+    skos:scopeNote "Placed under BFO:disposition (BFO_0000016) rather than directly under BFO:realizable entity (BFO_0000017), because in BFO 2020 realizable entity is exhaustively partitioned into disposition and role. Inheres ONLY in a Person (cco:ont00001262), never in an Organization (BFO:object aggregate): organizations lack minds, so organizational deception is anchored via an individual commander's intention realized in an act performed in the organization's operation."@en .
+
+drv:DeceptiveIntention a owl:Class ;
+    rdfs:label "deceptive intention"@en ;
+    rdfs:subClassOf drv:Intention ;
+    skos:definition "An intention of a person to be deceptive toward some agent or organization: to bring about a false belief in them, or to conceal information from them."@en ;
+    dcterms:source "Lackey, J. (2013). Lies and deception: an unhappy divorce. Analysis 73(2), 236-247."@en ;
+    skos:scopeNote "No covering axiom: Lackey says her deceive/conceal split 'does not fully capture all of the ways of being deceptive', so DeceptiveIntention is left open to further subtypes."@en .
+
+drv:IntentionToDeceive a owl:Class ;
+    rdfs:label "intention to deceive"@en ;
+    rdfs:subClassOf drv:DeceptiveIntention ;
+    owl:disjointWith drv:IntentionToConceal ;
+    skos:definition "A deceptive intention to bring about a false belief in the agent it is directed at (Lackey's 'deceit')."@en .
+
+drv:IntentionToConceal a owl:Class ;
+    rdfs:label "intention to conceal"@en ;
+    rdfs:subClassOf drv:DeceptiveIntention ;
+    skos:definition "A deceptive intention to hide information or evidence from the agent it is directed at, without necessarily aiming to make them believe anything false."@en ;
+    skos:example "A coerced witness who denies seeing a meeting intends to conceal her testimony, not to make the court believe the meeting did not happen."@en .
+
+drv:DisplayAct a owl:Class ;
+    rdfs:label "display act"@en ;
+    rdfs:subClassOf cco:ont00000005 ;
+    owl:disjointWith cco:ont00000402 ;
+    skos:definition "An act that creates or changes perceptible physical features of the world (e.g. decoys, camouflage, staged movements) so that observers form beliefs, without communicating any claim."@en ;
+    skos:scopeNote "Disjoint with Act of Communication. This captures deception in which the deceiver never states anything at all."@en .
+
+drv:IntelligenceAnalysisAct a owl:Class ;
+    rdfs:label "intelligence analysis act"@en ;
+    rdfs:subClassOf cco:ont00000366 ;
+    skos:definition "An act of information processing in which an analyst evaluates claims and produces one or more analytic conclusions."@en .
+
+drv:SourceRole a owl:Class ;
+    rdfs:label "source role"@en ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    skos:definition "A role borne by a person or organization in virtue of providing information to an intelligence organization."@en .
+
+drv:AnalystRole a owl:Class ;
+    rdfs:label "analyst role"@en ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    skos:definition "A role borne by a person in virtue of being responsible for evaluating information and producing analytic conclusions."@en .
+
+#################################################################
+#  DRV defined classes — the reasoner sorts individuals into these
+#################################################################
+
+# ---------- (1) false statement (assessed) ----------
+
+drv:ClaimAssessedInaccurate a owl:Class ;
+    rdfs:label "claim assessed inaccurate"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:Claim
+        [ a owl:Restriction ; owl:onProperty drv:isAssessedBy ; owl:someValuesFrom
+            [ a owl:Class ; owl:intersectionOf ( drv:VeracityAssessment
+                [ a owl:Restriction ; owl:onProperty drv:hasVeracityValue ; owl:hasValue drv:inaccurate ] ) ] ] ) ] ;
+    skos:definition "A claim that some veracity assessment judges inaccurate. DRV's assessment-level representation of a 'false statement'."@en .
+
+drv:ClaimAssessedAccurate a owl:Class ;
+    rdfs:label "claim assessed accurate"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:Claim
+        [ a owl:Restriction ; owl:onProperty drv:isAssessedBy ; owl:someValuesFrom
+            [ a owl:Class ; owl:intersectionOf ( drv:VeracityAssessment
+                [ a owl:Restriction ; owl:onProperty drv:hasVeracityValue ; owl:hasValue drv:accurate ] ) ] ] ) ] ;
+    skos:definition "A claim that some veracity assessment judges accurate."@en .
+
+drv:ContestedClaim a owl:Class ;
+    rdfs:label "contested claim"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:ClaimAssessedAccurate drv:ClaimAssessedInaccurate ) ] ;
+    skos:definition "A claim that at least one veracity assessment judges accurate and at least one judges inaccurate."@en ;
+    skos:scopeNote "This is why ClaimAssessedAccurate and ClaimAssessedInaccurate are NOT declared disjoint: analysts disagree, and that disagreement is analytically valuable rather than a logical contradiction."@en .
+
+# ---------- sincerity assessments (symmetric with veracity) ----------
+
+drv:AssertionAssessedSincere a owl:Class ;
+    rdfs:label "assertion assessed sincere"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cco:ont00000379
+        [ a owl:Restriction ; owl:onProperty drv:hasSincerityAssessment ; owl:someValuesFrom
+            [ a owl:Class ; owl:intersectionOf ( drv:SincerityAssessment
+                [ a owl:Restriction ; owl:onProperty drv:hasSincerityValue ; owl:hasValue drv:sincere ] ) ] ] ) ] ;
+    skos:definition "An assertion (act of representative communication) that some sincerity assessment judges sincere."@en .
+
+drv:AssertionAssessedInsincere a owl:Class ;
+    rdfs:label "assertion assessed insincere"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cco:ont00000379
+        [ a owl:Restriction ; owl:onProperty drv:hasSincerityAssessment ; owl:someValuesFrom
+            [ a owl:Class ; owl:intersectionOf ( drv:SincerityAssessment
+                [ a owl:Restriction ; owl:onProperty drv:hasSincerityValue ; owl:hasValue drv:insincere ] ) ] ] ) ] ;
+    skos:definition "An assertion (act of representative communication) that some sincerity assessment judges insincere."@en .
+
+drv:ContestedSincerityAssertion a owl:Class ;
+    rdfs:label "contested sincerity assertion"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:AssertionAssessedSincere drv:AssertionAssessedInsincere ) ] ;
+    skos:definition "An assertion that at least one sincerity assessment judges sincere and at least one judges insincere."@en ;
+    skos:scopeNote "Symmetric with ContestedClaim: two analysts may disagree on whether a source believed what they said without triggering an OWL contradiction."@en .
+
+# ---------- (4) incorrect report ----------
+
+drv:IncorrectReport a owl:Class ;
+    rdfs:label "incorrect report"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:IntelligenceReport
+        [ a owl:Restriction ; owl:onProperty drv:containsClaim ; owl:someValuesFrom drv:ClaimAssessedInaccurate ] ) ] ;
+    skos:definition "An intelligence report that contains at least one claim assessed inaccurate."@en ;
+    skos:scopeNote "A property of the document, says nothing about the source's honesty: an incorrect report can come from an honest source, and a lying source can produce a report with no inaccurate claims."@en .
+
+# ---------- (3) deceptive act ----------
+
+drv:DeceptiveAct a owl:Class ;
+    rdfs:label "deceptive act"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cco:ont00000005
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:DeceptiveIntention ] ) ] ;
+    skos:definition "An act that realizes a deceptive intention of its agent."@en ;
+    skos:scopeNote "Defined by intention, not by outcome or truth value: a deceptive act may communicate only accurate claims (paltering), or no claim at all (a decoy), and it may fail to deceive anyone."@en .
+
+drv:DeceptiveDisplay a owl:Class ;
+    rdfs:label "deceptive display"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:DisplayAct
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:DeceptiveIntention ] ) ] ;
+    skos:definition "A display act that realizes a deceptive intention, e.g. deploying decoys. Deception with no statement at all."@en .
+
+# ---------- (2) lie ----------
+
+drv:Lie a owl:Class ;
+    rdfs:label "lie"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:AssertionAssessedInsincere
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:DeceptiveIntention ] ) ] ;
+    skos:definition "An assertion (act of representative communication) assessed insincere that realizes a deceptive intention of the asserter."@en ;
+    dcterms:source "Formalizes Lackey's LIE-L at the analytic assessment layer: A lies to B iff (i) A states that p to B, (ii) A is assessed to believe that p is false and (iii) A intends to be deceptive to B in stating that p."@en ;
+    skos:scopeNote "Truth value of the claim plays no role in the definition: a lie whose content turns out accurate is still a lie (see drv:LieWithAccurateContent). Because sincerity is modeled via SincerityAssessment rather than a functional property on the act, Lie and Palter are not declared disjoint: if two assessors disagree on sincerity of a deceptive act, both classifications surface cleanly alongside ContestedSincerityAssertion."@en .
+
+drv:DeceitfulLie a owl:Class ;
+    rdfs:label "deceitful lie"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:Lie
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:IntentionToDeceive ] ) ] ;
+    skos:definition "A lie that realizes an intention to deceive (to create a false belief). The traditional LIE-T case."@en .
+
+drv:ConcealingLie a owl:Class ;
+    rdfs:label "concealing lie"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:Lie
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:IntentionToConceal ] ) ] ;
+    skos:definition "A lie that realizes an intention to conceal information, e.g. Lackey's coercion-lies and bald-faced lies. LIE-T cannot classify these as lies; LIE-L, which DRV adopts, can."@en .
+
+drv:LieWithAccurateContent a owl:Class ;
+    rdfs:label "lie with accurate content"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:Lie
+        [ a owl:Restriction ; owl:onProperty drv:communicatesClaim ; owl:someValuesFrom drv:ClaimAssessedAccurate ] ) ] ;
+    skos:definition "A lie that communicates a claim assessed accurate: the liar was assessed to believe it false, but it was in fact judged true."@en ;
+    skos:scopeNote "Exists to show that truth value alone is insufficient to represent deception."@en .
+
+# ---------- deception without lying ----------
+
+drv:Palter a owl:Class ;
+    rdfs:label "palter"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:AssertionAssessedSincere
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom drv:DeceptiveIntention ] ) ] ;
+    skos:definition "An assertion assessed sincere that realizes a deceptive intention: saying what one believes true in order to mislead."@en ;
+    skos:example "A spokesperson truthfully states 'no troops have crossed the border' to suggest that no attack is planned."@en .
+
+# ---------- sincere but inaccurate assertion (OWA-safe; truly non-deceptive honest misreport answered in SPARQL CQ5) ----------
+
+drv:SincereInaccurateAssertion a owl:Class ;
+    rdfs:label "sincere inaccurate assertion"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:AssertionAssessedSincere
+        [ a owl:Restriction ; owl:onProperty drv:communicatesClaim ; owl:someValuesFrom drv:ClaimAssessedInaccurate ] ) ] ;
+    skos:definition "An assertion assessed sincere that communicates a claim assessed inaccurate."@en ;
+    skos:scopeNote "Deliberately NOT called 'HonestMisreport': under OWL's open-world assumption, an OWL defined class cannot exclude DeceptiveAct without breaking OWA semantics, so a mistaken palter (sincere + deceptive + inaccurate) also satisfies this class. Truly non-deceptive honest misreports are identified in SPARQL (CQ5) via FILTER NOT EXISTS { ?act a drv:DeceptiveAct }."@en .
+
+# ---------- (5) mistaken conclusion ----------
+
+drv:MistakenConclusion a owl:Class ;
+    rdfs:label "mistaken conclusion"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:AnalyticConclusion drv:ClaimAssessedInaccurate ) ] ;
+    skos:definition "An analytic conclusion assessed inaccurate."@en .
+
+drv:DeceptionTaintedConclusion a owl:Class ;
+    rdfs:label "deception-tainted conclusion"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:AnalyticConclusion
+        [ a owl:Restriction ; owl:onProperty drv:hasEvidentialAncestor ; owl:someValuesFrom
+            [ a owl:Restriction ; owl:onProperty drv:isInfluencedBy ; owl:someValuesFrom drv:DeceptiveAct ] ] ) ] ;
+    skos:definition "An analytic conclusion with at least one evidential ancestor that was communicated in, or induced by, a deceptive act."@en ;
+    skos:scopeNote "'Tainted' does not mean wrong: a conclusion can rest on deceptive input and still be accurate."@en .
+
+drv:DeceptionInducedError a owl:Class ;
+    rdfs:label "deception-induced error"@en ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( drv:MistakenConclusion drv:DeceptionTaintedConclusion ) ] ;
+    skos:definition "A mistaken conclusion that is also deception-tainted: the analyst was (at least partly) deceived."@en ;
+    skos:scopeNote "The complement, a mistaken conclusion with NO deceptive ancestry, cannot be defined in OWL because of the open-world assumption. DRV answers it with a SPARQL query instead (CQ7)."@en .

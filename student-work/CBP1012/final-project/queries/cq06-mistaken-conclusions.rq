@@ -1,0 +1,10 @@
+# CQ6. Which analytic conclusions are mistaken, and is each one deception-tainted?
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?conclusion ?deceptionTainted WHERE {
+  ?conclusion a drv:MistakenConclusion .
+  BIND(IF(EXISTS { ?conclusion a drv:DeceptionTaintedConclusion }, "yes", "no") AS ?deceptionTainted)
+}

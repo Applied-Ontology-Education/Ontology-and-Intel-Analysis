@@ -1,0 +1,342 @@
+@prefix :     <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#> .
+@prefix drv:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+#################################################################
+#  DRV test scenario: "GREY HARBOR"  (ENTIRELY FICTIONAL)
+#
+#  Redland (fictional state) is suspected of preparing an offensive
+#  against Blueland (fictional state). Blueland's Defence Intelligence
+#  Agency (BDIA) receives HUMINT, IMINT and OSINT reporting.
+#
+#  Every case below is built to land in a specific DRV class.
+#  Expected classifications: ../tests/expected-inferences.csv
+#
+#  Only asserted facts appear here. NO individual is typed with a
+#  defined class (Lie, Palter, IncorrectReport, ...): the reasoner
+#  must infer those.
+#################################################################
+
+<https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples>
+    a owl:Ontology ;
+    owl:imports <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/cco-alignment> ;
+    owl:versionInfo "1.1.0" ;
+    dcterms:title "DRV test scenario GREY HARBOR (fictional)"@en .
+
+# ---------------------------------------------------------------
+# Agents
+# ---------------------------------------------------------------
+:bdia a owl:NamedIndividual , cco:ont00001180 ; rdfs:label "Blueland Defence Intelligence Agency (fictional)"@en .
+:redlandArmedForces a owl:NamedIndividual , cco:ont00001180 ; rdfs:label "Redland Armed Forces (fictional)"@en .
+:bdiaValidationCell a owl:NamedIndividual , cco:ont00001180 ; rdfs:label "BDIA post-event validation cell (fictional)"@en .
+
+:sourceOrchid a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "HUMINT source ORCHID"@en ; obo:BFO_0000196 :orchidSourceRole .
+:sourceBirch  a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "HUMINT source BIRCH"@en ; obo:BFO_0000196 :birchSourceRole .
+:redlandSpokesperson a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Redland MoD spokesperson"@en .
+:redlandDeceptionCommander a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Redland operational deception commander"@en .
+:detaineeK a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Detainee K"@en .
+:analystA a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Analyst A"@en ; obo:BFO_0000196 :analystARole .
+:analystB a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Analyst B"@en ; obo:BFO_0000196 :analystBRole .
+:analystC a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Analyst C"@en ; obo:BFO_0000196 :analystCRole .
+:analystE a owl:NamedIndividual , cco:ont00001262 ; rdfs:label "Analyst E"@en ; obo:BFO_0000196 :analystERole .
+
+:orchidSourceRole a owl:NamedIndividual , drv:SourceRole .
+:birchSourceRole  a owl:NamedIndividual , drv:SourceRole .
+:analystARole a owl:NamedIndividual , drv:AnalystRole .
+:analystBRole a owl:NamedIndividual , drv:AnalystRole .
+:analystCRole a owl:NamedIndividual , drv:AnalystRole .
+:analystERole a owl:NamedIndividual , drv:AnalystRole .
+
+# ---------------------------------------------------------------
+# CASE 1: deceitful lie, content false
+# ORCHID states the 3rd Armoured Brigade is massing at Port Kessel.
+# ORCHID is assessed insincere and intends to deceive BDIA.
+# ---------------------------------------------------------------
+:orchidDeceiveIntention a owl:NamedIndividual , drv:IntentionToDeceive ;
+    obo:BFO_0000197 :sourceOrchid ; drv:isDirectedAt :bdia .
+
+:claimBrigadeAtKessel a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "The 3rd Armoured Brigade is massing at Port Kessel."@en .
+
+:orchidStatement1 a owl:NamedIndividual , cco:ont00000379 ;
+    rdfs:label "ORCHID debrief statement 1"@en ;
+    cco:ont00001833 :sourceOrchid ;
+    drv:communicatesClaim :claimBrigadeAtKessel ;
+    obo:BFO_0000055 :orchidDeceiveIntention .
+
+:sincAssess001 a owl:NamedIndividual , drv:SincerityAssessment ;
+    drv:assessesSincerityOf :orchidStatement1 ; drv:hasSincerityValue drv:insincere ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:report001 a owl:NamedIndividual , drv:IntelligenceReport ;
+    rdfs:label "HUMINT report 001 (from ORCHID)"@en ;
+    drv:containsClaim :claimBrigadeAtKessel , :claimVarnDepotEmpty .
+
+:assess001 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimBrigadeAtKessel ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 2: lie whose content turns out ACCURATE
+# ORCHID says the Varn fuel depot is empty, believing it full (to make
+# BDIA ignore it). The depot really was empty.
+# ---------------------------------------------------------------
+:claimVarnDepotEmpty a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "The Varn fuel depot is empty."@en .
+
+:orchidStatement2 a owl:NamedIndividual , cco:ont00000379 ;
+    rdfs:label "ORCHID debrief statement 2"@en ;
+    cco:ont00001833 :sourceOrchid ;
+    drv:communicatesClaim :claimVarnDepotEmpty ;
+    obo:BFO_0000055 :orchidDeceiveIntention .
+
+:sincAssess002 a owl:NamedIndividual , drv:SincerityAssessment ;
+    drv:assessesSincerityOf :orchidStatement2 ; drv:hasSincerityValue drv:insincere ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:assess002 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimVarnDepotEmpty ; drv:hasVeracityValue drv:accurate ;
+    drv:hasConfidence drv:moderateConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 3: sincere inaccurate assertion (truly non-deceptive honest
+# misreport) + contested claim + contested sincerity assessment
+# BIRCH sincerely reports MV Corrin is a naval auxiliary. It is a
+# civilian ferry. Analyst B disagrees on veracity; Analyst A initially
+# suspected BIRCH was insincere (low confidence), showing two analysts
+# can disagree on sincerity without OWL contradiction.
+# ---------------------------------------------------------------
+:claimCorrinNaval a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "MV Corrin is a Redland naval auxiliary vessel."@en .
+
+:birchStatement1 a owl:NamedIndividual , cco:ont00000379 ;
+    rdfs:label "BIRCH report statement"@en ;
+    cco:ont00001833 :sourceBirch ;
+    drv:communicatesClaim :claimCorrinNaval .
+
+:sincAssess003 a owl:NamedIndividual , drv:SincerityAssessment ;
+    drv:assessesSincerityOf :birchStatement1 ; drv:hasSincerityValue drv:sincere ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:sincAssess003b a owl:NamedIndividual , drv:SincerityAssessment ;
+    drv:assessesSincerityOf :birchStatement1 ; drv:hasSincerityValue drv:insincere ;
+    drv:hasConfidence drv:lowConfidence ; drv:hasAssessor :analystA .
+
+:report002 a owl:NamedIndividual , drv:IntelligenceReport ;
+    rdfs:label "HUMINT report 002 (from BIRCH)"@en ;
+    drv:containsClaim :claimCorrinNaval .
+
+:assess003 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimCorrinNaval ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:assess003b a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimCorrinNaval ; drv:hasVeracityValue drv:accurate ;
+    drv:hasConfidence drv:lowConfidence ; drv:hasAssessor :analystB .
+
+# ---------------------------------------------------------------
+# CASE 4: deceptive display, no statement at all
+# Redland's operational deception commander (a Person, bearing the
+# mental disposition) executes deployment of inflatable decoy armour
+# at Port Kessel as part of Redland Armed Forces' operation.
+# ---------------------------------------------------------------
+:redlandDeceiveIntention a owl:NamedIndividual , drv:IntentionToDeceive ;
+    obo:BFO_0000197 :redlandDeceptionCommander ; drv:isDirectedAt :bdia .
+
+:decoyDeployment a owl:NamedIndividual , drv:DisplayAct ;
+    rdfs:label "Deployment of inflatable decoy armour at Port Kessel"@en ;
+    cco:ont00001833 :redlandDeceptionCommander ;
+    obo:BFO_0000057 :redlandArmedForces ;
+    obo:BFO_0000055 :redlandDeceiveIntention .
+
+:claimFortyObjects a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "About 40 vehicle-shaped objects are present at Port Kessel."@en ;
+    drv:isInducedBy :decoyDeployment .
+
+:claimFortyArmour a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "About 40 armoured vehicles are present at Port Kessel."@en ;
+    drv:isInducedBy :decoyDeployment .
+
+:report003 a owl:NamedIndividual , drv:IntelligenceReport ;
+    rdfs:label "IMINT report 003"@en ;
+    drv:containsClaim :claimFortyObjects , :claimFortyArmour .
+
+:assess004a a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimFortyObjects ; drv:hasVeracityValue drv:accurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:assess004b a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimFortyArmour ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 5: palter (sincere, true, deceptive)
+# The spokesperson truthfully says no troops have crossed the border,
+# to make Blueland believe no offensive is coming.
+# ---------------------------------------------------------------
+:spokespersonDeceiveIntention a owl:NamedIndividual , drv:IntentionToDeceive ;
+    obo:BFO_0000197 :redlandSpokesperson ; drv:isDirectedAt :bdia .
+
+:claimNoCrossing a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "No Redland troops have crossed the Blueland border."@en .
+
+:spokespersonStatement a owl:NamedIndividual , cco:ont00000379 ;
+    rdfs:label "Redland MoD press statement"@en ;
+    cco:ont00001833 :redlandSpokesperson ;
+    drv:communicatesClaim :claimNoCrossing ;
+    obo:BFO_0000055 :spokespersonDeceiveIntention .
+
+:sincAssess005 a owl:NamedIndividual , drv:SincerityAssessment ;
+    drv:assessesSincerityOf :spokespersonStatement ; drv:hasSincerityValue drv:sincere ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:report004 a owl:NamedIndividual , drv:IntelligenceReport ;
+    rdfs:label "OSINT report 004"@en ;
+    drv:containsClaim :claimNoCrossing , :claimExerciseSchedule .
+
+:assess005 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimNoCrossing ; drv:hasVeracityValue drv:accurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 6: concealing lie (Lackey's coercion-lie)
+# Detainee K, threatened by a network, denies ever meeting the courier.
+# K intends to keep testimony from interrogators, not to make them
+# believe anything. LIE-T says "not a lie"; LIE-L (DRV) says "lie".
+# ---------------------------------------------------------------
+:detaineeConcealIntention a owl:NamedIndividual , drv:IntentionToConceal ;
+    obo:BFO_0000197 :detaineeK ; drv:isDirectedAt :bdia .
+
+:claimNeverMetCourier a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "Detainee K has never met the courier."@en .
+
+:detaineeStatement a owl:NamedIndividual , cco:ont00000379 ;
+    rdfs:label "Detainee K interview statement"@en ;
+    cco:ont00001833 :detaineeK ;
+    drv:communicatesClaim :claimNeverMetCourier ;
+    obo:BFO_0000055 :detaineeConcealIntention .
+
+:sincAssess006 a owl:NamedIndividual , drv:SincerityAssessment ;
+    drv:assessesSincerityOf :detaineeStatement ; drv:hasSincerityValue drv:insincere ;
+    drv:hasConfidence drv:moderateConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+:assess006 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimNeverMetCourier ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:lowConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# OSINT background claim: accurate, no deception
+# ---------------------------------------------------------------
+:claimExerciseSchedule a owl:NamedIndividual , drv:Claim ;
+    rdfs:label "Redland announced its annual autumn exercise schedule."@en .
+
+:assess007 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :claimExerciseSchedule ; drv:hasVeracityValue drv:accurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 7: deception-induced analytic error (lie + decoy)
+# ---------------------------------------------------------------
+:analysisA a owl:NamedIndividual , drv:IntelligenceAnalysisAct ;
+    cco:ont00001833 :analystA ; drv:producesConclusion :conclusionAmphibious .
+
+:conclusionAmphibious a owl:NamedIndividual , drv:AnalyticConclusion ;
+    rdfs:label "Redland is preparing an amphibious assault from Port Kessel."@en ;
+    drv:basedOnEvidence :claimBrigadeAtKessel , :claimFortyArmour .
+
+:assessConclA a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :conclusionAmphibious ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# CASE 7b: two-hop: a conclusion built on conclusion A
+:analysisA2 a owl:NamedIndividual , drv:IntelligenceAnalysisAct ;
+    cco:ont00001833 :analystA ; drv:producesConclusion :conclusionMainEffort .
+
+:conclusionMainEffort a owl:NamedIndividual , drv:AnalyticConclusion ;
+    rdfs:label "Port Kessel is Redland's main effort."@en ;
+    drv:basedOnEvidence :conclusionAmphibious .
+
+:assessConclA2 a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :conclusionMainEffort ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:moderateConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 8: mistaken conclusion from an HONEST but wrong source
+# (error, but no deception anywhere in its ancestry)
+# ---------------------------------------------------------------
+:analysisB a owl:NamedIndividual , drv:IntelligenceAnalysisAct ;
+    cco:ont00001833 :analystB ; drv:producesConclusion :conclusionCorrinSupport .
+
+:conclusionCorrinSupport a owl:NamedIndividual , drv:AnalyticConclusion ;
+    rdfs:label "MV Corrin is resupplying Redland naval units."@en ;
+    drv:basedOnEvidence :claimCorrinNaval .
+
+:assessConclB a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :conclusionCorrinSupport ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 9: deception via TRUE statements leads to error
+# Analyst C relies on the palter (accurate claim, deceptive act).
+# ---------------------------------------------------------------
+:analysisC a owl:NamedIndividual , drv:IntelligenceAnalysisAct ;
+    cco:ont00001833 :analystC ; drv:producesConclusion :conclusionNoOffensive .
+
+:conclusionNoOffensive a owl:NamedIndividual , drv:AnalyticConclusion ;
+    rdfs:label "Redland is not preparing a land offensive this season."@en ;
+    drv:basedOnEvidence :claimNoCrossing .
+
+:assessConclC a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :conclusionNoOffensive ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:highConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# CASE 10: pure reasoning error: accurate inputs, no deception,
+# wrong conclusion (e.g. mirror-imaging bias, Whitesmith)
+# ---------------------------------------------------------------
+:analysisE a owl:NamedIndividual , drv:IntelligenceAnalysisAct ;
+    cco:ont00001833 :analystE ; drv:producesConclusion :conclusionRoutineExercise .
+
+:conclusionRoutineExercise a owl:NamedIndividual , drv:AnalyticConclusion ;
+    rdfs:label "Current Redland troop activity is a routine exercise only."@en ;
+    drv:basedOnEvidence :claimExerciseSchedule .
+
+:assessConclE a owl:NamedIndividual , drv:VeracityAssessment ;
+    drv:assesses :conclusionRoutineExercise ; drv:hasVeracityValue drv:inaccurate ;
+    drv:hasConfidence drv:moderateConfidence ; drv:hasAssessor :bdiaValidationCell .
+
+# ---------------------------------------------------------------
+# Distinctness axioms (no-UNA protection for FunctionalProperty
+# checks on drv:assesses and drv:assessesSincerityOf)
+# ---------------------------------------------------------------
+[] a owl:AllDifferent ;
+   owl:distinctMembers (
+       :claimBrigadeAtKessel
+       :claimVarnDepotEmpty
+       :claimCorrinNaval
+       :claimFortyObjects
+       :claimFortyArmour
+       :claimNoCrossing
+       :claimNeverMetCourier
+       :claimExerciseSchedule
+       :conclusionAmphibious
+       :conclusionMainEffort
+       :conclusionCorrinSupport
+       :conclusionNoOffensive
+       :conclusionRoutineExercise
+   ) .
+
+[] a owl:AllDifferent ;
+   owl:distinctMembers (
+       :orchidStatement1
+       :orchidStatement2
+       :birchStatement1
+       :spokespersonStatement
+       :detaineeStatement
+   ) .

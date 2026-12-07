@@ -1,0 +1,15 @@
+subclass,superclass,expected,why
+drv:Intention,obo:BFO_0000016,true,mental disposition placed under BFO:disposition (BFO 2020 partition)
+drv:Intention,obo:BFO_0000020,true,disposition is a specifically dependent continuant (BFO 2020 intermediate)
+cco:ont00001017,obo:BFO_0000004,true,CCO Agent is a material entity / independent continuant (BFO 2020 intermediate)
+drv:DeceitfulLie,drv:Lie,true,by definition
+drv:ConcealingLie,drv:Lie,true,by definition
+drv:Lie,drv:DeceptiveAct,true,a lie realizes a deceptive intention and an assertion is an Act
+drv:Palter,drv:DeceptiveAct,true,same reason
+drv:DeceptiveDisplay,drv:DeceptiveAct,true,display act is an Act
+cco:ont00000971,drv:DeceptiveAct,true,alignment axiom A1
+drv:DeceptionInducedError,drv:MistakenConclusion,true,by definition
+drv:ContestedClaim,drv:ClaimAssessedInaccurate,true,by definition
+drv:ContestedSincerityAssertion,drv:AssertionAssessedInsincere,true,by definition
+drv:SincereInaccurateAssertion,drv:DeceptiveAct,false,sincere inaccurate assertions need not be deceptive
+drv:DeceptiveAct,drv:Lie,false,most deception is not lying

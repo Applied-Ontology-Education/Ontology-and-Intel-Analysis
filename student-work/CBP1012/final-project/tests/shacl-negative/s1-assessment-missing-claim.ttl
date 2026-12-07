@@ -1,0 +1,9 @@
+# S1: a VeracityAssessment missing drv:assesses (OWL OWA accepts this silently; SHACL catches sh:minCount 1).
+@prefix drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix : <urn:drv-shacl-negative#> .
+
+:assessor a cco:ont00001262 .
+:a a drv:VeracityAssessment ;
+   drv:hasVeracityValue drv:inaccurate ;
+   drv:hasAssessor :assessor .

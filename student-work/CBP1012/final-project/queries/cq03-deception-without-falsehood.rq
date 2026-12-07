@@ -1,0 +1,13 @@
+# CQ3. Which deceptive acts communicated NO claim assessed inaccurate? (deception without a false statement)
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?act WHERE {
+  ?act a drv:DeceptiveAct .
+  FILTER NOT EXISTS {
+    ?act drv:communicatesClaim ?c .
+    ?c a drv:ClaimAssessedInaccurate .
+  }
+}

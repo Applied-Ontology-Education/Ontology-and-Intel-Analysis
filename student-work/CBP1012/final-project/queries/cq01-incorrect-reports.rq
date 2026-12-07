@@ -1,0 +1,11 @@
+# CQ1. Which intelligence reports are incorrect, and which claims make them so?
+PREFIX drv: <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#>
+PREFIX ex:  <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples#>
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+
+SELECT ?report ?claim WHERE {
+  ?report a drv:IncorrectReport ;
+          drv:containsClaim ?claim .
+  ?claim a drv:ClaimAssessedInaccurate .
+}

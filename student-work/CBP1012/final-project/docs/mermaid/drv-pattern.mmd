@@ -1,4 +1,4 @@
-graph BT
+flowchart BT
     P{Person 1} --->|rdf:type| CP[Person
     cco:ont00001262]
     O{Target Organization 1} --->|rdf:type| CO[Organization / Agent
@@ -44,20 +44,23 @@ graph BT
     AN --->|produces conclusion drv:producesConclusion| AC
     AC --->|based on evidence drv:basedOnEvidence| C
 
-    subgraph Legend["Legend & Base URIs / IRIs"]
+    subgraph Legend[" "]
         direction LR
-        L_INST{Individual / Instance}
-        L_CLS[OWL Class + IRI]
-        L_VAL[Value Partition Token]
-        L_URI[Base URIs / IRIs
+        AA{Individual}
+        BB[Class]
+        CC_LEG[data]
+        AA --> |relation| CC_LEG
+        URI[Base URIs / IRIs
         drv: https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#
         cco: https://www.commoncoreontologies.org/
         obo: http://purl.obolibrary.org/obo/]
     end
 
+    AN ~~~ Legend
+
     classDef yellow fill:#ffe680
     classDef purple fill:#dbc9ef
-    classDef white fill:#ffffff
-    class CP,CO,CI,CA,CD,CSA,CC,CR,CVA,CAN,CAC,L_CLS yellow
-    class P,O,I,A,D,SA,C,R,VA,AN,AC,L_INST purple
-    class SV,VV,CL,L_VAL,L_URI white
+    classDef white fill:#FFFFFF
+    class CP,CO,CI,CA,CD,CSA,CC,CR,CVA,CAN,CAC,BB yellow
+    class P,O,I,A,D,SA,C,R,VA,AN,AC,AA purple
+    class SV,VV,CL,CC_LEG,URI white

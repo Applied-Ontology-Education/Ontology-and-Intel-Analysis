@@ -1,4 +1,4 @@
-graph BT
+flowchart BT
     S{Source 1} --->|rdf:type| CS[Person / Organization
     cco:ont00001262 / cco:ont00001180]
     A{Assertion 1} --->|rdf:type| CA[Act of Representative Communication
@@ -19,19 +19,23 @@ graph BT
     R --->|contains claim drv:containsClaim| ST
     AC --->|based on evidence drv:basedOnEvidence| ST
 
-    subgraph Legend["Legend & Base URIs / IRIs — v0.1 Presentation 1"]
+    subgraph Legend[" "]
         direction LR
-        L_INST{Individual / Instance}
-        L_CLS[OWL Class + IRI]
-        L_URI[Base URIs / IRIs
+        AA{Individual}
+        BB[Class]
+        CC_LEG[data]
+        AA --> |relation| CC_LEG
+        URI[Base URIs / IRIs
         drv: https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#
         cco: https://www.commoncoreontologies.org/
         obo: http://purl.obolibrary.org/obo/]
     end
 
+    A ~~~ Legend
+
     classDef yellow fill:#ffe680
     classDef purple fill:#dbc9ef
-    classDef white fill:#ffffff
-    class CS,CA,CI,CST,CR,CAC,L_CLS yellow
-    class S,A,I,ST,R,AC,L_INST purple
-    class L_URI white
+    classDef white fill:#FFFFFF
+    class CS,CA,CI,CST,CR,CAC,BB yellow
+    class S,A,I,ST,R,AC,AA purple
+    class CC_LEG,URI white

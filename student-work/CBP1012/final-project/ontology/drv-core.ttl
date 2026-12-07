@@ -21,109 +21,34 @@
 #     (5) a mistaken conclusion  -> drv:MistakenConclusion
 #
 #  Module map (see ../README.md):
-#     drv-core.ttl            this file: TBox only, no individuals
-#                             except value-partition members
-#     drv-cco-alignment.ttl   optional alignment axioms to CCO
-#     drv-examples.ttl        fictional test scenario (ABox)
+#     drv-core.ttl            this file: TBox importing BFO 2020 & CCO 2.0
+#     drv-cco-alignment.ttl   optional alignment axioms (imports drv-core)
+#     drv-examples.ttl        fictional test scenario (imports alignment)
+#     catalog-v001.xml        Protégé XML catalog mapping imports locally
 #################################################################
 
 <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv>
     a owl:Ontology ;
-    owl:versionIRI <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/1.1.0/drv-core> ;
-    owl:versionInfo "1.1.0" ;
+    owl:versionIRI <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/1.2.0/drv-core> ;
+    owl:versionInfo "1.2.0" ;
+    owl:imports
+        <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ,
+        <https://www.commoncoreontologies.org/AgentOntology> ,
+        <https://www.commoncoreontologies.org/InformationEntityOntology> ,
+        <https://www.commoncoreontologies.org/EventOntology> ,
+        <https://www.commoncoreontologies.org/ExtendedRelationOntology> ;
     dcterms:title "Deception and Report Veracity Ontology (DRV) — core"@en ;
-    dcterms:description "An ontology design pattern and small domain ontology for distinguishing false claims, lies, deceptive acts, incorrect intelligence reports, and mistaken analytic conclusions. Built on BFO 2020 and the Common Core Ontologies (CCO); reused terms are declared MIREOT-style so the module reasons without importing all of CCO."@en ;
+    dcterms:description "An ontology design pattern and small domain ontology for distinguishing false claims, lies, deceptive acts, incorrect intelligence reports, and mistaken analytic conclusions. Directly imports BFO 2020 and the Common Core Ontologies (CCO 2.0, release 2026-08-13) via owl:imports."@en ;
     dcterms:creator "CBP1012" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     rdfs:comment "Uses only fictional, synthetic content. Course project: Ontology Engineering and Intelligence Analysis, Fall 2026."@en .
 
 #################################################################
-#  Annotation properties
+#  DRV usage note on imported CCO Assertion class
 #################################################################
 
-skos:definition a owl:AnnotationProperty .
-skos:example    a owl:AnnotationProperty .
-skos:scopeNote  a owl:AnnotationProperty .
-dcterms:title a owl:AnnotationProperty .
-dcterms:description a owl:AnnotationProperty .
-dcterms:creator a owl:AnnotationProperty .
-dcterms:license a owl:AnnotationProperty .
-dcterms:source a owl:AnnotationProperty .
-
-#################################################################
-#  Reused terms (MIREOT). IRIs verified against BFO 2020 core and
-#  CCO release 2026-08-13. Labels/parents copied, not altered.
-#################################################################
-
-# --- BFO 2020 classes ---
-obo:BFO_0000001 a owl:Class ; rdfs:label "entity"@en ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000002 a owl:Class ; rdfs:label "continuant"@en ; rdfs:subClassOf obo:BFO_0000001 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000003 a owl:Class ; rdfs:label "occurrent"@en ; rdfs:subClassOf obo:BFO_0000001 ; owl:disjointWith obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000015 a owl:Class ; rdfs:label "process"@en ; rdfs:subClassOf obo:BFO_0000003 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000004 a owl:Class ; rdfs:label "independent continuant"@en ; rdfs:subClassOf obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000040 a owl:Class ; rdfs:label "material entity"@en ; rdfs:subClassOf obo:BFO_0000004 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000030 a owl:Class ; rdfs:label "object"@en ; rdfs:subClassOf obo:BFO_0000040 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000027 a owl:Class ; rdfs:label "object aggregate"@en ; rdfs:subClassOf obo:BFO_0000040 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000020 a owl:Class ; rdfs:label "specifically dependent continuant"@en ; rdfs:subClassOf obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000031 a owl:Class ; rdfs:label "generically dependent continuant"@en ; rdfs:subClassOf obo:BFO_0000002 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000017 a owl:Class ; rdfs:label "realizable entity"@en ; rdfs:subClassOf obo:BFO_0000020 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000016 a owl:Class ; rdfs:label "disposition"@en ; rdfs:subClassOf obo:BFO_0000017 ; owl:disjointWith obo:BFO_0000023 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000023 a owl:Class ; rdfs:label "role"@en ; rdfs:subClassOf obo:BFO_0000017 ; rdfs:isDefinedBy obo:bfo.owl .
-
-# BFO 2020 top-level continuant partition
-[] a owl:AllDisjointClasses ;
-    owl:members ( obo:BFO_0000004 obo:BFO_0000020 obo:BFO_0000031 ) .
-
-# --- BFO 2020 relations ---
-obo:BFO_0000057 a owl:ObjectProperty ; rdfs:label "has participant"@en ; owl:inverseOf obo:BFO_0000056 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000056 a owl:ObjectProperty ; rdfs:label "participates in"@en ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000055 a owl:ObjectProperty ; rdfs:label "realizes"@en ; owl:inverseOf obo:BFO_0000054 ;
-    rdfs:domain obo:BFO_0000015 ; rdfs:range obo:BFO_0000017 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000054 a owl:ObjectProperty ; rdfs:label "has realization"@en ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000178 a owl:ObjectProperty ; rdfs:label "has continuant part"@en ;
-    rdfs:domain obo:BFO_0000002 ; rdfs:range obo:BFO_0000002 ;
-    skos:definition "b has continuant part c =Def c continuant part of b"@en ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000196 a owl:ObjectProperty ; rdfs:label "bearer of"@en ; owl:inverseOf obo:BFO_0000197 ; rdfs:isDefinedBy obo:bfo.owl .
-obo:BFO_0000197 a owl:ObjectProperty ; rdfs:label "inheres in"@en ; rdfs:isDefinedBy obo:bfo.owl .
-
-# --- CCO classes ---
-cco:ont00001017 a owl:Class ; rdfs:label "Agent"@en ; rdfs:subClassOf obo:BFO_0000040 ;
-    skos:definition "A Material Entity that bears an Agent Capability."@en ; rdfs:isDefinedBy cco:AgentOntology .
-cco:ont00001262 a owl:Class ; rdfs:label "Person"@en ; rdfs:subClassOf obo:BFO_0000030 ;
-    skos:definition "An Animal that is a member of the species Homo sapiens."@en ; rdfs:isDefinedBy cco:AgentOntology .
-cco:ont00001180 a owl:Class ; rdfs:label "Organization"@en ; rdfs:subClassOf obo:BFO_0000027 ;
-    skos:definition "A Group of Agents which can be the bearer of roles, has members, and has a set of organization rules."@en ; rdfs:isDefinedBy cco:AgentOntology .
-cco:ont00000958 a owl:Class ; rdfs:label "Information Content Entity"@en ; rdfs:subClassOf obo:BFO_0000031 ;
-    skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ; rdfs:isDefinedBy cco:InformationEntityOntology .
-cco:ont00000853 a owl:Class ; rdfs:label "Descriptive Information Content Entity"@en ; rdfs:subClassOf cco:ont00000958 ;
-    skos:definition "An Information Content Entity that describes some Entity."@en ; rdfs:isDefinedBy cco:InformationEntityOntology .
-cco:ont00002043 a owl:Class ; rdfs:label "Report"@en ; rdfs:subClassOf cco:ont00000958 ;
-    skos:definition "A Document Content entity that conveys an account of some event, situation, or the result of some observation or inquiry."@en ;
-    rdfs:comment "In CCO, Report is a subclass of Document Content Entity, itself an Information Content Entity; the intermediate classes are omitted here."@en ;
-    rdfs:isDefinedBy cco:InformationEntityOntology .
-cco:ont00000005 a owl:Class ; rdfs:label "Act"@en ; rdfs:subClassOf obo:BFO_0000015 ;
-    skos:definition "A Process in which at least one Agent plays a causative role."@en ; rdfs:isDefinedBy cco:EventOntology .
-cco:ont00000228 a owl:Class ; rdfs:label "Planned Act"@en ; rdfs:subClassOf cco:ont00000005 ; rdfs:isDefinedBy cco:EventOntology .
-cco:ont00000402 a owl:Class ; rdfs:label "Act of Communication"@en ; rdfs:subClassOf cco:ont00000228 ;
-    skos:definition "A Planned Act in which the objective is to create a concretization of some Information Content Entity in one or more recipients."@en ; rdfs:isDefinedBy cco:EventOntology .
-cco:ont00000379 a owl:Class ; rdfs:label "Act of Representative Communication"@en ; rdfs:subClassOf cco:ont00000402 ;
-    skos:definition "An Act of Communication that commits a speaker to the truth of the expressed content."@en ;
-    skos:scopeNote "DRV uses this CCO class as its notion of ASSERTION (Lackey's 'states that p'). Jokes, irony and play-acting are communication but not representative communication, so they can never be classified as lies."@en ;
-    rdfs:isDefinedBy cco:EventOntology .
-cco:ont00000366 a owl:Class ; rdfs:label "Act of Information Processing"@en ; rdfs:subClassOf cco:ont00000228 ;
-    skos:definition "A Planned Act in which one or more input Information Content Entities are received, manipulated, transferred, or stored by an Agent."@en ; rdfs:isDefinedBy cco:EventOntology .
-
-# --- CCO relations ---
-cco:ont00001808 a owl:ObjectProperty ; rdfs:label "is about"@en ;
-    skos:definition "x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y."@en ; rdfs:isDefinedBy cco:ExtendedRelationOntology .
-cco:ont00001833 a owl:ObjectProperty ; rdfs:label "has agent"@en ; rdfs:subPropertyOf obo:BFO_0000057 ; owl:inverseOf cco:ont00001787 ;
-    rdfs:domain obo:BFO_0000015 ; rdfs:range cco:ont00001017 ;
-    skos:definition "x has agent y =Def y agent in x."@en ; rdfs:isDefinedBy cco:AgentOntology .
-cco:ont00001787 a owl:ObjectProperty ; rdfs:label "agent in"@en ; rdfs:subPropertyOf obo:BFO_0000056 ;
-    rdfs:domain cco:ont00001017 ; rdfs:range obo:BFO_0000015 ; rdfs:isDefinedBy cco:AgentOntology .
-
-# Upper-level disjointness used by the negative tests
-obo:BFO_0000015 owl:disjointWith cco:ont00000958 .
+cco:ont00000379
+    skos:scopeNote "DRV uses this imported CCO class (Act of Representative Communication) as its notion of ASSERTION (Lackey's 'states that p'). Jokes, irony and play-acting are communication but not representative communication, so they can never be classified as lies."@en .
 
 #################################################################
 #  DRV assessment value partitions

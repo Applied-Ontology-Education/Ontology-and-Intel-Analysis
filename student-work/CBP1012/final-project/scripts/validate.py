@@ -1,17 +1,16 @@
 """
-DRV validation suite.
+DRV validation suite (with native owl:imports resolution via catalog-v001.xml).
 
 Run from anywhere:
-    python scripts/validate.py              # core + alignment + examples + SHACL
-    python scripts/validate.py --with-cco   # also check consistency with the full CCO + BFO 2020
-                                            # (run scripts/fetch_imports.py once first)
+    python scripts/validate.py              # resolves owl:imports closure (BFO 2020 + CCO 2.0 + DRV + examples) + SHACL
+    python scripts/validate.py --with-cco   # also checks consistency against ALL 12 CCO + BFO 2020 modules
 
-What it does (each step is a separate function, so steps can be reused or skipped):
-  1. merge the ontology modules (drops owl:imports so nothing is fetched from the web)
+What it does:
+  1. parse ontology/catalog-v001.xml and recursively resolve every owl:imports IRI
   2. run the HermiT OWL reasoner (via owlready2; needs Java) and check consistency
   3. check every row of tests/expected-inferences.csv and tests/expected-subsumptions.csv
   4. run every SPARQL competency question in queries/ and compare to tests/expected/
-  5. confirm every file in tests/negative/ makes the ontology INCONSISTENT in OWL
+  5. confirm every file in tests/negative/ makes the imported ontology INCONSISTENT in OWL
   6. run SHACL validation (validation/drv-shapes.shacl.ttl) on the reasoned graph and
      confirm every file in tests/shacl-negative/ is REJECTED by SHACL
   7. write validation/validation-report.md and ontology/drv-merged.owl (for Protégé)
@@ -28,6 +27,7 @@ import datetime as dt
 import sys
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pyshacl
@@ -40,11 +40,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontology"
 QUERIES = ROOT / "queries"
 TESTS = ROOT / "tests"
-IMPORTS = ROOT / "imports"  # filled by fetch_imports.py, git-ignored
+IMPORTS = ROOT / "imports"
+CATALOG = ONT / "catalog-v001.xml"
 SHAPES = ROOT / "validation" / "drv-shapes.shacl.ttl"
-
-CORE = [ONT / "drv-core.ttl", ONT / "drv-cco-alignment.ttl"]
-EXAMPLES = [ONT / "drv-examples.ttl"]
 
 PREFIXES = {
     "drv": "https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#",
@@ -66,6 +64,54 @@ def local(term) -> str:
 def expand(curie: str) -> str:
     pfx, name = curie.split(":", 1)
     return PREFIXES[pfx] + name
+
+
+def load_catalog(catalog_path: Path = CATALOG) -> dict[str, Path]:
+    """Read OASIS XML catalog-v001.xml mapping ontology IRIs to local files."""
+    ns = {"c": "urn:oasis:names:tc:entity:xmlns:xml:catalog"}
+    tree = ET.parse(catalog_path)
+    mapping: dict[str, Path] = {}
+    for elem in tree.findall(".//c:uri", ns):
+        name = elem.attrib.get("name")
+        uri = elem.attrib.get("uri")
+        if name and uri:
+            mapping[name] = (catalog_path.parent / uri).resolve()
+    return mapping
+
+
+def resolve_closure(entry_files: list[Path], catalog: dict[str, Path]) -> tuple[rdflib.Graph, list[Path]]:
+    """Recursively parse entry_files and all transitive owl:imports via catalog-v001.xml."""
+    g = rdflib.Graph()
+    visited: set[Path] = set()
+    ordered: list[Path] = []
+    queue: list[Path] = [p.resolve() for p in entry_files]
+
+    while queue:
+        path = queue.pop(0)
+        if path in visited:
+            continue
+        visited.add(path)
+        ordered.append(path)
+        sub = rdflib.Graph().parse(path)
+        for imp in sub.objects(None, OWL.imports):
+            iri = str(imp)
+            if iri not in catalog:
+                raise FileNotFoundError(
+                    f"owl:imports <{iri}> (from {path.name}) not found in {CATALOG.name}."
+                )
+            target = catalog[iri]
+            if not target.exists():
+                raise FileNotFoundError(
+                    f"Catalog target {target} for <{iri}> does not exist. Run `python scripts/fetch_imports.py`."
+                )
+            if target not in visited:
+                queue.append(target)
+        for t in sub:
+            g.add(t)
+
+    # Strip owl:imports from the merged graph passed to HermiT so it does not fetch over HTTP
+    g.remove((None, OWL.imports, None))
+    return g, ordered
 
 
 def load_graph(files) -> rdflib.Graph:
@@ -155,47 +201,52 @@ def run_cqs(g: rdflib.Graph) -> list[dict]:
     return results
 
 
-def run_negative_tests() -> list[tuple]:
+def run_negative_tests(base_tbox: rdflib.Graph) -> list[tuple]:
     rows = []
     for f in sorted((TESTS / "negative").glob("*.ttl")):
         desc = f.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
-        consistent, _, _ = reason(load_graph(CORE + [f]))
+        g = rdflib.Graph()
+        for t in base_tbox:
+            g.add(t)
+        g.parse(f)
+        g.remove((None, OWL.imports, None))
+        consistent, _, _ = reason(g)
         rows.append((f.name, desc, not consistent))
     return rows
 
 
-def run_shacl_checks(reasoned_graph: rdflib.Graph) -> tuple[tuple[bool, str], list[tuple]]:
+def run_shacl_checks(reasoned_graph: rdflib.Graph, tbox_graph: rdflib.Graph) -> tuple[tuple[bool, str], list[tuple]]:
     shacl_g = rdflib.Graph().parse(SHAPES)
     conforms, _, report_text = pyshacl.validate(
         data_graph=reasoned_graph,
         shacl_graph=shacl_g,
-        ont_graph=load_graph(CORE),
+        ont_graph=tbox_graph,
         inference="rdfs",
     )
     neg_rows = []
     for f in sorted((TESTS / "shacl-negative").glob("*.ttl")):
         desc = f.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
-        bad_g = load_graph(CORE + [f])
+        bad_g = rdflib.Graph().parse(f)
         bad_conforms, _, _ = pyshacl.validate(
             data_graph=bad_g,
             shacl_graph=shacl_g,
-            ont_graph=load_graph(CORE),
+            ont_graph=tbox_graph,
             inference="rdfs",
         )
         neg_rows.append((f.name, desc, not bad_conforms))
     return (bool(conforms), report_text), neg_rows
 
 
-def check_with_cco() -> tuple[bool, str]:
+def check_with_all_cco(catalog: dict[str, Path]) -> tuple[bool, str]:
     files = sorted(IMPORTS.glob("*.ttl"))
     if not files:
         return False, "imports/ is empty: run `python scripts/fetch_imports.py` first."
-    g = load_graph(files + CORE + EXAMPLES)
-    consistent, world, secs = reason(g)
-    n_classes = len(set(g.subjects(RDF.type, OWL.Class)))
+    g, _ = resolve_closure(files + [ONT / "drv-examples.ttl"], catalog)
+    consistent, _, secs = reason(g)
+    n_classes = len({s for s in g.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)})
     if not consistent:
-        return False, f"INCONSISTENT when merged with full CCO + BFO ({n_classes} classes)."
-    return True, f"Consistent when merged with full CCO + BFO 2020 ({n_classes} named classes, HermiT {secs:.1f}s)."
+        return False, f"INCONSISTENT when merged with all CCO + BFO modules ({n_classes} classes)."
+    return True, f"Consistent when merged with all 12 CCO + BFO 2020 modules ({n_classes} named classes, HermiT {secs:.1f}s)."
 
 
 # ---------------------------------------------------------------- report
@@ -203,7 +254,7 @@ def mark(ok: bool) -> str:
     return "PASS" if ok else "**FAIL**"
 
 
-def write_report(path, consistent, secs, stats, inf, sub, cqs, neg, shacl_pos, shacl_neg, cco_result):
+def write_report(path, consistent, secs, stats, imported_files, inf, sub, cqs, neg, shacl_pos, shacl_neg, cco_result):
     L = []
     L.append("# DRV validation report\n")
     L.append(f"_Generated by `scripts/validate.py` on {dt.date.today().isoformat()}. Do not edit by hand: re-run the script._\n")
@@ -220,7 +271,7 @@ def write_report(path, consistent, secs, stats, inf, sub, cqs, neg, shacl_pos, s
     )
     L.append(f"**Result: {passed} / {total} checks passed.**\n")
     L.append("| Check | Result |\n|---|---|")
-    L.append(f"| Ontology consistent (HermiT, core + alignment + examples) | {mark(consistent)} ({secs:.1f}s) |")
+    L.append(f"| Ontology consistent (HermiT, full `owl:imports` closure) | {mark(consistent)} ({secs:.1f}s) |")
     L.append(f"| Expected individual classifications | {sum(r[4] for r in inf)} / {len(inf)} |")
     L.append(f"| Expected class subsumptions | {sum(r[4] for r in sub)} / {len(sub)} |")
     L.append(f"| Competency questions answered correctly | {sum(c['ok'] for c in cqs)} / {len(cqs)} |")
@@ -228,9 +279,14 @@ def write_report(path, consistent, secs, stats, inf, sub, cqs, neg, shacl_pos, s
     L.append(f"| SHACL conformance (GREY HARBOR scenario) | {mark(shacl_pos[0])} |")
     L.append(f"| SHACL negative tests correctly rejected | {sum(r[2] for r in shacl_neg)} / {len(shacl_neg)} |")
     if cco_result:
-        L.append(f"| Consistency with full CCO + BFO 2020 | {mark(cco_result[0])} |")
+        L.append(f"| Consistency with all 12 CCO + BFO 2020 modules | {mark(cco_result[0])} |")
     L.append("")
-    L.append(f"Size: {stats['classes']} named classes, {stats['props']} object properties, {stats['inds']} individuals, {stats['triples']} triples (merged).\n")
+    L.append(
+        f"Size (resolved `owl:imports` closure): {stats['classes']} named classes "
+        f"({stats['drv_classes']} DRV-defined/declared), {stats['props']} object properties "
+        f"({stats['drv_props']} DRV), {stats['inds']} individuals, {stats['triples']} triples.\n"
+    )
+    L.append("Resolved `owl:imports` files: " + ", ".join(f"`{p.name}`" for p in imported_files) + ".\n")
     if cco_result:
         L.append(f"Full-CCO check: {cco_result[1]}\n")
 
@@ -254,7 +310,7 @@ def write_report(path, consistent, secs, stats, inf, sub, cqs, neg, shacl_pos, s
         if not c["ok"]:
             L.append(f"\nMissing: {sorted(c['want'] - c['got'])}  \nUnexpected: {sorted(c['got'] - c['want'])}")
         L.append("")
-    L.append("## 4. OWL negative tests (each must make the ontology inconsistent)\n")
+    L.append("## 4. OWL negative tests (each must make the imported ontology inconsistent)\n")
     L.append("| File | What it tries | Rejected? |\n|---|---|---|")
     for f, d, ok in neg:
         L.append(f"| {f} | {d} | {mark(ok)} |")
@@ -273,19 +329,27 @@ def write_report(path, consistent, secs, stats, inf, sub, cqs, neg, shacl_pos, s
 # ---------------------------------------------------------------- main
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--with-cco", action="store_true", help="also test consistency with full CCO + BFO 2020")
+    ap.add_argument("--with-cco", action="store_true", help="also test consistency with all 12 CCO + BFO 2020 modules")
     args = ap.parse_args()
 
-    print("1/7 merging modules ...")
-    g = load_graph(CORE + EXAMPLES)
+    catalog = load_catalog()
+    print("1/7 resolving owl:imports closure via catalog-v001.xml ...")
+    g, imported_files = resolve_closure([ONT / "drv-examples.ttl"], catalog)
+    tbox_g, _ = resolve_closure([ONT / "drv-cco-alignment.ttl"], catalog)
     merged = ONT / "drv-merged.owl"
     g.serialize(merged, format="xml")
+
+    all_classes = {s for s in g.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)}
+    all_props = {s for s in g.subjects(RDF.type, OWL.ObjectProperty) if isinstance(s, URIRef)}
     stats = dict(
-        classes=len({s for s in g.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)}),
-        props=len(set(g.subjects(RDF.type, OWL.ObjectProperty))),
+        classes=len(all_classes),
+        drv_classes=sum(1 for c in all_classes if str(c).startswith(PREFIXES["drv"])),
+        props=len(all_props),
+        drv_props=sum(1 for p in all_props if str(p).startswith(PREFIXES["drv"])),
         inds=len(set(g.subjects(RDF.type, OWL.NamedIndividual))),
         triples=len(g),
     )
+    print(f"    resolved {len(imported_files)} files ({stats['classes']} classes, {stats['triples']} triples)")
 
     print("2/7 reasoning with HermiT ...")
     consistent, world, secs = reason(g)
@@ -301,22 +365,22 @@ def main() -> int:
     reasoned = materialize_types(g, world)
     cqs = run_cqs(reasoned)
 
-    print("5/7 running OWL negative tests ...")
-    neg = run_negative_tests()
+    print("5/7 running OWL negative tests (against full owl:imports TBox) ...")
+    neg = run_negative_tests(tbox_g)
 
     print("6/7 running SHACL validation ...")
-    shacl_pos, shacl_neg = run_shacl_checks(reasoned)
+    shacl_pos, shacl_neg = run_shacl_checks(reasoned, tbox_g)
     print(f"    SHACL scenario conforms = {shacl_pos[0]}, negative tests rejected = {sum(r[2] for r in shacl_neg)}/{len(shacl_neg)}")
 
     cco_result = None
     if args.with_cco:
-        print("    + checking against full CCO + BFO 2020 ...")
-        cco_result = check_with_cco()
+        print("    + checking against all 12 CCO + BFO 2020 modules ...")
+        cco_result = check_with_all_cco(catalog)
         print("    " + cco_result[1])
 
     print("7/7 writing report ...")
     report = ROOT / "validation" / "validation-report.md"
-    passed, total = write_report(report, consistent, secs, stats, inf, sub, cqs, neg, shacl_pos, shacl_neg, cco_result)
+    passed, total = write_report(report, consistent, secs, stats, imported_files, inf, sub, cqs, neg, shacl_pos, shacl_neg, cco_result)
 
     for i, c, w, gg, ok, _ in inf + sub:
         if not ok:

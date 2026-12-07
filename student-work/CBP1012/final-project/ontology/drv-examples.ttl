@@ -26,7 +26,7 @@
 <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/examples>
     a owl:Ontology ;
     owl:imports <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/cco-alignment> ;
-    owl:versionInfo "1.1.0" ;
+    owl:versionInfo "1.2.0" ;
     dcterms:title "DRV test scenario GREY HARBOR (fictional)"@en .
 
 # ---------------------------------------------------------------

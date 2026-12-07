@@ -10,24 +10,19 @@
 #  DRV ↔ CCO alignment module (optional)
 #
 #  Kept separate from drv-core.ttl on purpose: these axioms make
-#  claims ABOUT CCO terms. Someone who disagrees with them can drop
-#  this file and keep the rest of DRV unchanged.
+#  claims ABOUT imported CCO terms. Someone who disagrees with them
+#  can drop this file and keep the rest of DRV unchanged.
 #################################################################
 
 <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv/cco-alignment>
     a owl:Ontology ;
     owl:imports <https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv> ;
-    owl:versionInfo "1.1.0" ;
+    owl:versionInfo "1.2.0" ;
     dcterms:title "DRV — CCO alignment axioms"@en .
 
-cco:ont00000971 a owl:Class ;
-    rdfs:label "Act of Deceptive Communication"@en ;
-    rdfs:subClassOf cco:ont00000402 ;
-    skos:definition "Ac Act of Communication intended to mislead the audience by distortion or falsification of evidence and induce a reaction that is prejudicial to the interests of the audience."@en ;
-    rdfs:isDefinedBy cco:EventOntology .
-
 # Alignment axiom A1:
-# CCO's definition says the act is "intended to mislead". In DRV terms
+# CCO's Act of Deceptive Communication (cco:ont00000971, imported via
+# cco:EventOntology) is defined as "intended to mislead". In DRV terms
 # that means it realizes an intention to deceive. So every CCO Act of
 # Deceptive Communication is classified by the reasoner as a
 # drv:DeceptiveAct. The reverse does NOT hold: DRV deceptive acts also

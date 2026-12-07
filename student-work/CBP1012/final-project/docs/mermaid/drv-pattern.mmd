@@ -1,0 +1,63 @@
+graph BT
+    P{Person 1} --->|rdf:type| CP[Person
+    cco:ont00001262]
+    O{Target Organization 1} --->|rdf:type| CO[Organization / Agent
+    cco:ont00001180 / cco:ont00001017]
+    I{Deceptive Intention 1} --->|rdf:type| CI[Intention To Deceive
+    drv:IntentionToDeceive
+    subClassOf obo:BFO_0000016]
+    A{Assertion 1} --->|rdf:type| CA[Act of Representative Communication
+    cco:ont00000379]
+    D{Display Act 1} --->|rdf:type| CD[Display Act
+    drv:DisplayAct]
+    SA{Sincerity Assessment 1} --->|rdf:type| CSA[Sincerity Assessment
+    drv:SincerityAssessment]
+    C{Claim 1} --->|rdf:type| CC[Claim
+    drv:Claim / cco:ont00000853]
+    R{Intel Report 1} --->|rdf:type| CR[Intelligence Report
+    drv:IntelligenceReport / cco:ont00002043]
+    VA{Veracity Assessment 1} --->|rdf:type| CVA[Veracity Assessment
+    drv:VeracityAssessment]
+    AN{Analysis Act 1} --->|rdf:type| CAN[Intelligence Analysis Act
+    drv:IntelligenceAnalysisAct / cco:ont00000366]
+    AC{Analytic Conclusion 1} --->|rdf:type| CAC[Analytic Conclusion
+    drv:AnalyticConclusion]
+
+    A --->|has agent cco:ont00001833| P
+    I --->|inheres in obo:BFO_0000197| P
+    I --->|is directed at drv:isDirectedAt| O
+    A --->|realizes obo:BFO_0000055| I
+    D --->|realizes obo:BFO_0000055| I
+    SA --->|assesses sincerity of drv:assessesSincerityOf| A
+    SA --->|has sincerity value drv:hasSincerityValue| SV[drv:insincere
+    drv:SincerityValue]
+    SA --->|has assessor drv:hasAssessor| O
+    A --->|communicates claim drv:communicatesClaim| C
+    C --->|is induced by drv:isInducedBy| D
+    R --->|contains claim drv:containsClaim / obo:BFO_0000178| C
+    VA --->|assesses drv:assesses / cco:ont00001808| C
+    VA --->|has veracity value drv:hasVeracityValue| VV[drv:inaccurate
+    drv:VeracityValue]
+    VA --->|has confidence drv:hasConfidence| CL[drv:highConfidence
+    drv:ConfidenceLevel]
+    VA --->|has assessor drv:hasAssessor| O
+    AN --->|produces conclusion drv:producesConclusion| AC
+    AC --->|based on evidence drv:basedOnEvidence| C
+
+    subgraph Legend["Legend & Base URIs / IRIs"]
+        direction LR
+        L_INST{Individual / Instance}
+        L_CLS[OWL Class + IRI]
+        L_VAL[Value Partition Token]
+        L_URI[Base URIs / IRIs
+        drv: https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#
+        cco: https://www.commoncoreontologies.org/
+        obo: http://purl.obolibrary.org/obo/]
+    end
+
+    classDef yellow fill:#ffe680
+    classDef purple fill:#dbc9ef
+    classDef white fill:#ffffff
+    class CP,CO,CI,CA,CD,CSA,CC,CR,CVA,CAN,CAC,L_CLS yellow
+    class P,O,I,A,D,SA,C,R,VA,AN,AC,L_INST purple
+    class SV,VV,CL,L_VAL,L_URI white

@@ -1,0 +1,37 @@
+graph BT
+    S{Source 1} --->|rdf:type| CS[Person / Organization
+    cco:ont00001262 / cco:ont00001180]
+    A{Assertion 1} --->|rdf:type| CA[Act of Representative Communication
+    cco:ont00000379]
+    I{Intention to Deceive 1} --->|rdf:type| CI[Intention To Deceive
+    drv:IntentionToDeceive
+    v0.1: under obo:BFO_0000017]
+    ST{Statement 1} --->|rdf:type| CST[FalseStatement v0.1
+    subClassOf cco:ont00000853]
+    R{Intel Report 1} --->|rdf:type| CR[Intelligence Report
+    drv:IntelligenceReport / cco:ont00002043]
+    AC{Analytic Conclusion 1} --->|rdf:type| CAC[Analytic Conclusion
+    drv:AnalyticConclusion]
+
+    A --->|has agent cco:ont00001833| S
+    A --->|realizes obo:BFO_0000055| I
+    A --->|communicates claim drv:communicatesClaim| ST
+    R --->|contains claim drv:containsClaim| ST
+    AC --->|based on evidence drv:basedOnEvidence| ST
+
+    subgraph Legend["Legend & Base URIs / IRIs — v0.1 Presentation 1"]
+        direction LR
+        L_INST{Individual / Instance}
+        L_CLS[OWL Class + IRI]
+        L_URI[Base URIs / IRIs
+        drv: https://github.com/CBP1012/Ontology-and-Intel-Analysis/drv#
+        cco: https://www.commoncoreontologies.org/
+        obo: http://purl.obolibrary.org/obo/]
+    end
+
+    classDef yellow fill:#ffe680
+    classDef purple fill:#dbc9ef
+    classDef white fill:#ffffff
+    class CS,CA,CI,CST,CR,CAC,L_CLS yellow
+    class S,A,I,ST,R,AC,L_INST purple
+    class L_URI white

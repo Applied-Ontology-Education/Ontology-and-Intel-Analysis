@@ -1,0 +1,79 @@
+merged triples: 2621
+processes occupying an instant: 0
+uses of deprecated CCO props: 0
+timestamps without time zone: 0
+attempts without prompt: 0
+change acts without an account record participant: 0
+card uses without an agent: 0
+card uses without a realized card user role: 0
+account records not about a cardholder role: 0
+account records without a contact number part: 0
+identity propositions output by a reply to a prompt that names no one: 0
+undeclared IRIs: ['http://purl.obolibrary.org/obo/iao/d-acts.owl', 'http://www.github/argumentsontology/', 'https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged']
+
+== cq1_statements_and_confidence.rq: 6 rows
+   S2c verification attempt | S2c 'I made this purchase' | Tom | 1 | likely true | 2026-08-30T12:15:05-05:00
+   S2 verification attempt | S2 'I made this purchase' | Greg | 1 | likely true | 2026-09-01T20:20:05-05:00
+   S1 verification attempt | S1 'I made this purchase' | Tom | 1 | likely true | 2026-09-03T10:40:05-05:00
+   S3 verification attempt | S3 'I made this purchase' | Tom | 2 | confident true | 2026-10-08T13:40:05-05:00
+   S3 verification attempt | S3: 'Yes, this is Dan' (the respondent on the Oct 8 call is Dan) | Tom | 2 | confident true | 2026-10-08T13:40:05-05:00
+   S3 verification attempt | S3 'I made this purchase' | Sherri | 2 | confident true | 2026-11-02T11:20:00-06:00
+
+== cq2_recent_contact_change.rq: 1 rows
+   Greg's determination | Greg | number Jackie added | 2026-08-25T22:10:00-05:00 | 2026-09-01T20:10:00-05:00 | 7
+
+== cq3_contradicted_determinations.rq: 1 rows
+   S2: the respondent to the Sep 1 text was Susan | Greg | 1 | 2026-09-01T20:20:05-05:00 | Sherri | -2 | 2026-09-22T10:40:20-05:00
+
+== cq4_identity_without_authentication.rq: 3 rows
+   Tom's determination | Tom | S1: the respondent to the Sep 3 text was Bill | 1
+   Greg's determination | Greg | S2: the respondent to the Sep 1 text was Susan | 1
+   Tom's determination (S2c) | Tom | S2c: the respondent to the Aug 30 text was Jackie | 1
+
+== cq5_unauthorized_card_use.rq: 1 rows
+   S2 TV purchase online | Jackie | Susan
+
+== cq6_identity_propositions_vs_truth.rq: 7 rows
+   S1: the respondent to the Sep 3 text was Bill | Bill | Bill | true | Tom | 1 | 2026-09-03T10:40:05-05:00
+   S2 dispute: 'This is Susan' (the caller is Susan) | Susan | Susan | true | Sherri | 2 | 2026-09-22T10:40:20-05:00
+   S2: the respondent to the Sep 1 text was Susan | Jackie | Susan | false | Greg | 1 | 2026-09-01T20:20:05-05:00
+   S2: the respondent to the Sep 1 text was Susan | Jackie | Susan | false | Sherri | -2 | 2026-09-22T10:40:20-05:00
+   S2c: the respondent to the Aug 30 text was Jackie | Jackie | Jackie | true | Tom | 1 | 2026-08-30T12:15:05-05:00
+   S3 dispute: 'This is Dan' (the caller is Dan) | Dan | Dan | true | Sherri | 2 | 2026-11-02T11:20:00-06:00
+   S3: 'Yes, this is Dan' (the respondent on the Oct 8 call is Dan) | Dan | Dan | true | Tom | 2 | 2026-10-08T13:40:05-05:00
+
+== cq7_number_on_file_at_attempt.rq: 5 rows
+   S1 verification attempt | Bill's phone number | true | true
+   S2 verification attempt | Susan's original phone number | false | false
+   S2 verification attempt | number Jackie added | true | true
+   S2c verification attempt | number Jackie added | true | true
+   S3 verification attempt | Dan's phone number | true | true
+
+== cq8_reply_matches_prompt.rq: 4 rows
+   S1 verification attempt | S1 TV purchase | S1 'I made this purchase' | yes
+   S2 verification attempt | S2 TV purchase online | S2 'I made this purchase' | yes
+   S2c verification attempt | S2c grocery purchase (Jackie's own card) | S2c 'I made this purchase' | yes
+   S3 verification attempt | S3 laptop purchase | S3 'I made this purchase' | yes
+
+== cq9_stated_vs_inferred_identity.rq: 6 rows
+   S1: the respondent to the Sep 3 text was Bill | Tom records 'customer confirmed' | inferred by an analyst
+   S2: the respondent to the Sep 1 text was Susan | Greg records 'customer confirmed' | inferred by an analyst
+   S2c: the respondent to the Aug 30 text was Jackie | Tom records 'customer confirmed' (S2c) | inferred by an analyst
+   S2 dispute: 'This is Susan' (the caller is Susan) | S2 Susan calls to dispute | stated by the respondent
+   S3 dispute: 'This is Dan' (the caller is Dan) | S3 Dan calls to dispute | stated by the respondent
+   S3: 'Yes, this is Dan' (the respondent on the Oct 8 call is Dan) | S3 reply | stated by the respondent
+
+== cq2_old_phone_only_join.rq: 2 rows
+   Greg's determination | Greg | number Jackie added | 2026-08-25T22:10:00-05:00 | 2026-09-01T20:10:00-05:00 | 7
+   Tom's determination (S2c) | Tom | number Jackie added | 2026-08-25T22:10:00-05:00 | 2026-08-30T12:05:00-05:00 | 5
+
+#### HermiT
+1. ontology + scenario data: consistent | unsatisfiable classes: 0
+   inferred analyst acceptances (asserted only as ArgO act of accepting): ['S1_call_acceptance', 'S2_call_acceptance', 'S2c_call_acceptance', 'S3_call_acceptance']
+2. confidence rank 0 (expect INCONSISTENT) -> INCONSISTENT
+3. confidence rank 3 (expect INCONSISTENT) -> INCONSISTENT
+   control: confidence rank -1 (expect consistent) -> consistent
+4. timestamp without time zone (expect INCONSISTENT) -> INCONSISTENT
+   control: timestamp in UTC (expect consistent) -> consistent
+5. act typed as both acceptance and determination (expect INCONSISTENT) -> INCONSISTENT
+6. card use typed as card number (expect INCONSISTENT) -> INCONSISTENT

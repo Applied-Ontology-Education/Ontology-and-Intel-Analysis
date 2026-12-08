@@ -1,0 +1,247 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix argo: <http://www.github/argumentsontology/> .
+@prefix fvo:  <http://www.example.org/fvo/> .
+
+# Readable names for the reused IRIs used below
+#   obo:BFO_0000015  process                 obo:BFO_0000196  bearer of
+#   obo:BFO_0000023  role                    obo:BFO_0000054  has realization
+#   obo:BFO_0000055  realizes                cco:ont00000984  Occupation Role
+#   obo:BFO_0000101  is carrier of           obo:IAO_0021008  deontic role (d-acts)
+#   obo:IAO_0020024  credential role (d-acts)
+#   cco:ont00001262  Person                  cco:ont00000798  Information Bearing Artifact
+#   cco:ont00000853  Descriptive ICE         cco:ont00000686  Designative ICE
+#   cco:ont00000005  Act                     cco:ont00000402  Act of Communication
+#   cco:ont00000379  Act of Representative Communication
+#   cco:ont00001010  Ordinal Measurement ICE cco:ont00001811  is an ordinal measurement of
+#   cco:ont00001921  has input               cco:ont00001986  has output
+#   cco:ont00001833  has agent               cco:ont00001808  is about
+#   cco:ont00001916  designates
+
+<http://www.example.org/fvo> a owl:Ontology ;
+    owl:versionIRI <http://www.example.org/fvo/2026-12-07> ;
+    owl:versionInfo "2026-12-07 (PHI 579 Final Project)" ;
+    dct:title "Fraud Verification Ontology (FVO)"@en ;
+    dct:creator "Ian Reinl" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:description "Ontology design pattern for the verification call that follows an ML-flagged card purchase (PHI 579 Final Project)."@en ;
+    rdfs:comment """Models the verification of a flagged card purchase: the card, the cardholder and the card user;
+the question the issuer sends and the statements a respondent makes in reply; and the analyst's acceptance
+and determination of those statements with an ordinal confidence. Built on BFO 2020, an extract of CCO 2.0,
+ArgO, and d-acts. The namespace http://www.example.org/fvo/ is a placeholder pending a persistent IRI."""@en ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ,
+                <http://www.example.org/fvo/imports/cco-extract.ttl> ,
+                <http://www.example.org/fvo/imports/reused-terms.ttl> .
+
+skos:definition a owl:AnnotationProperty .
+skos:example a owl:AnnotationProperty .
+
+########################################################################
+# 1. Card, cardholder, card user
+########################################################################
+
+fvo:PaymentCard a owl:Class ;
+    rdfs:label "payment card"@en ;
+    rdfs:subClassOf cco:ont00000798 ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000196 ; owl:someValuesFrom obo:IAO_0020024 ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000101 ; owl:someValuesFrom fvo:CardNumber ] ;
+    skos:definition "An information bearing artifact, issued by a card issuer, that carries a card number and bears a credential role."@en ;
+    rdfs:comment "Following Smith, Loddo & Lorini (2020), a credit card is an identifying credential: possession is necessary but should not be sufficient for its use."@en .
+
+fvo:CardNumber a owl:Class ;
+    rdfs:label "card number"@en ;
+    rdfs:subClassOf cco:ont00000686 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001916 ; owl:someValuesFrom fvo:AccountRecord ] ;
+    skos:definition "A designative information content entity that designates a card account record and is carried by a payment card."@en ;
+    rdfs:comment "The card number can be concretized apart from the card (e.g. entered online), which is why card-not-present use needs no physical card."@en .
+
+fvo:AccountRecord a owl:Class ;
+    rdfs:label "account record"@en ;
+    rdfs:subClassOf cco:ont00000853 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom fvo:CardholderRole ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000178 ; owl:someValuesFrom fvo:ContactNumber ] ;
+    skos:definition "A descriptive information content entity maintained by a card issuer that is about a cardholder role and has the contact numbers on file as parts."@en .
+
+fvo:ContactNumber a owl:Class ;
+    rdfs:label "contact number"@en ;
+    rdfs:subClassOf cco:ont00000686 ;
+    skos:definition "A designative information content entity, part of an account record, that designates the telephone line the issuer uses to reach the cardholder."@en .
+
+fvo:CardholderRole a owl:Class ;
+    rdfs:label "cardholder role"@en ;
+    rdfs:subClassOf obo:IAO_0021008 ;
+    skos:definition "A deontic role, created when a card account is opened, borne by the person entitled to use the cards issued on that account."@en ;
+    rdfs:comment "The account-opening act that creates this role is out of scope."@en .
+
+fvo:CardUseAct a owl:Class ;
+    rdfs:label "card use act"@en ;
+    rdfs:subClassOf cco:ont00000005 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom fvo:CardNumber ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom fvo:CardUserRole ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001017 ] ;
+    skos:definition "An act in which an agent uses a card number to request payment for a purchase."@en ;
+    rdfs:comment "The agent is restricted to CCO Agent rather than Person so that automated purchases are not excluded."@en .
+
+fvo:CardUserRole a owl:Class ;
+    rdfs:label "card user role"@en ;
+    rdfs:subClassOf obo:BFO_0000023 ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000054 ; owl:allValuesFrom fvo:CardUseAct ] ;
+    skos:definition "A role borne by an agent in virtue of having access to a payment card or its card number, and realized in a card use act of which that agent is the agent."@en ;
+    rdfs:comment """Not a deontic role: bearing it carries no entitlement. Whether a card use is authorized is a matter of
+whether the bearer of the realized card user role also bears the cardholder role for the account
+designated by the card number used. 'has realization' is restricted with 'only' because a role may exist unrealized."""@en .
+
+########################################################################
+# 2. Contact changes and the verification attempt
+########################################################################
+
+fvo:ContactDetailChangeAct a owl:Class ;
+    rdfs:label "contact detail change act"@en ;
+    rdfs:subClassOf cco:ont00000005 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom fvo:ContactNumber ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom fvo:ContactNumber ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000057 ; owl:someValuesFrom fvo:AccountRecord ] ;
+    skos:definition "An act that replaces a contact number in an account record, having the account record as participant, the replaced contact number as input, and the new contact number as output."@en ;
+    rdfs:comment """The account record is a participant, so a change is tied to one account even when the same number
+is on file for several accounts. 'has participant' is used rather than 'has input' because the record's
+content does not change; what changes is its bearer. Versioning the record (input = record before the
+change, output = record after) is the next step.
+Contact numbers are not time-indexed. 'Account record has continuant part contact number' means the
+number has at some time been on file. Whether a number was on file for an account at time t is derived
+from that account's change acts: it was on file at t if no change act on the account before t had it as
+input, and it was either never the output of a change act on the account or was the output of one before
+t (see CQ7)."""@en .
+
+fvo:VerificationAttempt a owl:Class ;
+    rdfs:label "verification attempt"@en ;
+    rdfs:subClassOf cco:ont00000402 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom fvo:ContactNumber ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom fvo:VerificationPrompt ] ;
+    skos:definition "An act of communication, initiated on behalf of a card issuing institution, that sends a verification prompt by call or text message to the contact number on file."@en ;
+    rdfs:comment "Usually automated. The agent of the attempt (staff member, automated system, or institution) is not modeled; see Known Limitations."@en .
+
+fvo:VerificationPrompt a owl:Class ;
+    rdfs:label "verification prompt"@en ;
+    rdfs:subClassOf cco:ont00000958 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom fvo:CardUseAct ] ;
+    skos:definition "An information content entity, output of a verification attempt, that asks whether a given card use was made by the cardholder."@en ;
+    skos:example "The content of the text 'Did you make a $899 purchase at Electronics Store? Reply YES or NO.'"@en ;
+    rdfs:comment """The content the attempt aims to concretize in its recipient (cf. CCO Act of Communication). It links
+the attempt to the card use it asks about independently of any reply, so unanswered attempts and replies
+about the wrong purchase remain queryable. It is about the card use, not about the model's fraud score:
+the ML flag stays out of scope.
+A prompt that names the person ('Am I speaking with Dan?') is also about that person. A YES to such a
+prompt states the respondent's identity; a YES to a prompt that names no one does not, and identity is
+then an analyst's inference (see identity proposition)."""@en .
+
+########################################################################
+# 3. What respondents say: statements and sentence contents
+########################################################################
+
+fvo:ResponseAct a owl:Class ;
+    rdfs:label "response act"@en ;
+    rdfs:subClassOf cco:ont00000379 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom argo:sentencecontent ] ;
+    skos:definition "An act of representative communication in which a person answering a verification attempt replies about a flagged card use."@en .
+
+fvo:DisputeReport a owl:Class ;
+    rdfs:label "dispute report"@en ;
+    rdfs:subClassOf cco:ont00000379 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom fvo:PurchaseDenial ] ;
+    skos:definition "An act of representative communication in which a person contacts the card issuer to deny having made a card use."@en .
+
+fvo:IdentityProposition a owl:Class ;
+    rdfs:label "identity proposition"@en ;
+    rdfs:subClassOf argo:statement ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom cco:ont00000402 ] ;
+    skos:definition "A statement that a particular person is the agent of a given act of communication."@en ;
+    skos:example "'The respondent to the September 1 text was Susan.'"@en ;
+    rdfs:comment """Separates what a respondent said from what an analyst inferred. When a respondent states who they are
+(answering 'Am I speaking with Dan?', or identifying themselves on a dispute call), the proposition is an
+output of the respondent's act. When a respondent only answers a prompt that names no one, it is not: the
+proposition is an output of the analyst's acceptance, so no words are attributed to the respondent. Either
+way, later determinations can reassess the same individual proposition. It is true when the person it is
+about is the agent of the act it is about (see CQ6). Replaces 'identity claim' (Presentation 2), which
+modeled a tacit claim as an output of the reply."""@en .
+
+fvo:PurchaseConfirmation a owl:Class ;
+    rdfs:label "purchase confirmation"@en ;
+    rdfs:subClassOf argo:statement ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom fvo:CardUseAct ] ;
+    skos:definition "A statement that the communicating person made a given card use."@en ;
+    skos:example "The content of a 'YES' reply to 'Did you make this purchase?'"@en ;
+    rdfs:comment "The affirmative counterpart of purchase denial. Named 'confirmation' rather than 'affirmation' to avoid confusion with ArgO's act of affirming, which here is the analyst's act, not the respondent's."@en .
+
+fvo:PurchaseDenial a owl:Class ;
+    rdfs:label "purchase denial"@en ;
+    rdfs:subClassOf argo:statement ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom fvo:CardUseAct ] ;
+    skos:definition "A statement that the communicating person did not make a given card use."@en ;
+    skos:example "The content of a 'NO' reply to 'Did you make this purchase?', or of a dispute call."@en ;
+    rdfs:comment "The negative counterpart of purchase confirmation."@en .
+
+########################################################################
+# 4. What analysts do with those statements
+########################################################################
+
+fvo:AnalystRole a owl:Class ;
+    rdfs:label "analyst role"@en ;
+    rdfs:subClassOf cco:ont00000984 ;   # Occupation Role
+    skos:definition "An occupation role that inheres in a person in virtue of their responsibility, as an employee of or agent for a card issuing institution, to investigate flagged card uses and decide on their disposition."@en .
+
+fvo:AnalystAcceptance a owl:Class ;
+    rdfs:label "analyst acceptance"@en ;
+    owl:equivalentClass [ owl:intersectionOf ( argo:actofaccepting
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom fvo:AnalystRole ] ) ] ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom argo:sentencecontent ] ;
+    skos:definition "An act of accepting that realizes an analyst role, in which the analyst takes a respondent's sentence content as given for the purposes of the case, recorded e.g. as 'customer confirmed'."@en ;
+    rdfs:comment "Defined class: the reasoner classifies any act of accepting that realizes an analyst role as an analyst acceptance. Answers John Beverley's suggestion that a respondent's reply is 'taken up as a hypothesis'. Produces no confidence measurement. When the respondent did not state who they are, the acceptance has as output the identity proposition the analyst takes up (e.g. 'the respondent to the September 1 text was Susan'); when the respondent did state it, there is no such output, so the output is not required by an axiom."@en .
+
+fvo:VerificationDetermination a owl:Class ;
+    rdfs:label "verification determination"@en ;
+    rdfs:subClassOf argo:actofaffirming ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom argo:sentencecontent ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom fvo:ConfidenceMeasurement ] ;
+    skos:definition "An act of affirming in which an analyst, on the evidence available, records a belief that a sentence content is true or false, with an ordinal confidence."@en ;
+    rdfs:comment "Recorded e.g. as the case disposition 'not fraud' or 'confirmed fraud'. Disjoint (via ArgO) from analyst acceptance."@en .
+
+fvo:ConfidenceMeasurement a owl:Class ;
+    rdfs:label "confidence measurement"@en ;
+    rdfs:subClassOf cco:ont00001010 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001811 ; owl:someValuesFrom argo:sentencecontent ] ;
+    skos:definition "An ordinal measurement that ranks how strongly, and in which direction, an analyst holds a sentence content to be true."@en ;
+    rdfs:comment """Scale (recorded with fvo:has_confidence_rank on the case record entry that carries the measurement):
++2 confident true; +1 likely true; -1 likely false; -2 confident false.
+There is no 0: an analyst who is undecided has only accepted the content, not affirmed it.
+A positive rank corresponds to CPO's 'representation that is believed'."""@en .
+
+########################################################################
+# 5. Data properties (replace CCO's deprecated generic value properties)
+########################################################################
+
+fvo:has_confidence_rank a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "has confidence rank"@en ;
+    rdfs:domain cco:ont00000253 ;   # Information Bearing Entity (the case record entry)
+    rdfs:range [ a rdfs:Datatype ;
+                 owl:oneOf ( "-2"^^xsd:integer "-1"^^xsd:integer "1"^^xsd:integer "2"^^xsd:integer ) ] ;
+    skos:definition "A data property relating a case record entry that carries a confidence measurement to the integer rank it records on the FVO confidence scale."@en ;
+    rdfs:comment "The range enumerates the scale, so a rank of 0 or any value outside -2..2 makes the data inconsistent. Replaces cco:ont00001773 'has integer value' (deprecated)."@en .
+
+fvo:has_timestamp_value a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "has timestamp value"@en ;
+    rdfs:domain cco:ont00000253 ;   # Information Bearing Entity (the timestamp field)
+    rdfs:range xsd:dateTimeStamp ;
+    skos:definition "A data property relating a timestamp field that carries a temporal instant identifier to the date-time, with time zone, that the identifier records."@en ;
+    rdfs:comment "Replaces cco:ont00001767 'has datetime value' (deprecated). The instant is the first instant of the temporal interval the act occupies."@en .

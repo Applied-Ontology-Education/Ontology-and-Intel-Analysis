@@ -1,0 +1,50 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# REGRESSION TEST: the Presentation-2 CQ2, which joins the change act to the attempt only through the phone number.
+# Against the 2026-12-07 data it wrongly also returns Tom's S2c determination (Jackie's own account). Do not use.
+# CQ2. Which determinations rely on a reply from a contact number that was put on file
+#      within 14 days before the verification attempt? (Outside the environment the
+#      procedure was designed for: the CPO criterion for an unwarranted belief.)
+#      Dates are compared as day numbers built from YEAR, MONTH, DAY and IF, so the query runs in
+#      Protégé's SPARQL tab as well as Jena, GraphDB and rdflib. Valid for dates in 2020-2032.
+SELECT DISTINCT ?determination ?analyst ?number ?changed_at ?attempted_at ?days_before WHERE {
+  ?det a fvo:VerificationDetermination ; cco:ont00001921 ?c ; cco:ont00001833 ?an ; rdfs:label ?determination .
+  ?an rdfs:label ?analyst .
+  ?det cco:ont00001986 ?meas . ?meas cco:ont00001811 ?c . ?e obo:BFO_0000101 ?meas ; fvo:has_confidence_rank ?rank .
+  FILTER( ?rank > 0 )   # relied on = affirmed the reply as true
+  ?ra cco:ont00001986 ?c . ?va a fvo:VerificationAttempt ; obo:BFO_0000117 ?ra ; cco:ont00001921 ?phone .
+  ?chg a fvo:ContactDetailChangeAct ; cco:ont00001986 ?phone .
+  ?phone rdfs:label ?number .
+  ?chg obo:BFO_0000199 ?t1 . ?t1 obo:BFO_0000222 ?s1 . ?id1 cco:ont00001916 ?s1 . ?ibe1 obo:BFO_0000101 ?id1 ; fvo:has_timestamp_value ?changed_at .
+  ?va  obo:BFO_0000199 ?t2 . ?t2 obo:BFO_0000222 ?s2 . ?id2 cco:ont00001916 ?s2 . ?ibe2 obo:BFO_0000101 ?id2 ; fvo:has_timestamp_value ?attempted_at .
+  FILTER( ?changed_at < ?attempted_at )
+  # Day numbers counted from 2020-01-01 (valid for dates in 2020-2032). Built only from YEAR, MONTH, DAY
+  # and IF, because Protege's SPARQL engine (Sesame) does not implement FLOOR.
+  BIND( YEAR(?changed_at) AS ?y1 )  BIND( MONTH(?changed_at) AS ?m1 )
+  BIND( (?y1 - 2020) * 365
+        + IF(?y1 <= 2020, 0, IF(?y1 <= 2024, 1, IF(?y1 <= 2028, 2, 3)))     # leap days in earlier years
+        + IF(?m1=1,0,IF(?m1=2,31,IF(?m1=3,59,IF(?m1=4,90,IF(?m1=5,120,IF(?m1=6,151,IF(?m1=7,181,IF(?m1=8,212,IF(?m1=9,243,IF(?m1=10,273,IF(?m1=11,304,334)))))))))))
+        + IF(?m1 > 2 && ?y1 IN (2020, 2024, 2028, 2032), 1, 0)                # leap day this year
+        + DAY(?changed_at) AS ?day1 )
+  BIND( YEAR(?attempted_at) AS ?y2 )  BIND( MONTH(?attempted_at) AS ?m2 )
+  BIND( (?y2 - 2020) * 365
+        + IF(?y2 <= 2020, 0, IF(?y2 <= 2024, 1, IF(?y2 <= 2028, 2, 3)))     # leap days in earlier years
+        + IF(?m2=1,0,IF(?m2=2,31,IF(?m2=3,59,IF(?m2=4,90,IF(?m2=5,120,IF(?m2=6,151,IF(?m2=7,181,IF(?m2=8,212,IF(?m2=9,243,IF(?m2=10,273,IF(?m2=11,304,334)))))))))))
+        + IF(?m2 > 2 && ?y2 IN (2020, 2024, 2028, 2032), 1, 0)                # leap day this year
+        + DAY(?attempted_at) AS ?day2 )
+  BIND( ?day2 - ?day1 AS ?days_before )
+  FILTER( ?days_before <= 14 )
+}

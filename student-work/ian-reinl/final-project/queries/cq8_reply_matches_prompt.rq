@@ -1,0 +1,27 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ8. For each verification attempt, which purchase did the bank ask about, and did the reply
+#      address that purchase? Attempts with no reply (or a reply with no purchase statement)
+#      still appear, because the prompt links the attempt to the purchase independently.
+SELECT ?attempt ?asked_about ?reply_statement ?reply_matches WHERE {
+  ?va a fvo:VerificationAttempt ; rdfs:label ?attempt ; cco:ont00001986 ?prompt .
+  ?prompt a fvo:VerificationPrompt ; cco:ont00001808 ?use . ?use a fvo:CardUseAct ; rdfs:label ?asked_about .
+  OPTIONAL { ?va obo:BFO_0000117 ?ra . ?ra a fvo:ResponseAct ; cco:ont00001986 ?c .
+             ?c cco:ont00001808 ?replyUse ; rdfs:label ?reply_statement . ?replyUse a fvo:CardUseAct . }
+  BIND( IF(!BOUND(?replyUse), "no reply about a purchase",
+        IF(?replyUse = ?use, "yes", "no: reply is about a different purchase")) AS ?reply_matches )
+} ORDER BY ?attempt

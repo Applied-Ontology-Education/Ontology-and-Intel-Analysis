@@ -1,0 +1,30 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ6 (evaluation). For each identity proposition, was it true (ground truth), and what did each
+#      determination record about it? A proposition is true when the person it is about is the agent
+#      of the act it is about. Compares the bank's beliefs with what happened.
+SELECT ?proposition ?actual_agent ?person_named ?true ?analyst ?rank ?at WHERE {
+  ?p a fvo:IdentityProposition ; rdfs:label ?proposition ; cco:ont00001808 ?act , ?named .
+  ?act cco:ont00001833 ?agent .                 # the act the proposition is about, and who actually did it
+  ?named a cco:ont00001262 .                    # the person the proposition names
+  ?agent rdfs:label ?actual_agent . ?named rdfs:label ?person_named .
+  BIND( (?agent = ?named) AS ?true )
+  ?det a fvo:VerificationDetermination ; cco:ont00001986 ?m ; cco:ont00001833 ?a .
+  ?m cco:ont00001811 ?p . ?e obo:BFO_0000101 ?m ; fvo:has_confidence_rank ?rank .
+  ?a rdfs:label ?analyst .
+  ?det obo:BFO_0000199 ?t . ?t obo:BFO_0000222 ?s . ?i cco:ont00001916 ?s . ?b obo:BFO_0000101 ?i ; fvo:has_timestamp_value ?at .
+} ORDER BY ?proposition ?at

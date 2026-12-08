@@ -1,0 +1,331 @@
+@prefix : <http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology/> .
+
+<http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#associatedWithLocation
+:associatedWithLocation rdf:type owl:ObjectProperty ;
+                        rdfs:domain :Actor ;
+                        rdfs:range :Location .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#describesEvent
+:describesEvent rdf:type owl:ObjectProperty ;
+                rdfs:domain :IntelligenceReport ;
+                rdfs:range :Event .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#hasActor
+:hasActor rdf:type owl:ObjectProperty ;
+          rdfs:domain :ReportedAssociation ;
+          rdfs:range :Actor .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#hasAlternateName
+:hasAlternateName rdf:type owl:ObjectProperty ,
+                           owl:SymmetricProperty ;
+                  rdfs:domain :Location ;
+                  rdfs:range :Location .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#hasDate
+:hasDate rdf:type owl:ObjectProperty ;
+         rdfs:domain :ReportedAssociation ;
+         rdfs:range :Date .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#hasEvent
+:hasEvent rdf:type owl:ObjectProperty ;
+          rdfs:domain :ReportedAssociation ;
+          rdfs:range :Event .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#hasLocation
+:hasLocation rdf:type owl:ObjectProperty ;
+             rdfs:domain :ReportedAssociation ;
+             rdfs:range :Location .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#hasTime
+:hasTime rdf:type owl:ObjectProperty ;
+         rdfs:domain :ReportedAssociation ;
+         rdfs:range :Time .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#involvedWith
+:involvedWith rdf:type owl:ObjectProperty ;
+              rdfs:domain :Actor ;
+              rdfs:range :Event .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#isWithin
+:isWithin rdf:type owl:ObjectProperty ,
+                   owl:TransitiveProperty ;
+          rdfs:domain :Location ;
+          rdfs:range :Location .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#occursAt
+:occursAt rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf :occursIn ;
+          rdfs:domain :Event ;
+          rdfs:range :Location .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#occursAtTime
+:occursAtTime rdf:type owl:ObjectProperty ;
+              rdfs:domain :Event ;
+              rdfs:range :Time .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#occursIn
+:occursIn rdf:type owl:ObjectProperty ;
+          rdfs:domain :Event ;
+          rdfs:range :Location ;
+          owl:propertyChainAxiom ( :occursAt
+                                   :isWithin
+                                 ) .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#occursOnDate
+:occursOnDate rdf:type owl:ObjectProperty ;
+              rdfs:domain :Event ;
+              rdfs:range :Date .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#presentAtDate
+:presentAtDate rdf:type owl:ObjectProperty ;
+               rdfs:domain :Actor ;
+               rdfs:range :Date .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#presentAtTime
+:presentAtTime rdf:type owl:ObjectProperty ;
+               rdfs:domain :Actor ;
+               rdfs:range :Time .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#referencesActor
+:referencesActor rdf:type owl:ObjectProperty ;
+                 rdfs:domain :IntelligenceReport ;
+                 rdfs:range :Actor .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#reportedIn
+:reportedIn rdf:type owl:ObjectProperty ;
+            rdfs:domain :ReportedAssociation ;
+            rdfs:range :IntelligenceReport .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Actor
+:Actor rdf:type owl:Class ;
+       rdfs:comment "A person or organization involved in an event or associated with a location." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#City
+:City rdf:type owl:Class ;
+      rdfs:subClassOf :Location ;
+      rdfs:comment "A location recognized as a city." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Country
+:Country rdf:type owl:Class ;
+         rdfs:subClassOf :Location ;
+         rdfs:comment "A location recognized as a country." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#County
+:County rdf:type owl:Class ;
+        rdfs:subClassOf :Location ;
+        rdfs:comment "A location recognized as a county." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Date
+:Date rdf:type owl:Class ;
+      rdfs:comment "A specific calendar day." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Event
+:Event rdf:type owl:Class ;
+       rdfs:comment "Something that happens, like a meeting, situation, or other occurrence." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#IntelligenceReport
+:IntelligenceReport rdf:type owl:Class ;
+                    rdfs:comment "A report that contains information about events, actors, locations, or other details relevant to intelligence analysis." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Location
+:Location rdf:type owl:Class ;
+          rdfs:comment "A geographic area where an event occurs or an actor is associated with." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Organization
+:Organization rdf:type owl:Class ;
+              rdfs:subClassOf :Actor ;
+              owl:disjointWith :Person ;
+              rdfs:comment "A group of people organized for a particular purpose." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Person
+:Person rdf:type owl:Class ;
+        rdfs:subClassOf :Actor ;
+        rdfs:comment "An individual human being." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Region
+:Region rdf:type owl:Class ;
+        rdfs:subClassOf :Location ;
+        rdfs:comment "A location recognized as a region." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#ReportedAssociation
+:ReportedAssociation rdf:type owl:Class ;
+                     rdfs:comment "A collection of information connecting an actor or event with a location and date or time, based on what is described in an intelligence report." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#State
+:State rdf:type owl:Class ;
+       rdfs:subClassOf :Location ;
+       rdfs:comment "A location recognized as a state." .
+
+
+###  http://www.semanticweb.org/laibahahmed/ontologies/2026/11/intelligence-analysis-ontology#Time
+:Time rdf:type owl:Class ;
+      rdfs:comment "A specific clock time." .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Actor
+                :Date
+                :Event
+                :IntelligenceReport
+                :Location
+                :ReportedAssociation
+                :Time
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :City
+                :Country
+                :County
+                :Region
+                :State
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#  Test Data (synthetic reports; locations from GeoNames). Some of the synthetic data is populated by AI. 
+
+
+# Locations (GeoNames IDs in rdfs:seeAlso)
+:USA a owl:NamedIndividual, :Country ; rdfs:label "United States" ;
+     rdfs:seeAlso <https://sws.geonames.org/6252001/> .
+:NewYorkState a owl:NamedIndividual, :State ; rdfs:label "New York" ;
+     rdfs:seeAlso <https://sws.geonames.org/5128638/> ; :isWithin :USA .
+:ErieCounty a owl:NamedIndividual, :County ; rdfs:label "Erie County" ;
+     rdfs:seeAlso <https://sws.geonames.org/5116642/> ; :isWithin :NewYorkState .
+
+# Buffalo and its Spanish-language alternate name (same GeoNames feature)
+:Buffalo a owl:NamedIndividual, :City ; rdfs:label "Buffalo" ;
+     rdfs:seeAlso <https://sws.geonames.org/5110629/> ;
+     :isWithin :ErieCounty ; :hasAlternateName :Bufalo .
+:Bufalo a owl:NamedIndividual, :City ; rdfs:label "Búfalo" ;
+     rdfs:seeAlso <https://sws.geonames.org/5110629/> ; :isWithin :ErieCounty .
+
+:India a owl:NamedIndividual, :Country ; rdfs:label "India" ;
+     rdfs:seeAlso <https://sws.geonames.org/1269750/> .
+:Karnataka a owl:NamedIndividual, :State ; rdfs:label "Karnataka" ;
+     rdfs:seeAlso <https://sws.geonames.org/1267701/> ; :isWithin :India .
+
+# Bengaluru and its older name (same GeoNames feature)
+:Bengaluru a owl:NamedIndividual, :City ; rdfs:label "Bengaluru" ;
+     rdfs:seeAlso <https://sws.geonames.org/1277333/> ;
+     :isWithin :Karnataka ; :hasAlternateName :Bangalore .
+:Bangalore a owl:NamedIndividual, :City ; rdfs:label "Bangalore" ;
+     rdfs:seeAlso <https://sws.geonames.org/1277333/> ; :isWithin :Karnataka .
+
+# Dates and Times
+:Date_2026_03_14 a owl:NamedIndividual, :Date ; rdfs:label "2026-03-14" .
+:Date_2026_03_16 a owl:NamedIndividual, :Date ; rdfs:label "2026-03-16" .
+:Date_2026_03_20 a owl:NamedIndividual, :Date ; rdfs:label "2026-03-20" .
+:Time_0900 a owl:NamedIndividual, :Time ; rdfs:label "09:00" .
+:Time_1400 a owl:NamedIndividual, :Time ; rdfs:label "14:00" .
+
+# Actors (fictional)
+:Person_AlexMorgan a owl:NamedIndividual, :Person ;
+     rdfs:label "Alex Morgan (fictional)" ;
+     :associatedWithLocation :Buffalo , :Bangalore .
+:Org_NorthstarTrading a owl:NamedIndividual, :Organization ;
+     rdfs:label "Northstar Trading (fictional)" ;
+     :associatedWithLocation :Bengaluru .
+
+# Events (CAMEO event types noted in comments)
+:Event_001 a owl:NamedIndividual, :Event ; rdfs:label "Negotiation in Buffalo" ;
+     rdfs:comment "CAMEO 046: Engage in negotiation (synthetic example)" ;
+     :occursAt :Buffalo ; :occursOnDate :Date_2026_03_14 ; :occursAtTime :Time_0900 .
+:Event_002 a owl:NamedIndividual, :Event ; rdfs:label "Visit to Búfalo" ;
+     rdfs:comment "CAMEO 042: Make a visit (synthetic example)" ;
+     :occursAt :Bufalo ; :occursOnDate :Date_2026_03_16 .
+:Event_003 a owl:NamedIndividual, :Event ; rdfs:label "Hosted delegation in Bengaluru" ;
+     rdfs:comment "CAMEO 043: Host a visit (synthetic example)" ;
+     :occursAt :Bengaluru ; :occursOnDate :Date_2026_03_14 .
+:Event_004 a owl:NamedIndividual, :Event ; rdfs:label "Visit to Bangalore" ;
+     rdfs:comment "CAMEO 042: Make a visit (synthetic example)" ;
+     :occursAt :Bangalore ; :occursOnDate :Date_2026_03_20 ; :occursAtTime :Time_1400 .
+
+:Person_AlexMorgan :involvedWith :Event_001 , :Event_002 , :Event_004 .
+:Org_NorthstarTrading :involvedWith :Event_003 , :Event_004 .
+
+# Synthetic intelligence reports
+:Report_001 a owl:NamedIndividual, :IntelligenceReport ;
+     rdfs:comment "SYNTHETIC. On 14 March 2026 at about 0900, a source reported that Alex Morgan took part in negotiations over a shipping agreement in Buffalo, New York." ;
+     :describesEvent :Event_001 ; :referencesActor :Person_AlexMorgan .
+:Report_002 a owl:NamedIndividual, :IntelligenceReport ;
+     rdfs:comment "SYNTHETIC. A source reported that on 16 March 2026 Alex Morgan visited Búfalo, New York, for a follow-up discussion." ;
+     :describesEvent :Event_002 ; :referencesActor :Person_AlexMorgan .
+:Report_003 a owl:NamedIndividual, :IntelligenceReport ;
+     rdfs:comment "SYNTHETIC. On 14 March 2026, Northstar Trading hosted a delegation at its office in Bengaluru, Karnataka." ;
+     :describesEvent :Event_003 ; :referencesActor :Org_NorthstarTrading .
+:Report_004 a owl:NamedIndividual, :IntelligenceReport ;
+     rdfs:comment "SYNTHETIC. On 20 March 2026 around 1400, Alex Morgan was reported to have traveled to Bangalore to visit Northstar Trading." ;
+     :describesEvent :Event_004 ; :referencesActor :Person_AlexMorgan , :Org_NorthstarTrading .
+
+# Reported Associations
+:RA_001 a owl:NamedIndividual, :ReportedAssociation ;
+     :hasEvent :Event_001 ; :hasActor :Person_AlexMorgan ; :hasLocation :Buffalo ;
+     :hasDate :Date_2026_03_14 ; :hasTime :Time_0900 ; :reportedIn :Report_001 .
+:RA_002 a owl:NamedIndividual, :ReportedAssociation ;
+     :hasEvent :Event_002 ; :hasActor :Person_AlexMorgan ; :hasLocation :Bufalo ;
+     :hasDate :Date_2026_03_16 ; :reportedIn :Report_002 .
+:RA_003 a owl:NamedIndividual, :ReportedAssociation ;
+     :hasEvent :Event_003 ; :hasActor :Org_NorthstarTrading ; :hasLocation :Bengaluru ;
+     :hasDate :Date_2026_03_14 ; :reportedIn :Report_003 .
+:RA_004 a owl:NamedIndividual, :ReportedAssociation ;
+     :hasEvent :Event_004 ; :hasActor :Person_AlexMorgan ; :hasLocation :Bangalore ;
+     :hasDate :Date_2026_03_20 ; :hasTime :Time_1400 ; :reportedIn :Report_004 .
+:RA_005 a owl:NamedIndividual, :ReportedAssociation ;
+     :hasEvent :Event_004 ; :hasActor :Org_NorthstarTrading ; :hasLocation :Bangalore ;
+     :hasDate :Date_2026_03_20 ; :reportedIn :Report_004 .

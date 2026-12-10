@@ -13,7 +13,7 @@ dc:identifier a owl:AnnotationProperty .
 <http://www.example.org/fvo/imports/cco-extract.ttl> a owl:Ontology ;
     dcterms:source <https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged> ;
     dcterms:title "CCO extract for the Fraud Verification Ontology" ;
-    rdfs:comment "MIREOT extract of the CCO terms used by the FVO and their superclasses up to BFO, plus the domains, ranges, and inverses of the extracted properties and the definition of Ordinal Measurement Information Content Entity. CCO's deprecated generic value properties (has text value, has datetime value, has integer value) are no longer extracted; FVO defines specific replacements. Rebuild with build/build_cco_extract.py." .
+    rdfs:comment "MIREOT extract of the CCO terms used by the FVO and their superclasses up to BFO, plus the domains, ranges, and inverses of the extracted properties and the definition of Ordinal Measurement Information Content Entity. CCO's deprecated generic value properties (has text value, has datetime value, has integer value) are no longer extracted; FVO defines specific replacements. Rebuild with build/build_cco_extract.py. BFO terms are defined by bfo-core.ttl; the older CCO copy of the 'material entity' definition and the redundant 'entity subClassOf owl:Thing' were removed by hand (2026-12-08)." .
 
 rdfs:label a owl:AnnotationProperty .
 
@@ -289,7 +289,6 @@ obo:BFO_0000040 a owl:Class ;
     rdfs:label "material entity"@en ;
     dc:identifier "019-BFO" ;
     rdfs:subClassOf obo:BFO_0000004 ;
-    skos:definition "(Elucidation) A material entity is an independent continuant has some portion of matter as continuant part"@en ;
     skos:example "A human being; the undetached arm of a human being; an aggregate of human beings"@en .
 
 obo:BFO_0000057 a owl:ObjectProperty ;
@@ -366,7 +365,6 @@ obo:BFO_0000015 a owl:Class ;
 obo:BFO_0000001 a owl:Class ;
     rdfs:label "entity"@en ;
     dc:identifier "001-BFO" ;
-    rdfs:subClassOf owl:Thing ;
     skos:definition "(Elucidation) An entity is anything that exists or has existed or will exist"@en ;
     skos:example "Julius Caesar; the Second World War; your body mass index; Verdi's Requiem"@en .
 

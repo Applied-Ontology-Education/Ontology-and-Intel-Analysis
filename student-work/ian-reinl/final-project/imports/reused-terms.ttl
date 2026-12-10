@@ -37,7 +37,8 @@ argo:statement a owl:Class ;
     obo:IAO_0000412 <http://www.github/argumentsontology/> .
 
 argo:languageact a owl:Class ;
-    rdfs:subClassOf obo:BFO_0000015 ;   # process (as asserted in ArgO)
+    # ArgO places this directly under BFO process; FVO places it under CCO Act instead (see bridge axioms),
+    # which is itself a subclass of process, so the direct process parent is not repeated here.
     rdfs:label "language act"@en ;
     skos:definition "An intentional act involving language."@en ;
     rdfs:comment "Definition taken from the ArgO paper, which the ArgO OWL file does not include: Beverley, J., Otte, J. N., Franda, F., Guillon, J.-B., Donohue, B., Ruttenberg, A., & Schreiber, Y. 'ARGO: Arguments Ontology.' PhilArchive preprint, https://philarchive.org/rec/BEVAAO (section introducing the act classes, Figure 8)."@en ;
@@ -56,8 +57,26 @@ argo:actofaffirming a owl:Class ;
     skos:definition "A language act in which an agent believes a sentence content is either true or false based on evidence and within rationality constraints."@en ;
     obo:IAO_0000412 <http://www.github/argumentsontology/> .
 
-# ArgO asserts that all sibling acts are disjoint; the pair the FVO uses:
-argo:actofaccepting owl:disjointWith argo:actofaffirming .
+argo:actofinferring a owl:Class ;
+    rdfs:subClassOf argo:languageact ;
+    rdfs:label "act of inferring"@en ;
+    skos:altLabel "inferring"@en ;
+    skos:definition "A language act where a conclusion is drawn from one or more premises or suppositions."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:opposes a owl:ObjectProperty ;
+    rdfs:label "opposes"@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:negates a owl:ObjectProperty ;
+    rdfs:subPropertyOf argo:opposes ;
+    rdfs:label "negates"@en ;
+    rdfs:comment "ArgO gives no definition. FVO usage: a statement negates another when it is true exactly when the other is false (e.g. 'Susan did not make the Sep 1 purchase' negates 'Susan made the Sep 1 purchase')."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+# ArgO asserts that all sibling acts are disjoint; the three the FVO uses:
+[] a owl:AllDisjointClasses ;
+    owl:members ( argo:actofaccepting argo:actofaffirming argo:actofinferring ) .
 
 ########################################################################
 # Document Act Ontology (d-acts), release 2025-08-27
@@ -77,7 +96,7 @@ obo:IAO_0020024 a owl:Class ;
     obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> .
 
 obo:IAO_0020023 a owl:Class ;
-    rdfs:subClassOf obo:BFO_0000015 ;   # process
+    # d-acts places this directly under BFO process; FVO places it under CCO Act instead (see bridge axioms).
     rdfs:label "authentication"@en ;
     obo:IAO_0000115 "Authentication is the act of checking or verifying an identity claim (that is either tacit or explicit)."@en ;
     obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> .
@@ -88,8 +107,9 @@ obo:IAO_0000115 a owl:AnnotationProperty ; rdfs:label "definition"@en .
 # Bridge axioms (FVO alignment decisions)
 ########################################################################
 
-# ArgO language acts are acts in the CCO sense (an agent plays a causative role).
+# ArgO language acts are acts in the CCO sense (an agent plays a causative role). This replaces ArgO's
+# direct parent (BFO process): Act is a subclass of process, so asserting both would be redundant.
 argo:languageact rdfs:subClassOf cco:ont00000005 .   # CCO Act
 
-# d-acts authentication is performed by an agent, so it too is a CCO Act.
+# d-acts authentication is performed by an agent, so it too is a CCO Act (replacing d-acts' direct parent, process).
 obo:IAO_0020023 rdfs:subClassOf cco:ont00000005 .

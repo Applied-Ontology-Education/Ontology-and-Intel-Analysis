@@ -253,38 +253,60 @@ dct:title a owl:AnnotationProperty .
 the question the issuer sends and the statements a respondent makes in reply; and the analyst's acceptance
 and determination of those statements with an ordinal confidence. Built on BFO 2020, an extract of CCO 2.0,
 ArgO, and d-acts. The namespace http://www.example.org/fvo/ is a placeholder pending a persistent IRI."""@en ;
-    owl:versionIRI fvo:2026-12-07 ;
-    owl:versionInfo "2026-12-07 (PHI 579 Final Project)" .
+    owl:versionIRI fvo:2026-12-10 ;
+    owl:versionInfo "2026-12-10 (PHI 579 Final Project)" .
 
 fvo:AnalystAcceptance a owl:Class ;
     rdfs:label "analyst acceptance"@en ;
-    rdfs:comment "Defined class: the reasoner classifies any act of accepting that realizes an analyst role as an analyst acceptance. Answers John Beverley's suggestion that a respondent's reply is 'taken up as a hypothesis'. Produces no confidence measurement. When the respondent did not state who they are, the acceptance has as output the identity proposition the analyst takes up (e.g. 'the respondent to the September 1 text was Susan'); when the respondent did state it, there is no such output, so the output is not required by an axiom."@en ;
+    rdfs:comment "Defined class: the reasoner classifies any act of accepting that realizes an analyst role as an analyst acceptance. Produces no confidence measurement and no new sentence content, rather it takes up content someone else produced (its input), so anything the analyst concludes from it is the output of a separate analyst inference. A case note such as 'customer confirmed' is not the record of an acceptance alone: it compresses the acceptance, the analyst's identity and attribution inferences, and the determination into one entry, which FVO keeps apart."@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom cco:ont00001262 ],
         [ a owl:Restriction ;
             owl:onProperty cco:ont00001921 ;
-            owl:someValuesFrom argo:sentencecontent ] ;
+            owl:someValuesFrom argo:sentencecontent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:complementOf argo:sentencecontent ] ;
+            owl:onProperty cco:ont00001986 ] ;
     owl:equivalentClass [ owl:intersectionOf ( argo:actofaccepting [ a owl:Restriction ;
                         owl:onProperty obo:BFO_0000055 ;
                         owl:someValuesFrom fvo:AnalystRole ] ) ] ;
-    skos:definition "An act of accepting that realizes an analyst role, in which the analyst takes a respondent's sentence content as given for the purposes of the case, recorded e.g. as 'customer confirmed'."@en .
+    skos:definition "An act of accepting that realizes an analyst role, in which the analyst takes a respondent's sentence content as given for the purposes of the case, without yet believing it."@en .
+
+fvo:AnalystInference a owl:Class ;
+    rdfs:label "analyst inference"@en ;
+    rdfs:comment """Defined class, like analyst acceptance. The three analyst acts differ in what they do with content.
+Acceptance takes up content someone else produced and outputs none. Inference outputs content the analyst
+produced. Determination (an act of affirming) outputs a confidence measurement of content. ArgO makes the
+three disjoint. An analyst inference is neither an acceptance nor an affirmation of its conclusion: the
+analyst who infers 'Susan made the purchase' believes it only when a determination affirms it. In ArgO's
+terms, an input the analyst had only accepted is a supposition, and a conclusion that is input to a later
+inference is a subconclusion; FVO derives these from the acts (see CQ9) rather than typing the contents,
+because the same statement can be a conclusion in one inference and a premise in the next."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom cco:ont00001262 ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom cco:ont00000958 ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom argo:sentencecontent ] ;
+    owl:equivalentClass [ owl:intersectionOf ( argo:actofinferring [ a owl:Restriction ;
+                        owl:onProperty obo:BFO_0000055 ;
+                        owl:someValuesFrom fvo:AnalystRole ] ) ] ;
+    skos:definition "An act of inferring that realizes an analyst role, in which the analyst draws a sentence content (the conclusion) from information content entities in the case (the premises, suppositions, or records)."@en .
 
 fvo:data a owl:Ontology ;
-    rdfs:comment "Test individuals for the FVO competency questions: S1 no fraud; S2 third-party fraud by account takeover; S2c a control case (Jackie's own account shares the number she put on Susan's account); S3 first-party fraud. All people and events are fictional." ;
-    owl:versionIRI ex:2026-12-07 .
+    rdfs:comment "Test individuals for the FVO competency questions: S1 no fraud; S2 third-party fraud by account takeover; S2c a control case (Jackie's own account shares the number she put on Susan's account); S2r Susan restores her original number and a later attempt uses it; S3 first-party fraud. All people and events are fictional." ;
+    owl:versionIRI ex:2026-12-10 .
 
-ex:S1_call_acceptance a argo:actofaccepting,
-        owl:NamedIndividual ;
-    rdfs:label "Tom records 'customer confirmed'" ;
-    obo:BFO_0000055 ex:Tom_analyst_role ;
-    obo:BFO_0000199 ex:S1_call_acceptance_time ;
-    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance." ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S1_identity_proposition,
-        ex:S1_prompt,
-        ex:S1_purchase_confirmation ;
-    cco:ont00001986 ex:S1_identity_proposition .
+ex:S1_attribution_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S1_attribution_inference" ;
+    obo:BFO_0000101 ex:S1_attribution_inference_time_id ;
+    fvo:has_timestamp_value "2026-09-03T10:40:02-05:00"^^xsd:dateTime .
 
 ex:S1_call_acceptance_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -292,16 +314,11 @@ ex:S1_call_acceptance_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S1_call_acceptance_time_id ;
     fvo:has_timestamp_value "2026-09-03T10:40:00-05:00"^^xsd:dateTime .
 
-ex:S1_call_determination a fvo:VerificationDetermination,
-        owl:NamedIndividual ;
-    rdfs:label "Tom's determination" ;
-    obo:BFO_0000199 ex:S1_call_determination_time ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S1_identity_proposition,
-        ex:S1_prompt,
-        ex:S1_purchase_confirmation ;
-    cco:ont00001986 ex:S1_call_determination_conf_S1_identity_proposition,
-        ex:S1_call_determination_conf_S1_purchase_confirmation .
+ex:S1_call_determination_conf_S1_card_use_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S1_call_determination_conf_S1_card_use_attribution ;
+    fvo:has_confidence_rank 1 .
 
 ex:S1_call_determination_conf_S1_identity_proposition_entry a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -321,6 +338,23 @@ ex:S1_call_determination_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S1_call_determination_time_id ;
     fvo:has_timestamp_value "2026-09-03T10:40:05-05:00"^^xsd:dateTime .
 
+ex:S1_call_review a fvo:CaseReview,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's case review of the S1 alert (Sep 3)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000117 ex:S1_attribution_inference,
+        ex:S1_call_acceptance,
+        ex:S1_call_determination,
+        ex:S1_identity_inference ;
+    obo:BFO_0000199 ex:S1_call_review_time ;
+    cco:ont00001833 ex:Tom .
+
+ex:S1_call_review_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S1_call_review" ;
+    obo:BFO_0000101 ex:S1_call_review_time_id ;
+    fvo:has_timestamp_value "2026-09-03T10:40:00-05:00"^^xsd:dateTime .
+
 ex:S1_card a fvo:PaymentCard,
         owl:NamedIndividual ;
     rdfs:label "Bill's payment card" ;
@@ -332,6 +366,12 @@ ex:S1_card_use_time_ibe a owl:NamedIndividual,
     rdfs:label "timestamp field of S1_card_use" ;
     obo:BFO_0000101 ex:S1_card_use_time_id ;
     fvo:has_timestamp_value "2026-09-03T10:15:00-05:00"^^xsd:dateTime .
+
+ex:S1_identity_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S1_identity_inference" ;
+    obo:BFO_0000101 ex:S1_identity_inference_time_id ;
+    fvo:has_timestamp_value "2026-09-03T10:40:01-05:00"^^xsd:dateTime .
 
 ex:S1_response_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -353,17 +393,11 @@ ex:S1_verification_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S1_verification_time_id ;
     fvo:has_timestamp_value "2026-09-03T10:30:00-05:00"^^xsd:dateTime .
 
-ex:S2_call_acceptance a argo:actofaccepting,
-        owl:NamedIndividual ;
-    rdfs:label "Greg records 'customer confirmed'" ;
-    obo:BFO_0000055 ex:Greg_analyst_role ;
-    obo:BFO_0000199 ex:S2_call_acceptance_time ;
-    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance." ;
-    cco:ont00001833 ex:Greg ;
-    cco:ont00001921 ex:S2_identity_proposition,
-        ex:S2_prompt,
-        ex:S2_purchase_confirmation ;
-    cco:ont00001986 ex:S2_identity_proposition .
+ex:S2_attribution_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_attribution_inference" ;
+    obo:BFO_0000101 ex:S2_attribution_inference_time_id ;
+    fvo:has_timestamp_value "2026-09-01T20:20:02-05:00"^^xsd:dateTime .
 
 ex:S2_call_acceptance_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -371,16 +405,11 @@ ex:S2_call_acceptance_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2_call_acceptance_time_id ;
     fvo:has_timestamp_value "2026-09-01T20:20:00-05:00"^^xsd:dateTime .
 
-ex:S2_call_determination a fvo:VerificationDetermination,
-        owl:NamedIndividual ;
-    rdfs:label "Greg's determination" ;
-    obo:BFO_0000199 ex:S2_call_determination_time ;
-    cco:ont00001833 ex:Greg ;
-    cco:ont00001921 ex:S2_identity_proposition,
-        ex:S2_prompt,
-        ex:S2_purchase_confirmation ;
-    cco:ont00001986 ex:S2_call_determination_conf_S2_identity_proposition,
-        ex:S2_call_determination_conf_S2_purchase_confirmation .
+ex:S2_call_determination_conf_S2_card_use_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S2_call_determination_conf_S2_card_use_attribution ;
+    fvo:has_confidence_rank 1 .
 
 ex:S2_call_determination_conf_S2_identity_proposition_entry a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -399,6 +428,23 @@ ex:S2_call_determination_time_ibe a owl:NamedIndividual,
     rdfs:label "timestamp field of S2_call_determination" ;
     obo:BFO_0000101 ex:S2_call_determination_time_id ;
     fvo:has_timestamp_value "2026-09-01T20:20:05-05:00"^^xsd:dateTime .
+
+ex:S2_call_review a fvo:CaseReview,
+        owl:NamedIndividual ;
+    rdfs:label "Greg's case review of the S2 alert (Sep 1)" ;
+    obo:BFO_0000055 ex:Greg_analyst_role ;
+    obo:BFO_0000117 ex:S2_attribution_inference,
+        ex:S2_call_acceptance,
+        ex:S2_call_determination,
+        ex:S2_identity_inference ;
+    obo:BFO_0000199 ex:S2_call_review_time ;
+    cco:ont00001833 ex:Greg .
+
+ex:S2_call_review_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_call_review" ;
+    obo:BFO_0000101 ex:S2_call_review_time_id ;
+    fvo:has_timestamp_value "2026-09-01T20:20:00-05:00"^^xsd:dateTime .
 
 ex:S2_card a fvo:PaymentCard,
         owl:NamedIndividual ;
@@ -428,12 +474,33 @@ ex:S2_contact_change_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2_contact_change_time_id ;
     fvo:has_timestamp_value "2026-08-25T22:10:00-05:00"^^xsd:dateTime .
 
-ex:S2_dispute_authentication a obo:IAO_0020023,
+ex:S2_contact_restore a fvo:ContactDetailChangeAct,
         owl:NamedIndividual ;
-    rdfs:label "Sherri checks security questions" ;
-    obo:BFO_0000199 ex:S2_dispute_authentication_time ;
-    cco:ont00001833 ex:Sherri ;
-    cco:ont00001921 ex:S2_dispute_identity_proposition .
+    rdfs:label "Susan restores her original phone number" ;
+    obo:BFO_0000057 ex:S2_account_record ;
+    obo:BFO_0000199 ex:S2_contact_restore_time ;
+    rdfs:comment "Made during the dispute call. Input: the number Jackie added; output: Susan's original number, which the account had before. Tests CQ7: the original number was replaced on Aug 25, but the most recent change before Oct 15 put it back on file." ;
+    cco:ont00001833 ex:Susan ;
+    cco:ont00001921 ex:S2_new_phone_on_file ;
+    cco:ont00001986 ex:S2_phone_on_file .
+
+ex:S2_contact_restore_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_contact_restore" ;
+    obo:BFO_0000101 ex:S2_contact_restore_time_id ;
+    fvo:has_timestamp_value "2026-09-22T10:50:00-05:00"^^xsd:dateTime .
+
+ex:S2_dispute_acceptance_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_dispute_acceptance" ;
+    obo:BFO_0000101 ex:S2_dispute_acceptance_time_id ;
+    fvo:has_timestamp_value "2026-09-22T10:40:05-05:00"^^xsd:dateTime .
+
+ex:S2_dispute_attribution_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_dispute_attribution_inference" ;
+    obo:BFO_0000101 ex:S2_dispute_attribution_inference_time_id ;
+    fvo:has_timestamp_value "2026-09-22T10:40:15-05:00"^^xsd:dateTime .
 
 ex:S2_dispute_authentication_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -441,22 +508,28 @@ ex:S2_dispute_authentication_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2_dispute_authentication_time_id ;
     fvo:has_timestamp_value "2026-09-22T10:40:00-05:00"^^xsd:dateTime .
 
-ex:S2_dispute_determination a fvo:VerificationDetermination,
-        owl:NamedIndividual ;
-    rdfs:label "Sherri's dispute determination" ;
-    obo:BFO_0000199 ex:S2_dispute_determination_time ;
-    cco:ont00001833 ex:Sherri ;
-    cco:ont00001921 ex:S2_dispute_identity_proposition,
-        ex:S2_identity_proposition,
-        ex:S2_purchase_denial ;
-    cco:ont00001986 ex:S2_dispute_determination_conf_S2_dispute_identity_proposition,
-        ex:S2_dispute_determination_conf_S2_identity_proposition,
-        ex:S2_dispute_determination_conf_S2_purchase_denial .
+ex:S2_dispute_determination_conf_S2_card_use_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S2_dispute_determination_conf_S2_card_use_attribution ;
+    fvo:has_confidence_rank -2 .
+
+ex:S2_dispute_determination_conf_S2_card_use_non_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S2_dispute_determination_conf_S2_card_use_non_attribution ;
+    fvo:has_confidence_rank 2 .
 
 ex:S2_dispute_determination_conf_S2_dispute_identity_proposition_entry a owl:NamedIndividual,
         cco:ont00000253 ;
     rdfs:label "case record entry" ;
     obo:BFO_0000101 ex:S2_dispute_determination_conf_S2_dispute_identity_proposition ;
+    fvo:has_confidence_rank 2 .
+
+ex:S2_dispute_determination_conf_S2_identity_negation_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S2_dispute_determination_conf_S2_identity_negation ;
     fvo:has_confidence_rank 2 .
 
 ex:S2_dispute_determination_conf_S2_identity_proposition_entry a owl:NamedIndividual,
@@ -469,7 +542,7 @@ ex:S2_dispute_determination_conf_S2_purchase_denial_entry a owl:NamedIndividual,
         cco:ont00000253 ;
     rdfs:label "case record entry" ;
     obo:BFO_0000101 ex:S2_dispute_determination_conf_S2_purchase_denial ;
-    fvo:has_confidence_rank 1 .
+    fvo:has_confidence_rank 2 .
 
 ex:S2_dispute_determination_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -477,11 +550,41 @@ ex:S2_dispute_determination_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2_dispute_determination_time_id ;
     fvo:has_timestamp_value "2026-09-22T10:40:20-05:00"^^xsd:dateTime .
 
+ex:S2_dispute_identity_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_dispute_identity_inference" ;
+    obo:BFO_0000101 ex:S2_dispute_identity_inference_time_id ;
+    fvo:has_timestamp_value "2026-09-22T10:40:10-05:00"^^xsd:dateTime .
+
+ex:S2_dispute_review a fvo:CaseReview,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri's case review of Susan's dispute (Sep 22)" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000117 ex:S2_dispute_acceptance,
+        ex:S2_dispute_attribution_inference,
+        ex:S2_dispute_authentication,
+        ex:S2_dispute_determination,
+        ex:S2_dispute_identity_inference ;
+    obo:BFO_0000199 ex:S2_dispute_review_time ;
+    cco:ont00001833 ex:Sherri .
+
+ex:S2_dispute_review_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_dispute_review" ;
+    obo:BFO_0000101 ex:S2_dispute_review_time_id ;
+    fvo:has_timestamp_value "2026-09-22T10:40:00-05:00"^^xsd:dateTime .
+
 ex:S2_dispute_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
     rdfs:label "timestamp field of S2_dispute" ;
     obo:BFO_0000101 ex:S2_dispute_time_id ;
     fvo:has_timestamp_value "2026-09-22T10:40:00-05:00"^^xsd:dateTime .
+
+ex:S2_identity_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2_identity_inference" ;
+    obo:BFO_0000101 ex:S2_identity_inference_time_id ;
+    fvo:has_timestamp_value "2026-09-01T20:20:01-05:00"^^xsd:dateTime .
 
 ex:S2_response_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -503,16 +606,11 @@ ex:S2_verification_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2_verification_time_id ;
     fvo:has_timestamp_value "2026-09-01T20:10:00-05:00"^^xsd:dateTime .
 
-ex:S2c_call_acceptance a argo:actofaccepting,
-        owl:NamedIndividual ;
-    rdfs:label "Tom records 'customer confirmed' (S2c)" ;
-    obo:BFO_0000055 ex:Tom_analyst_role ;
-    obo:BFO_0000199 ex:S2c_call_acceptance_time ;
-    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance." ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S2c_prompt,
-        ex:S2c_purchase_confirmation ;
-    cco:ont00001986 ex:S2c_identity_proposition .
+ex:S2c_attribution_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2c_attribution_inference" ;
+    obo:BFO_0000101 ex:S2c_attribution_inference_time_id ;
+    fvo:has_timestamp_value "2026-08-30T12:15:02-05:00"^^xsd:dateTime .
 
 ex:S2c_call_acceptance_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -520,16 +618,11 @@ ex:S2c_call_acceptance_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2c_call_acceptance_time_id ;
     fvo:has_timestamp_value "2026-08-30T12:15:00-05:00"^^xsd:dateTime .
 
-ex:S2c_call_determination a fvo:VerificationDetermination,
-        owl:NamedIndividual ;
-    rdfs:label "Tom's determination (S2c)" ;
-    obo:BFO_0000199 ex:S2c_call_determination_time ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S2c_identity_proposition,
-        ex:S2c_prompt,
-        ex:S2c_purchase_confirmation ;
-    cco:ont00001986 ex:S2c_call_determination_conf_S2c_identity_proposition,
-        ex:S2c_call_determination_conf_S2c_purchase_confirmation .
+ex:S2c_call_determination_conf_S2c_card_use_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S2c_call_determination_conf_S2c_card_use_attribution ;
+    fvo:has_confidence_rank 1 .
 
 ex:S2c_call_determination_conf_S2c_identity_proposition_entry a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -549,6 +642,23 @@ ex:S2c_call_determination_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2c_call_determination_time_id ;
     fvo:has_timestamp_value "2026-08-30T12:15:05-05:00"^^xsd:dateTime .
 
+ex:S2c_call_review a fvo:CaseReview,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's case review of the S2c alert (Aug 30)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000117 ex:S2c_attribution_inference,
+        ex:S2c_call_acceptance,
+        ex:S2c_call_determination,
+        ex:S2c_identity_inference ;
+    obo:BFO_0000199 ex:S2c_call_review_time ;
+    cco:ont00001833 ex:Tom .
+
+ex:S2c_call_review_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2c_call_review" ;
+    obo:BFO_0000101 ex:S2c_call_review_time_id ;
+    fvo:has_timestamp_value "2026-08-30T12:15:00-05:00"^^xsd:dateTime .
+
 ex:S2c_card a fvo:PaymentCard,
         owl:NamedIndividual ;
     rdfs:label "Jackie's payment card" ;
@@ -560,6 +670,12 @@ ex:S2c_card_use_time_ibe a owl:NamedIndividual,
     rdfs:label "timestamp field of S2c_card_use" ;
     obo:BFO_0000101 ex:S2c_card_use_time_id ;
     fvo:has_timestamp_value "2026-08-30T12:00:00-05:00"^^xsd:dateTime .
+
+ex:S2c_identity_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2c_identity_inference" ;
+    obo:BFO_0000101 ex:S2c_identity_inference_time_id ;
+    fvo:has_timestamp_value "2026-08-30T12:15:01-05:00"^^xsd:dateTime .
 
 ex:S2c_response_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -581,16 +697,43 @@ ex:S2c_verification_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S2c_verification_time_id ;
     fvo:has_timestamp_value "2026-08-30T12:05:00-05:00"^^xsd:dateTime .
 
-ex:S3_call_acceptance a argo:actofaccepting,
+ex:S2r_card a fvo:PaymentCard,
         owl:NamedIndividual ;
-    rdfs:label "Tom records 'customer confirmed'" ;
-    obo:BFO_0000055 ex:Tom_analyst_role ;
-    obo:BFO_0000199 ex:S3_call_acceptance_time ;
-    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance." ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S3_identity_proposition,
-        ex:S3_prompt,
-        ex:S3_purchase_confirmation .
+    rdfs:label "Susan's reissued payment card" ;
+    obo:BFO_0000101 ex:S2r_card_number ;
+    obo:BFO_0000196 ex:S2r_card_credential_role .
+
+ex:S2r_card_use_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2r_card_use" ;
+    obo:BFO_0000101 ex:S2r_card_use_time_id ;
+    fvo:has_timestamp_value "2026-10-15T18:00:00-05:00"^^xsd:dateTime .
+
+ex:S2r_response_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2r_response" ;
+    obo:BFO_0000101 ex:S2r_response_time_id ;
+    fvo:has_timestamp_value "2026-10-15T18:10:00-05:00"^^xsd:dateTime .
+
+ex:S2r_verification a fvo:VerificationAttempt,
+        owl:NamedIndividual ;
+    rdfs:label "S2r verification attempt (after Susan restored her number)" ;
+    obo:BFO_0000117 ex:S2r_response ;
+    obo:BFO_0000199 ex:S2r_verification_time ;
+    cco:ont00001921 ex:S2_phone_on_file ;
+    cco:ont00001986 ex:S2r_prompt .
+
+ex:S2r_verification_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S2r_verification" ;
+    obo:BFO_0000101 ex:S2r_verification_time_id ;
+    fvo:has_timestamp_value "2026-10-15T18:05:00-05:00"^^xsd:dateTime .
+
+ex:S3_attribution_inference_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S3_attribution_inference" ;
+    obo:BFO_0000101 ex:S3_attribution_inference_time_id ;
+    fvo:has_timestamp_value "2026-10-08T13:40:02-05:00"^^xsd:dateTime .
 
 ex:S3_call_acceptance_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -598,29 +741,17 @@ ex:S3_call_acceptance_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S3_call_acceptance_time_id ;
     fvo:has_timestamp_value "2026-10-08T13:40:00-05:00"^^xsd:dateTime .
 
-ex:S3_call_authentication a obo:IAO_0020023,
-        owl:NamedIndividual ;
-    rdfs:label "Tom checks security questions" ;
-    obo:BFO_0000199 ex:S3_call_authentication_time ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S3_identity_proposition .
-
 ex:S3_call_authentication_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
     rdfs:label "timestamp field of S3_call_authentication" ;
     obo:BFO_0000101 ex:S3_call_authentication_time_id ;
     fvo:has_timestamp_value "2026-10-08T13:30:00-05:00"^^xsd:dateTime .
 
-ex:S3_call_determination a fvo:VerificationDetermination,
-        owl:NamedIndividual ;
-    rdfs:label "Tom's determination" ;
-    obo:BFO_0000199 ex:S3_call_determination_time ;
-    cco:ont00001833 ex:Tom ;
-    cco:ont00001921 ex:S3_identity_proposition,
-        ex:S3_prompt,
-        ex:S3_purchase_confirmation ;
-    cco:ont00001986 ex:S3_call_determination_conf_S3_identity_proposition,
-        ex:S3_call_determination_conf_S3_purchase_confirmation .
+ex:S3_call_determination_conf_S3_card_use_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S3_call_determination_conf_S3_card_use_attribution ;
+    fvo:has_confidence_rank 2 .
 
 ex:S3_call_determination_conf_S3_identity_proposition_entry a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -640,6 +771,23 @@ ex:S3_call_determination_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S3_call_determination_time_id ;
     fvo:has_timestamp_value "2026-10-08T13:40:05-05:00"^^xsd:dateTime .
 
+ex:S3_call_review a fvo:CaseReview,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's case review of the S3 alert (Oct 8)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000117 ex:S3_attribution_inference,
+        ex:S3_call_acceptance,
+        ex:S3_call_authentication,
+        ex:S3_call_determination ;
+    obo:BFO_0000199 ex:S3_call_review_time ;
+    cco:ont00001833 ex:Tom .
+
+ex:S3_call_review_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S3_call_review" ;
+    obo:BFO_0000101 ex:S3_call_review_time_id ;
+    fvo:has_timestamp_value "2026-10-08T13:30:00-05:00"^^xsd:dateTime .
+
 ex:S3_card a fvo:PaymentCard,
         owl:NamedIndividual ;
     rdfs:label "Dan's payment card" ;
@@ -652,12 +800,11 @@ ex:S3_card_use_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S3_card_use_time_id ;
     fvo:has_timestamp_value "2026-10-08T13:00:00-05:00"^^xsd:dateTime .
 
-ex:S3_dispute_authentication a obo:IAO_0020023,
-        owl:NamedIndividual ;
-    rdfs:label "Sherri checks security questions" ;
-    obo:BFO_0000199 ex:S3_dispute_authentication_time ;
-    cco:ont00001833 ex:Sherri ;
-    cco:ont00001921 ex:S3_dispute_identity_proposition .
+ex:S3_dispute_acceptance_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S3_dispute_acceptance" ;
+    obo:BFO_0000101 ex:S3_dispute_acceptance_time_id ;
+    fvo:has_timestamp_value "2026-11-02T11:10:00-06:00"^^xsd:dateTime .
 
 ex:S3_dispute_authentication_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -665,17 +812,11 @@ ex:S3_dispute_authentication_time_ibe a owl:NamedIndividual,
     obo:BFO_0000101 ex:S3_dispute_authentication_time_id ;
     fvo:has_timestamp_value "2026-11-02T11:00:00-06:00"^^xsd:dateTime .
 
-ex:S3_dispute_determination a fvo:VerificationDetermination,
-        owl:NamedIndividual ;
-    rdfs:label "Sherri's dispute determination" ;
-    obo:BFO_0000199 ex:S3_dispute_determination_time ;
-    cco:ont00001833 ex:Sherri ;
-    cco:ont00001921 ex:S3_dispute_identity_proposition,
-        ex:S3_purchase_confirmation,
-        ex:S3_purchase_denial ;
-    cco:ont00001986 ex:S3_dispute_determination_conf_S3_dispute_identity_proposition,
-        ex:S3_dispute_determination_conf_S3_purchase_confirmation,
-        ex:S3_dispute_determination_conf_S3_purchase_denial .
+ex:S3_dispute_determination_conf_S3_card_use_attribution_entry a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "case record entry" ;
+    obo:BFO_0000101 ex:S3_dispute_determination_conf_S3_card_use_attribution ;
+    fvo:has_confidence_rank 2 .
 
 ex:S3_dispute_determination_conf_S3_dispute_identity_proposition_entry a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -700,6 +841,22 @@ ex:S3_dispute_determination_time_ibe a owl:NamedIndividual,
     rdfs:label "timestamp field of S3_dispute_determination" ;
     obo:BFO_0000101 ex:S3_dispute_determination_time_id ;
     fvo:has_timestamp_value "2026-11-02T11:20:00-06:00"^^xsd:dateTime .
+
+ex:S3_dispute_review a fvo:CaseReview,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri's case review of Dan's dispute (Nov 2)" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000117 ex:S3_dispute_acceptance,
+        ex:S3_dispute_authentication,
+        ex:S3_dispute_determination ;
+    obo:BFO_0000199 ex:S3_dispute_review_time ;
+    cco:ont00001833 ex:Sherri .
+
+ex:S3_dispute_review_time_ibe a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "timestamp field of S3_dispute_review" ;
+    obo:BFO_0000101 ex:S3_dispute_review_time_id ;
+    fvo:has_timestamp_value "2026-11-02T11:00:00-06:00"^^xsd:dateTime .
 
 ex:S3_dispute_time_ibe a owl:NamedIndividual,
         cco:ont00000253 ;
@@ -747,11 +904,17 @@ fvo:has_timestamp_value a owl:DatatypeProperty,
 <http://www.example.org/fvo/imports/cco-extract.ttl> a owl:Ontology ;
     dct:source <https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged> ;
     dct:title "CCO extract for the Fraud Verification Ontology" ;
-    rdfs:comment "MIREOT extract of the CCO terms used by the FVO and their superclasses up to BFO, plus the domains, ranges, and inverses of the extracted properties and the definition of Ordinal Measurement Information Content Entity. CCO's deprecated generic value properties (has text value, has datetime value, has integer value) are no longer extracted; FVO defines specific replacements. Rebuild with build/build_cco_extract.py." .
+    rdfs:comment "MIREOT extract of the CCO terms used by the FVO and their superclasses up to BFO, plus the domains, ranges, and inverses of the extracted properties and the definition of Ordinal Measurement Information Content Entity. CCO's deprecated generic value properties (has text value, has datetime value, has integer value) are no longer extracted; FVO defines specific replacements. Rebuild with build/build_cco_extract.py. BFO terms are defined by bfo-core.ttl; the older CCO copy of the 'material entity' definition and the redundant 'entity subClassOf owl:Thing' were removed by hand (2026-12-08)." .
 
 <http://www.example.org/fvo/imports/reused-terms.ttl> a owl:Ontology ;
     dct:title "ArgO and d-acts terms reused by the Fraud Verification Ontology" ;
     rdfs:comment "Hand-curated MIREOT import. ArgO source: github.com/johnbeve/Argument-Ontology. d-acts source: http://purl.obolibrary.org/obo/iao/d-acts.owl (release 2025-08-27)." .
+
+argo:negates a owl:ObjectProperty ;
+    rdfs:label "negates"@en ;
+    obo:IAO_0000412 argo: ;
+    rdfs:comment "ArgO gives no definition. FVO usage: a statement negates another when it is true exactly when the other is false (e.g. 'Susan did not make the Sep 1 purchase' negates 'Susan made the Sep 1 purchase')."@en ;
+    rdfs:subPropertyOf argo:opposes .
 
 rdfs:label a owl:AnnotationProperty .
 
@@ -952,34 +1115,35 @@ obo:IAO_0021008 a owl:Class ;
     obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> ;
     rdfs:subClassOf obo:BFO_0000023 .
 
-fvo:ContactDetailChangeAct a owl:Class ;
-    rdfs:label "contact detail change act"@en ;
-    rdfs:comment """The account record is a participant, so a change is tied to one account even when the same number
-is on file for several accounts. 'has participant' is used rather than 'has input' because the record's
-content does not change; what changes is its bearer. Versioning the record (input = record before the
-change, output = record after) is the next step.
-Contact numbers are not time-indexed. 'Account record has continuant part contact number' means the
-number has at some time been on file. Whether a number was on file for an account at time t is derived
-from that account's change acts: it was on file at t if no change act on the account before t had it as
-input, and it was either never the output of a change act on the account or was the output of one before
-t (see CQ7)."""@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001921 ;
-            owl:someValuesFrom fvo:ContactNumber ],
-        [ a owl:Restriction ;
-            owl:onProperty cco:ont00001986 ;
-            owl:someValuesFrom fvo:ContactNumber ],
-        [ a owl:Restriction ;
-            owl:onProperty obo:BFO_0000057 ;
-            owl:someValuesFrom fvo:AccountRecord ],
-        cco:ont00000005 ;
-    skos:definition "An act that replaces a contact number in an account record, having the account record as participant, the replaced contact number as input, and the new contact number as output."@en .
-
-ex:S1_account_record a fvo:AccountRecord,
+ex:S1_attribution_inference a argo:actofinferring,
         owl:NamedIndividual ;
-    rdfs:label "Bill's account record" ;
-    obo:BFO_0000178 ex:S1_phone_on_file ;
-    cco:ont00001808 ex:S1_cardholder_role .
+    rdfs:label "Tom infers Bill made the purchase (the respondent made it; the respondent was Bill)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S1_attribution_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S1_identity_proposition,
+        ex:S1_purchase_confirmation ;
+    cco:ont00001986 ex:S1_card_use_attribution .
+
+ex:S1_attribution_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S1_attribution_inference" ;
+    obo:BFO_0000222 ex:S1_attribution_inference_time_start .
+
+ex:S1_attribution_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S1_attribution_inference" ;
+    cco:ont00001916 ex:S1_attribution_inference_time_start .
+
+ex:S1_call_acceptance a argo:actofaccepting,
+        owl:NamedIndividual ;
+    rdfs:label "Tom accepts the S1 reply ('I made this purchase')" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S1_call_acceptance_time ;
+    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance. Takes up the reply's content and outputs nothing: what the analyst concludes from it is the output of a separate inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S1_purchase_confirmation .
 
 ex:S1_call_acceptance_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -991,6 +1155,19 @@ ex:S1_call_acceptance_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S1_call_acceptance" ;
     cco:ont00001916 ex:S1_call_acceptance_time_start .
 
+ex:S1_call_determination a fvo:VerificationDetermination,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's determination" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S1_call_determination_time ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S1_card_use_attribution,
+        ex:S1_identity_proposition,
+        ex:S1_purchase_confirmation ;
+    cco:ont00001986 ex:S1_call_determination_conf_S1_card_use_attribution,
+        ex:S1_call_determination_conf_S1_identity_proposition,
+        ex:S1_call_determination_conf_S1_purchase_confirmation .
+
 ex:S1_call_determination_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S1_call_determination" ;
@@ -1000,6 +1177,16 @@ ex:S1_call_determination_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S1_call_determination" ;
     cco:ont00001916 ex:S1_call_determination_time_start .
+
+ex:S1_call_review_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S1_call_review" ;
+    obo:BFO_0000222 ex:S1_call_review_time_start .
+
+ex:S1_call_review_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S1_call_review" ;
+    cco:ont00001916 ex:S1_call_review_time_start .
 
 ex:S1_card_credential_role a obo:IAO_0020024,
         owl:NamedIndividual ;
@@ -1014,6 +1201,32 @@ ex:S1_card_use_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S1_card_use" ;
     cco:ont00001916 ex:S1_card_use_time_start .
+
+ex:S1_identity_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Tom infers the respondent was Bill (the reply came from a number on file for the account)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S1_identity_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S1_account_record,
+        ex:S1_phone_on_file ;
+    cco:ont00001986 ex:S1_identity_proposition .
+
+ex:S1_identity_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S1_identity_inference" ;
+    obo:BFO_0000222 ex:S1_identity_inference_time_start .
+
+ex:S1_identity_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S1_identity_inference" ;
+    cco:ont00001916 ex:S1_identity_inference_time_start .
+
+ex:S1_prompt a fvo:VerificationPrompt,
+        owl:NamedIndividual ;
+    rdfs:label "S1 prompt (text): 'Did you make a purchase of $899 at Electronics Store? Reply YES or NO.'" ;
+    cco:ont00001808 ex:S1_card_use .
 
 ex:S1_response_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1035,6 +1248,36 @@ ex:S1_verification_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S1_verification" ;
     cco:ont00001916 ex:S1_verification_time_start .
 
+ex:S2_attribution_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Greg infers Susan made the purchase (the respondent made it; the respondent was Susan)" ;
+    obo:BFO_0000055 ex:Greg_analyst_role ;
+    obo:BFO_0000199 ex:S2_attribution_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Greg ;
+    cco:ont00001921 ex:S2_identity_proposition,
+        ex:S2_purchase_confirmation ;
+    cco:ont00001986 ex:S2_card_use_attribution .
+
+ex:S2_attribution_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_attribution_inference" ;
+    obo:BFO_0000222 ex:S2_attribution_inference_time_start .
+
+ex:S2_attribution_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_attribution_inference" ;
+    cco:ont00001916 ex:S2_attribution_inference_time_start .
+
+ex:S2_call_acceptance a argo:actofaccepting,
+        owl:NamedIndividual ;
+    rdfs:label "Greg accepts the S2 reply ('I made this purchase')" ;
+    obo:BFO_0000055 ex:Greg_analyst_role ;
+    obo:BFO_0000199 ex:S2_call_acceptance_time ;
+    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance. Takes up the reply's content and outputs nothing: what the analyst concludes from it is the output of a separate inference." ;
+    cco:ont00001833 ex:Greg ;
+    cco:ont00001921 ex:S2_purchase_confirmation .
+
 ex:S2_call_acceptance_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S2_call_acceptance" ;
@@ -1045,6 +1288,19 @@ ex:S2_call_acceptance_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2_call_acceptance" ;
     cco:ont00001916 ex:S2_call_acceptance_time_start .
 
+ex:S2_call_determination a fvo:VerificationDetermination,
+        owl:NamedIndividual ;
+    rdfs:label "Greg's determination" ;
+    obo:BFO_0000055 ex:Greg_analyst_role ;
+    obo:BFO_0000199 ex:S2_call_determination_time ;
+    cco:ont00001833 ex:Greg ;
+    cco:ont00001921 ex:S2_card_use_attribution,
+        ex:S2_identity_proposition,
+        ex:S2_purchase_confirmation ;
+    cco:ont00001986 ex:S2_call_determination_conf_S2_card_use_attribution,
+        ex:S2_call_determination_conf_S2_identity_proposition,
+        ex:S2_call_determination_conf_S2_purchase_confirmation .
+
 ex:S2_call_determination_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S2_call_determination" ;
@@ -1054,6 +1310,16 @@ ex:S2_call_determination_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S2_call_determination" ;
     cco:ont00001916 ex:S2_call_determination_time_start .
+
+ex:S2_call_review_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_call_review" ;
+    obo:BFO_0000222 ex:S2_call_review_time_start .
+
+ex:S2_call_review_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_call_review" ;
+    cco:ont00001916 ex:S2_call_review_time_start .
 
 ex:S2_card_credential_role a obo:IAO_0020024,
         owl:NamedIndividual ;
@@ -1079,6 +1345,16 @@ ex:S2_contact_change_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2_contact_change" ;
     cco:ont00001916 ex:S2_contact_change_time_start .
 
+ex:S2_contact_restore_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_contact_restore" ;
+    obo:BFO_0000222 ex:S2_contact_restore_time_start .
+
+ex:S2_contact_restore_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_contact_restore" ;
+    cco:ont00001916 ex:S2_contact_restore_time_start .
+
 ex:S2_dispute a fvo:DisputeReport,
         owl:NamedIndividual ;
     rdfs:label "S2 Susan calls to dispute" ;
@@ -1086,6 +1362,55 @@ ex:S2_dispute a fvo:DisputeReport,
     cco:ont00001833 ex:Susan ;
     cco:ont00001986 ex:S2_dispute_identity_proposition,
         ex:S2_purchase_denial .
+
+ex:S2_dispute_acceptance a argo:actofaccepting,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri accepts Susan's dispute statements ('This is Susan'; 'I did not make this purchase') and the S2 reply ('I made this purchase')" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000199 ex:S2_dispute_acceptance_time ;
+    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance. Takes up Susan's two statements and, from the case file, the Sep 1 reply." ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S2_dispute_identity_proposition,
+        ex:S2_purchase_confirmation,
+        ex:S2_purchase_denial .
+
+ex:S2_dispute_acceptance_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_dispute_acceptance" ;
+    obo:BFO_0000222 ex:S2_dispute_acceptance_time_start .
+
+ex:S2_dispute_acceptance_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_dispute_acceptance" ;
+    cco:ont00001916 ex:S2_dispute_acceptance_time_start .
+
+ex:S2_dispute_attribution_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri infers Susan did not make the purchase (the caller is Susan; the caller did not make it)" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000199 ex:S2_dispute_attribution_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S2_dispute_identity_proposition,
+        ex:S2_purchase_denial ;
+    cco:ont00001986 ex:S2_card_use_non_attribution .
+
+ex:S2_dispute_attribution_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_dispute_attribution_inference" ;
+    obo:BFO_0000222 ex:S2_dispute_attribution_inference_time_start .
+
+ex:S2_dispute_attribution_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_dispute_attribution_inference" ;
+    cco:ont00001916 ex:S2_dispute_attribution_inference_time_start .
+
+ex:S2_dispute_authentication a obo:IAO_0020023,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri checks security questions" ;
+    obo:BFO_0000199 ex:S2_dispute_authentication_time ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S2_dispute_identity_proposition .
 
 ex:S2_dispute_authentication_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1097,6 +1422,25 @@ ex:S2_dispute_authentication_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2_dispute_authentication" ;
     cco:ont00001916 ex:S2_dispute_authentication_time_start .
 
+ex:S2_dispute_determination a fvo:VerificationDetermination,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri's dispute determination" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000199 ex:S2_dispute_determination_time ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S2_card_use_attribution,
+        ex:S2_card_use_non_attribution,
+        ex:S2_dispute_identity_proposition,
+        ex:S2_identity_negation,
+        ex:S2_identity_proposition,
+        ex:S2_purchase_denial ;
+    cco:ont00001986 ex:S2_dispute_determination_conf_S2_card_use_attribution,
+        ex:S2_dispute_determination_conf_S2_card_use_non_attribution,
+        ex:S2_dispute_determination_conf_S2_dispute_identity_proposition,
+        ex:S2_dispute_determination_conf_S2_identity_negation,
+        ex:S2_dispute_determination_conf_S2_identity_proposition,
+        ex:S2_dispute_determination_conf_S2_purchase_denial .
+
 ex:S2_dispute_determination_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S2_dispute_determination" ;
@@ -1107,6 +1451,38 @@ ex:S2_dispute_determination_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2_dispute_determination" ;
     cco:ont00001916 ex:S2_dispute_determination_time_start .
 
+ex:S2_dispute_identity_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri infers the respondent was not Susan (the respondent said they made it; Susan says she did not)" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000199 ex:S2_dispute_identity_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S2_dispute_identity_proposition,
+        ex:S2_purchase_confirmation,
+        ex:S2_purchase_denial ;
+    cco:ont00001986 ex:S2_identity_negation .
+
+ex:S2_dispute_identity_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_dispute_identity_inference" ;
+    obo:BFO_0000222 ex:S2_dispute_identity_inference_time_start .
+
+ex:S2_dispute_identity_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_dispute_identity_inference" ;
+    cco:ont00001916 ex:S2_dispute_identity_inference_time_start .
+
+ex:S2_dispute_review_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_dispute_review" ;
+    obo:BFO_0000222 ex:S2_dispute_review_time_start .
+
+ex:S2_dispute_review_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_dispute_review" ;
+    cco:ont00001916 ex:S2_dispute_review_time_start .
+
 ex:S2_dispute_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S2_dispute" ;
@@ -1116,6 +1492,32 @@ ex:S2_dispute_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S2_dispute" ;
     cco:ont00001916 ex:S2_dispute_time_start .
+
+ex:S2_identity_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Greg infers the respondent was Susan (the reply came from a number on file for the account)" ;
+    obo:BFO_0000055 ex:Greg_analyst_role ;
+    obo:BFO_0000199 ex:S2_identity_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Greg ;
+    cco:ont00001921 ex:S2_account_record,
+        ex:S2_new_phone_on_file ;
+    cco:ont00001986 ex:S2_identity_proposition .
+
+ex:S2_identity_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2_identity_inference" ;
+    obo:BFO_0000222 ex:S2_identity_inference_time_start .
+
+ex:S2_identity_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2_identity_inference" ;
+    cco:ont00001916 ex:S2_identity_inference_time_start .
+
+ex:S2_prompt a fvo:VerificationPrompt,
+        owl:NamedIndividual ;
+    rdfs:label "S2 prompt (text): 'Did you make a purchase of $949 at an online store? Reply YES or NO.'" ;
+    cco:ont00001808 ex:S2_card_use .
 
 ex:S2_response_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1137,11 +1539,35 @@ ex:S2_verification_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2_verification" ;
     cco:ont00001916 ex:S2_verification_time_start .
 
-ex:S2c_account_record a fvo:AccountRecord,
+ex:S2c_attribution_inference a argo:actofinferring,
         owl:NamedIndividual ;
-    rdfs:label "Jackie's own account record" ;
-    obo:BFO_0000178 ex:S2_new_phone_on_file ;
-    cco:ont00001808 ex:S2c_cardholder_role .
+    rdfs:label "Tom infers Jackie made the purchase (the respondent made it; the respondent was Jackie)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S2c_attribution_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S2c_identity_proposition,
+        ex:S2c_purchase_confirmation ;
+    cco:ont00001986 ex:S2c_card_use_attribution .
+
+ex:S2c_attribution_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2c_attribution_inference" ;
+    obo:BFO_0000222 ex:S2c_attribution_inference_time_start .
+
+ex:S2c_attribution_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2c_attribution_inference" ;
+    cco:ont00001916 ex:S2c_attribution_inference_time_start .
+
+ex:S2c_call_acceptance a argo:actofaccepting,
+        owl:NamedIndividual ;
+    rdfs:label "Tom accepts the S2c reply ('I made this purchase')" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S2c_call_acceptance_time ;
+    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance. Takes up the reply's content and outputs nothing: what the analyst concludes from it is the output of a separate inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S2c_purchase_confirmation .
 
 ex:S2c_call_acceptance_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1153,6 +1579,19 @@ ex:S2c_call_acceptance_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2c_call_acceptance" ;
     cco:ont00001916 ex:S2c_call_acceptance_time_start .
 
+ex:S2c_call_determination a fvo:VerificationDetermination,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's determination (S2c)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S2c_call_determination_time ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S2c_card_use_attribution,
+        ex:S2c_identity_proposition,
+        ex:S2c_purchase_confirmation ;
+    cco:ont00001986 ex:S2c_call_determination_conf_S2c_card_use_attribution,
+        ex:S2c_call_determination_conf_S2c_identity_proposition,
+        ex:S2c_call_determination_conf_S2c_purchase_confirmation .
+
 ex:S2c_call_determination_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S2c_call_determination" ;
@@ -1162,6 +1601,16 @@ ex:S2c_call_determination_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S2c_call_determination" ;
     cco:ont00001916 ex:S2c_call_determination_time_start .
+
+ex:S2c_call_review_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2c_call_review" ;
+    obo:BFO_0000222 ex:S2c_call_review_time_start .
+
+ex:S2c_call_review_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2c_call_review" ;
+    cco:ont00001916 ex:S2c_call_review_time_start .
 
 ex:S2c_card_credential_role a obo:IAO_0020024,
         owl:NamedIndividual ;
@@ -1176,6 +1625,32 @@ ex:S2c_card_use_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S2c_card_use" ;
     cco:ont00001916 ex:S2c_card_use_time_start .
+
+ex:S2c_identity_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Tom infers the respondent was Jackie (the reply came from a number on file for the account)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S2c_identity_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S2_new_phone_on_file,
+        ex:S2c_account_record ;
+    cco:ont00001986 ex:S2c_identity_proposition .
+
+ex:S2c_identity_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2c_identity_inference" ;
+    obo:BFO_0000222 ex:S2c_identity_inference_time_start .
+
+ex:S2c_identity_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2c_identity_inference" ;
+    cco:ont00001916 ex:S2c_identity_inference_time_start .
+
+ex:S2c_prompt a fvo:VerificationPrompt,
+        owl:NamedIndividual ;
+    rdfs:label "S2c prompt (text): 'Did you make a purchase of $612 at Grocery Store? Reply YES or NO.'" ;
+    cco:ont00001808 ex:S2c_card_use .
 
 ex:S2c_response_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1197,11 +1672,94 @@ ex:S2c_verification_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S2c_verification" ;
     cco:ont00001916 ex:S2c_verification_time_start .
 
+ex:S2r_card_credential_role a obo:IAO_0020024,
+        owl:NamedIndividual ;
+    rdfs:label "S2r_card_credential_role" .
+
+ex:S2r_card_use_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2r_card_use" ;
+    obo:BFO_0000222 ex:S2r_card_use_time_start .
+
+ex:S2r_card_use_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2r_card_use" ;
+    cco:ont00001916 ex:S2r_card_use_time_start .
+
+ex:S2r_prompt a fvo:VerificationPrompt,
+        owl:NamedIndividual ;
+    rdfs:label "S2r prompt (text): 'Did you make a purchase of $1,150 at Furniture Store? Reply YES or NO.'" ;
+    cco:ont00001808 ex:S2r_card_use .
+
+ex:S2r_purchase_confirmation a fvo:PurchaseConfirmation,
+        owl:NamedIndividual ;
+    rdfs:label "S2r 'I made this purchase'" ;
+    cco:ont00001808 ex:S2r_card_use .
+
+ex:S2r_response a fvo:ResponseAct,
+        owl:NamedIndividual ;
+    rdfs:label "S2r reply" ;
+    obo:BFO_0000199 ex:S2r_response_time ;
+    rdfs:comment "Susan replies YES by text." ;
+    cco:ont00001833 ex:Susan ;
+    cco:ont00001986 ex:S2r_purchase_confirmation .
+
+ex:S2r_response_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2r_response" ;
+    obo:BFO_0000222 ex:S2r_response_time_start .
+
+ex:S2r_response_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2r_response" ;
+    cco:ont00001916 ex:S2r_response_time_start .
+
+ex:S2r_verification_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S2r_verification" ;
+    obo:BFO_0000222 ex:S2r_verification_time_start .
+
+ex:S2r_verification_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S2r_verification" ;
+    cco:ont00001916 ex:S2r_verification_time_start .
+
 ex:S3_account_record a fvo:AccountRecord,
         owl:NamedIndividual ;
     rdfs:label "Dan's account record" ;
     obo:BFO_0000178 ex:S3_phone_on_file ;
     cco:ont00001808 ex:S3_cardholder_role .
+
+ex:S3_attribution_inference a argo:actofinferring,
+        owl:NamedIndividual ;
+    rdfs:label "Tom infers Dan made the purchase (the respondent made it; the respondent was Dan)" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S3_attribution_inference_time ;
+    rdfs:comment "Typed only as an ArgO act of inferring; the reasoner classifies it as an analyst inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S3_identity_proposition,
+        ex:S3_purchase_confirmation ;
+    cco:ont00001986 ex:S3_card_use_attribution .
+
+ex:S3_attribution_inference_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S3_attribution_inference" ;
+    obo:BFO_0000222 ex:S3_attribution_inference_time_start .
+
+ex:S3_attribution_inference_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S3_attribution_inference" ;
+    cco:ont00001916 ex:S3_attribution_inference_time_start .
+
+ex:S3_call_acceptance a argo:actofaccepting,
+        owl:NamedIndividual ;
+    rdfs:label "Tom accepts the S3 reply ('Yes, this is Dan'; 'I made this purchase')" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S3_call_acceptance_time ;
+    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance. Takes up the reply's content and outputs nothing: what the analyst concludes from it is the output of a separate inference." ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S3_identity_proposition,
+        ex:S3_purchase_confirmation .
 
 ex:S3_call_acceptance_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1213,6 +1771,13 @@ ex:S3_call_acceptance_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S3_call_acceptance" ;
     cco:ont00001916 ex:S3_call_acceptance_time_start .
 
+ex:S3_call_authentication a obo:IAO_0020023,
+        owl:NamedIndividual ;
+    rdfs:label "Tom checks security questions" ;
+    obo:BFO_0000199 ex:S3_call_authentication_time ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S3_identity_proposition .
+
 ex:S3_call_authentication_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S3_call_authentication" ;
@@ -1223,6 +1788,19 @@ ex:S3_call_authentication_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S3_call_authentication" ;
     cco:ont00001916 ex:S3_call_authentication_time_start .
 
+ex:S3_call_determination a fvo:VerificationDetermination,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's determination" ;
+    obo:BFO_0000055 ex:Tom_analyst_role ;
+    obo:BFO_0000199 ex:S3_call_determination_time ;
+    cco:ont00001833 ex:Tom ;
+    cco:ont00001921 ex:S3_card_use_attribution,
+        ex:S3_identity_proposition,
+        ex:S3_purchase_confirmation ;
+    cco:ont00001986 ex:S3_call_determination_conf_S3_card_use_attribution,
+        ex:S3_call_determination_conf_S3_identity_proposition,
+        ex:S3_call_determination_conf_S3_purchase_confirmation .
+
 ex:S3_call_determination_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S3_call_determination" ;
@@ -1232,6 +1810,16 @@ ex:S3_call_determination_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S3_call_determination" ;
     cco:ont00001916 ex:S3_call_determination_time_start .
+
+ex:S3_call_review_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S3_call_review" ;
+    obo:BFO_0000222 ex:S3_call_review_time_start .
+
+ex:S3_call_review_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S3_call_review" ;
+    cco:ont00001916 ex:S3_call_review_time_start .
 
 ex:S3_card_credential_role a obo:IAO_0020024,
         owl:NamedIndividual ;
@@ -1255,6 +1843,33 @@ ex:S3_dispute a fvo:DisputeReport,
     cco:ont00001986 ex:S3_dispute_identity_proposition,
         ex:S3_purchase_denial .
 
+ex:S3_dispute_acceptance a argo:actofaccepting,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri accepts Dan's dispute statements ('This is Dan'; 'I did not make this purchase')" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000199 ex:S3_dispute_acceptance_time ;
+    rdfs:comment "Typed only as an ArgO act of accepting; the reasoner classifies it as an analyst acceptance. Her evidence for rejecting the denial (first-party fraud) is out of scope." ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S3_dispute_identity_proposition,
+        ex:S3_purchase_denial .
+
+ex:S3_dispute_acceptance_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S3_dispute_acceptance" ;
+    obo:BFO_0000222 ex:S3_dispute_acceptance_time_start .
+
+ex:S3_dispute_acceptance_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S3_dispute_acceptance" ;
+    cco:ont00001916 ex:S3_dispute_acceptance_time_start .
+
+ex:S3_dispute_authentication a obo:IAO_0020023,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri checks security questions" ;
+    obo:BFO_0000199 ex:S3_dispute_authentication_time ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S3_dispute_identity_proposition .
+
 ex:S3_dispute_authentication_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S3_dispute_authentication" ;
@@ -1264,6 +1879,21 @@ ex:S3_dispute_authentication_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S3_dispute_authentication" ;
     cco:ont00001916 ex:S3_dispute_authentication_time_start .
+
+ex:S3_dispute_determination a fvo:VerificationDetermination,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri's dispute determination" ;
+    obo:BFO_0000055 ex:Sherri_analyst_role ;
+    obo:BFO_0000199 ex:S3_dispute_determination_time ;
+    cco:ont00001833 ex:Sherri ;
+    cco:ont00001921 ex:S3_card_use_attribution,
+        ex:S3_dispute_identity_proposition,
+        ex:S3_purchase_confirmation,
+        ex:S3_purchase_denial ;
+    cco:ont00001986 ex:S3_dispute_determination_conf_S3_card_use_attribution,
+        ex:S3_dispute_determination_conf_S3_dispute_identity_proposition,
+        ex:S3_dispute_determination_conf_S3_purchase_confirmation,
+        ex:S3_dispute_determination_conf_S3_purchase_denial .
 
 ex:S3_dispute_determination_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1275,6 +1905,16 @@ ex:S3_dispute_determination_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S3_dispute_determination" ;
     cco:ont00001916 ex:S3_dispute_determination_time_start .
 
+ex:S3_dispute_review_time a obo:BFO_0000202,
+        owl:NamedIndividual ;
+    rdfs:label "temporal interval of S3_dispute_review" ;
+    obo:BFO_0000222 ex:S3_dispute_review_time_start .
+
+ex:S3_dispute_review_time_id a owl:NamedIndividual,
+        cco:ont00000540 ;
+    rdfs:label "timestamp of the start of S3_dispute_review" ;
+    cco:ont00001916 ex:S3_dispute_review_time_start .
+
 ex:S3_dispute_time a obo:BFO_0000202,
         owl:NamedIndividual ;
     rdfs:label "temporal interval of S3_dispute" ;
@@ -1284,6 +1924,12 @@ ex:S3_dispute_time_id a owl:NamedIndividual,
         cco:ont00000540 ;
     rdfs:label "timestamp of the start of S3_dispute" ;
     cco:ont00001916 ex:S3_dispute_time_start .
+
+ex:S3_prompt a fvo:VerificationPrompt,
+        owl:NamedIndividual ;
+    rdfs:label "S3 prompt (call): 'Am I speaking with Dan? Did you make a $1,299 laptop purchase?'" ;
+    cco:ont00001808 ex:Dan,
+        ex:S3_card_use .
 
 ex:S3_response_time a obo:BFO_0000202,
         owl:NamedIndividual ;
@@ -1305,9 +1951,9 @@ ex:S3_verification_time_id a owl:NamedIndividual,
     rdfs:label "timestamp of the start of S3_verification" ;
     cco:ont00001916 ex:S3_verification_time_start .
 
-ex:Sherri_analyst_role a fvo:AnalystRole,
-        owl:NamedIndividual ;
-    rdfs:label "Sherri's analyst role" .
+argo:opposes a owl:ObjectProperty ;
+    rdfs:label "opposes"@en ;
+    obo:IAO_0000412 argo: .
 
 cco:ont00000228 a owl:Class ;
     rdfs:label "Planned Act"@en ;
@@ -1469,6 +2115,30 @@ obo:BFO_0000195 a owl:ObjectProperty ;
     skos:example "A shape specifically depends on the shaped object; hue, saturation and brightness of a colour sample specifically depends on each other"@en ;
     skos:scopeNote "The analogue of specifically depends on for occurrents is has participant."@en .
 
+fvo:ContactDetailChangeAct a owl:Class ;
+    rdfs:label "contact detail change act"@en ;
+    rdfs:comment """The account record is a participant, so a change is tied to one account even when the same number
+is on file for several accounts. 'has participant' is used rather than 'has input' because the record's
+content does not change; what changes is its bearer. Versioning the record (input = record before the
+change, output = record after) is the next step.
+Contact numbers are not time-indexed. 'Account record has continuant part contact number' means the
+number has at some time been on file. Which number was on file for an account at time t is derived from
+that account's change acts, assuming one contact number on file at a time: if the account has a change act
+before t, the number on file is the output of the most recent one; if it has none before t, the number on
+file is the input of its earliest change act (or, if it has no change acts at all, the number in the record).
+This handles a number that is replaced and later restored (see CQ7)."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom fvo:ContactNumber ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom fvo:ContactNumber ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000057 ;
+            owl:someValuesFrom fvo:AccountRecord ],
+        cco:ont00000005 ;
+    skos:definition "An act that replaces a contact number in an account record, having the account record as participant, the replaced contact number as input, and the new contact number as output."@en .
+
 fvo:DisputeReport a owl:Class ;
     rdfs:label "dispute report"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
@@ -1480,19 +2150,24 @@ fvo:DisputeReport a owl:Class ;
         cco:ont00000379 ;
     skos:definition "An act of representative communication in which a person contacts the card issuer to deny having made a card use."@en .
 
-ex:Greg a owl:NamedIndividual,
-        cco:ont00001262 ;
-    rdfs:label "Greg" ;
-    obo:BFO_0000196 ex:Greg_analyst_role ;
-    rdfs:comment "fraud analyst" .
-
-ex:Greg_analyst_role a fvo:AnalystRole,
+ex:S1_account_record a fvo:AccountRecord,
         owl:NamedIndividual ;
-    rdfs:label "Greg's analyst role" .
+    rdfs:label "Bill's account record" ;
+    obo:BFO_0000178 ex:S1_phone_on_file ;
+    cco:ont00001808 ex:S1_cardholder_role .
+
+ex:S1_attribution_inference_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S1_attribution_inference" .
 
 ex:S1_call_acceptance_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S1_call_acceptance" .
+
+ex:S1_call_determination_conf_S1_card_use_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S1_card_use_attribution" ;
+    cco:ont00001811 ex:S1_card_use_attribution .
 
 ex:S1_call_determination_conf_S1_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
@@ -1508,19 +2183,14 @@ ex:S1_call_determination_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S1_call_determination" .
 
+ex:S1_call_review_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S1_call_review" .
+
 ex:S1_card_number a fvo:CardNumber,
         owl:NamedIndividual ;
     rdfs:label "Bill's card number" ;
     cco:ont00001916 ex:S1_account_record .
-
-ex:S1_card_use a fvo:CardUseAct,
-        owl:NamedIndividual ;
-    rdfs:label "S1 TV purchase" ;
-    obo:BFO_0000055 ex:S1_card_user_role ;
-    obo:BFO_0000199 ex:S1_card_use_time ;
-    rdfs:comment "Ground truth: Bill made it." ;
-    cco:ont00001833 ex:Bill ;
-    cco:ont00001921 ex:S1_card_number .
 
 ex:S1_card_use_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
@@ -1534,9 +2204,9 @@ ex:S1_cardholder_role a fvo:CardholderRole,
         owl:NamedIndividual ;
     rdfs:label "Bill cardholder role" .
 
-ex:S1_phone_on_file a fvo:ContactNumber,
+ex:S1_identity_inference_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
-    rdfs:label "Bill's phone number" .
+    rdfs:label "start of S1_identity_inference" .
 
 ex:S1_response a fvo:ResponseAct,
         owl:NamedIndividual ;
@@ -1554,16 +2224,18 @@ ex:S1_verification_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S1_verification" .
 
-ex:S2_account_record a fvo:AccountRecord,
+ex:S2_attribution_inference_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
-    rdfs:label "Susan's account record" ;
-    obo:BFO_0000178 ex:S2_new_phone_on_file,
-        ex:S2_phone_on_file ;
-    cco:ont00001808 ex:S2_cardholder_role .
+    rdfs:label "start of S2_attribution_inference" .
 
 ex:S2_call_acceptance_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_call_acceptance" .
+
+ex:S2_call_determination_conf_S2_card_use_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S2_card_use_attribution" ;
+    cco:ont00001811 ex:S2_card_use_attribution .
 
 ex:S2_call_determination_conf_S2_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
@@ -1578,6 +2250,10 @@ ex:S2_call_determination_conf_S2_purchase_confirmation a fvo:ConfidenceMeasureme
 ex:S2_call_determination_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_call_determination" .
+
+ex:S2_call_review_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2_call_review" .
 
 ex:S2_card_number a fvo:CardNumber,
         owl:NamedIndividual ;
@@ -1600,14 +2276,41 @@ ex:S2_contact_change_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_contact_change" .
 
+ex:S2_contact_restore_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2_contact_restore" .
+
+ex:S2_dispute_acceptance_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2_dispute_acceptance" .
+
+ex:S2_dispute_attribution_inference_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2_dispute_attribution_inference" .
+
 ex:S2_dispute_authentication_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_dispute_authentication" .
+
+ex:S2_dispute_determination_conf_S2_card_use_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S2_card_use_attribution" ;
+    cco:ont00001811 ex:S2_card_use_attribution .
+
+ex:S2_dispute_determination_conf_S2_card_use_non_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S2_card_use_non_attribution" ;
+    cco:ont00001811 ex:S2_card_use_non_attribution .
 
 ex:S2_dispute_determination_conf_S2_dispute_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
     rdfs:label "confidence in S2_dispute_identity_proposition" ;
     cco:ont00001811 ex:S2_dispute_identity_proposition .
+
+ex:S2_dispute_determination_conf_S2_identity_negation a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S2_identity_negation" ;
+    cco:ont00001811 ex:S2_identity_negation .
 
 ex:S2_dispute_determination_conf_S2_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
@@ -1623,21 +2326,21 @@ ex:S2_dispute_determination_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_dispute_determination" .
 
+ex:S2_dispute_identity_inference_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2_dispute_identity_inference" .
+
+ex:S2_dispute_review_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2_dispute_review" .
+
 ex:S2_dispute_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_dispute" .
 
-ex:S2_phone_on_file a fvo:ContactNumber,
+ex:S2_identity_inference_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
-    rdfs:label "Susan's original phone number" .
-
-ex:S2_response a fvo:ResponseAct,
-        owl:NamedIndividual ;
-    rdfs:label "S2 reply" ;
-    obo:BFO_0000199 ex:S2_response_time ;
-    rdfs:comment "Replies YES by text. The prompt names no one, so the reply states only that the purchase was made." ;
-    cco:ont00001833 ex:Jackie ;
-    cco:ont00001986 ex:S2_purchase_confirmation .
+    rdfs:label "start of S2_identity_inference" .
 
 ex:S2_response_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
@@ -1647,9 +2350,24 @@ ex:S2_verification_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2_verification" .
 
+ex:S2c_account_record a fvo:AccountRecord,
+        owl:NamedIndividual ;
+    rdfs:label "Jackie's own account record" ;
+    obo:BFO_0000178 ex:S2_new_phone_on_file ;
+    cco:ont00001808 ex:S2c_cardholder_role .
+
+ex:S2c_attribution_inference_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2c_attribution_inference" .
+
 ex:S2c_call_acceptance_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2c_call_acceptance" .
+
+ex:S2c_call_determination_conf_S2c_card_use_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S2c_card_use_attribution" ;
+    cco:ont00001811 ex:S2c_card_use_attribution .
 
 ex:S2c_call_determination_conf_S2c_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
@@ -1665,19 +2383,14 @@ ex:S2c_call_determination_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2c_call_determination" .
 
+ex:S2c_call_review_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2c_call_review" .
+
 ex:S2c_card_number a fvo:CardNumber,
         owl:NamedIndividual ;
     rdfs:label "Jackie's card number" ;
     cco:ont00001916 ex:S2c_account_record .
-
-ex:S2c_card_use a fvo:CardUseAct,
-        owl:NamedIndividual ;
-    rdfs:label "S2c grocery purchase (Jackie's own card)" ;
-    obo:BFO_0000055 ex:S2c_card_user_role ;
-    obo:BFO_0000199 ex:S2c_card_use_time ;
-    rdfs:comment "Control case: Jackie legitimately uses her own card. Ground truth: not fraud." ;
-    cco:ont00001833 ex:Jackie ;
-    cco:ont00001921 ex:S2c_card_number .
 
 ex:S2c_card_use_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
@@ -1690,6 +2403,10 @@ ex:S2c_card_user_role a fvo:CardUserRole,
 ex:S2c_cardholder_role a fvo:CardholderRole,
         owl:NamedIndividual ;
     rdfs:label "Jackie cardholder role" .
+
+ex:S2c_identity_inference_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2c_identity_inference" .
 
 ex:S2c_response a fvo:ResponseAct,
         owl:NamedIndividual ;
@@ -1707,6 +2424,41 @@ ex:S2c_verification_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S2c_verification" .
 
+ex:S2r_card_number a fvo:CardNumber,
+        owl:NamedIndividual ;
+    rdfs:label "Susan's reissued card number" ;
+    rdfs:comment "Issued after the dispute; designates the same account record as the old number." ;
+    cco:ont00001916 ex:S2_account_record .
+
+ex:S2r_card_use a fvo:CardUseAct,
+        owl:NamedIndividual ;
+    rdfs:label "S2r furniture purchase (Susan)" ;
+    obo:BFO_0000055 ex:S2r_card_user_role ;
+    obo:BFO_0000199 ex:S2r_card_use_time ;
+    rdfs:comment "Ground truth: Susan made it. Not fraud." ;
+    cco:ont00001833 ex:Susan ;
+    cco:ont00001921 ex:S2r_card_number .
+
+ex:S2r_card_use_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2r_card_use" .
+
+ex:S2r_card_user_role a fvo:CardUserRole,
+        owl:NamedIndividual ;
+    rdfs:label "Susan's card user role (S2r)" .
+
+ex:S2r_response_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2r_response" .
+
+ex:S2r_verification_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S2r_verification" .
+
+ex:S3_attribution_inference_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S3_attribution_inference" .
+
 ex:S3_call_acceptance_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S3_call_acceptance" .
@@ -1714,6 +2466,11 @@ ex:S3_call_acceptance_time_start a obo:BFO_0000203,
 ex:S3_call_authentication_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S3_call_authentication" .
+
+ex:S3_call_determination_conf_S3_card_use_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S3_card_use_attribution" ;
+    cco:ont00001811 ex:S3_card_use_attribution .
 
 ex:S3_call_determination_conf_S3_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
@@ -1728,6 +2485,10 @@ ex:S3_call_determination_conf_S3_purchase_confirmation a fvo:ConfidenceMeasureme
 ex:S3_call_determination_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S3_call_determination" .
+
+ex:S3_call_review_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S3_call_review" .
 
 ex:S3_card_number a fvo:CardNumber,
         owl:NamedIndividual ;
@@ -1746,9 +2507,18 @@ ex:S3_cardholder_role a fvo:CardholderRole,
         owl:NamedIndividual ;
     rdfs:label "Dan cardholder role" .
 
+ex:S3_dispute_acceptance_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S3_dispute_acceptance" .
+
 ex:S3_dispute_authentication_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S3_dispute_authentication" .
+
+ex:S3_dispute_determination_conf_S3_card_use_attribution a fvo:ConfidenceMeasurement,
+        owl:NamedIndividual ;
+    rdfs:label "confidence in S3_card_use_attribution" ;
+    cco:ont00001811 ex:S3_card_use_attribution .
 
 ex:S3_dispute_determination_conf_S3_dispute_identity_proposition a fvo:ConfidenceMeasurement,
         owl:NamedIndividual ;
@@ -1768,6 +2538,10 @@ ex:S3_dispute_determination_conf_S3_purchase_denial a fvo:ConfidenceMeasurement,
 ex:S3_dispute_determination_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
     rdfs:label "start of S3_dispute_determination" .
+
+ex:S3_dispute_review_time_start a obo:BFO_0000203,
+        owl:NamedIndividual ;
+    rdfs:label "start of S3_dispute_review" .
 
 ex:S3_dispute_time_start a obo:BFO_0000203,
         owl:NamedIndividual ;
@@ -1799,14 +2573,6 @@ argo:actofaffirming a owl:Class ;
     obo:IAO_0000412 argo: ;
     rdfs:subClassOf argo:languageact ;
     skos:definition "A language act in which an agent believes a sentence content is either true or false based on evidence and within rationality constraints."@en .
-
-argo:languageact a owl:Class ;
-    rdfs:label "language act"@en ;
-    obo:IAO_0000412 argo: ;
-    rdfs:comment "Definition taken from the ArgO paper, which the ArgO OWL file does not include: Beverley, J., Otte, J. N., Franda, F., Guillon, J.-B., Donohue, B., Ruttenberg, A., & Schreiber, Y. 'ARGO: Arguments Ontology.' PhilArchive preprint, https://philarchive.org/rec/BEVAAO (section introducing the act classes, Figure 8)."@en ;
-    rdfs:subClassOf obo:BFO_0000015,
-        cco:ont00000005 ;
-    skos:definition "An intentional act involving language."@en .
 
 owl:topObjectProperty a owl:ObjectProperty .
 
@@ -1883,24 +2649,6 @@ obo:BFO_0000038 a owl:Class ;
     skos:definition "(Elucidation) A one-dimensional temporal region is a temporal region that is a whole that has a temporal interval and zero or more temporal intervals and temporal instants as parts"@en ;
     skos:example "The temporal region during which a process occurs"@en .
 
-obo:BFO_0000055 a owl:ObjectProperty ;
-    rdfs:label "realizes"@en ;
-    dc:identifier "059-BFO" ;
-    rdfs:domain obo:BFO_0000015 ;
-    rdfs:range obo:BFO_0000017 ;
-    skos:definition "(Elucidation) realizes is a relation between a process b and realizable entity c such that c inheres in some d & for all t, if b has participant d then c exists & the type instantiated by b is correlated with the type instantiated by c"@en ;
-    skos:example "A balding process realizes a disposition to go bald; a studying process realizes a student role; a process of pumping blood realizes the pumping function of a heart"@en .
-
-obo:BFO_0000117 a owl:ObjectProperty,
-        owl:TransitiveProperty ;
-    rdfs:label "has occurrent part"@en ;
-    dc:identifier "202-BFO" ;
-    rdfs:domain obo:BFO_0000003 ;
-    rdfs:range obo:BFO_0000003 ;
-    owl:inverseOf obo:BFO_0000132 ;
-    skos:definition "b has occurrent part c =Def c occurrent part of b"@en ;
-    skos:example "Mary's life has occurrent part Mary's 5th birthday"@en .
-
 obo:BFO_0000121 a owl:ObjectProperty,
         owl:TransitiveProperty ;
     rdfs:label "has temporal part"@en ;
@@ -1926,8 +2674,7 @@ obo:IAO_0020023 a owl:Class ;
     rdfs:label "authentication"@en ;
     obo:IAO_0000115 "Authentication is the act of checking or verifying an identity claim (that is either tacit or explicit)."@en ;
     obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> ;
-    rdfs:subClassOf obo:BFO_0000015,
-        cco:ont00000005 .
+    rdfs:subClassOf cco:ont00000005 .
 
 fvo:PurchaseDenial a owl:Class ;
     rdfs:label "purchase denial"@en ;
@@ -1939,78 +2686,68 @@ fvo:PurchaseDenial a owl:Class ;
     skos:definition "A statement that the communicating person did not make a given card use."@en ;
     skos:example "The content of a 'NO' reply to 'Did you make this purchase?', or of a dispute call."@en .
 
-ex:Bill a owl:NamedIndividual,
-        cco:ont00001262 ;
-    rdfs:label "Bill" ;
-    obo:BFO_0000196 ex:S1_card_user_role,
-        ex:S1_cardholder_role .
-
-ex:S1_prompt a fvo:VerificationPrompt,
+ex:S1_card_use a fvo:CardUseAct,
         owl:NamedIndividual ;
-    rdfs:label "S1 prompt (text): 'Did you make a purchase of $899 at Electronics Store? Reply YES or NO.'" ;
-    cco:ont00001808 ex:S1_card_use .
+    rdfs:label "S1 TV purchase" ;
+    obo:BFO_0000055 ex:S1_card_user_role ;
+    obo:BFO_0000199 ex:S1_card_use_time ;
+    rdfs:comment "Ground truth: Bill made it." ;
+    cco:ont00001833 ex:Bill ;
+    cco:ont00001921 ex:S1_card_number .
 
-ex:S2_card_use a fvo:CardUseAct,
+ex:S1_card_use_attribution a fvo:CardUseAttribution,
         owl:NamedIndividual ;
-    rdfs:label "S2 TV purchase online" ;
-    obo:BFO_0000055 ex:S2_card_user_role ;
-    obo:BFO_0000199 ex:S2_card_use_time ;
-    rdfs:comment "Ground truth: Jackie made it." ;
+    rdfs:label "S1: Bill made the Sep 3 TV purchase" ;
+    cco:ont00001808 ex:Bill,
+        ex:S1_card_use .
+
+ex:S1_phone_on_file a fvo:ContactNumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bill's phone number" .
+
+ex:S2_card_use_non_attribution a argo:statement,
+        owl:NamedIndividual ;
+    rdfs:label "S2: Susan did not make the Sep 1 TV purchase" ;
+    argo:negates ex:S2_card_use_attribution ;
+    cco:ont00001808 ex:S2_card_use,
+        ex:Susan .
+
+ex:S2_identity_negation a argo:statement,
+        owl:NamedIndividual ;
+    rdfs:label "S2: the respondent to the Sep 1 text was not Susan" ;
+    argo:negates ex:S2_identity_proposition ;
+    cco:ont00001808 ex:S2_response,
+        ex:Susan .
+
+ex:S2_response a fvo:ResponseAct,
+        owl:NamedIndividual ;
+    rdfs:label "S2 reply" ;
+    obo:BFO_0000199 ex:S2_response_time ;
+    rdfs:comment "Replies YES by text. The prompt names no one, so the reply states only that the purchase was made." ;
     cco:ont00001833 ex:Jackie ;
-    cco:ont00001921 ex:S2_card_number .
+    cco:ont00001986 ex:S2_purchase_confirmation .
 
-ex:S2_prompt a fvo:VerificationPrompt,
+ex:S2c_card_use a fvo:CardUseAct,
         owl:NamedIndividual ;
-    rdfs:label "S2 prompt (text): 'Did you make a purchase of $949 at an online store? Reply YES or NO.'" ;
-    cco:ont00001808 ex:S2_card_use .
+    rdfs:label "S2c grocery purchase (Jackie's own card)" ;
+    obo:BFO_0000055 ex:S2c_card_user_role ;
+    obo:BFO_0000199 ex:S2c_card_use_time ;
+    rdfs:comment "Control case: Jackie legitimately uses her own card. Ground truth: not fraud." ;
+    cco:ont00001833 ex:Jackie ;
+    cco:ont00001921 ex:S2c_card_number .
 
-ex:S2_purchase_denial a fvo:PurchaseDenial,
+ex:S2c_card_use_attribution a fvo:CardUseAttribution,
         owl:NamedIndividual ;
-    rdfs:label "S2 'I did not make this purchase'" ;
-    cco:ont00001808 ex:S2_card_use .
-
-ex:S2c_identity_proposition a fvo:IdentityProposition,
-        owl:NamedIndividual ;
-    rdfs:label "S2c: the respondent to the Aug 30 text was Jackie" ;
+    rdfs:label "S2c: Jackie made the Aug 30 grocery purchase" ;
     cco:ont00001808 ex:Jackie,
-        ex:S2c_response .
+        ex:S2c_card_use .
 
-ex:S2c_prompt a fvo:VerificationPrompt,
-        owl:NamedIndividual ;
-    rdfs:label "S2c prompt (text): 'Did you make a purchase of $612 at Grocery Store? Reply YES or NO.'" ;
-    cco:ont00001808 ex:S2c_card_use .
-
-ex:S3_card_use a fvo:CardUseAct,
-        owl:NamedIndividual ;
-    rdfs:label "S3 laptop purchase" ;
-    obo:BFO_0000055 ex:S3_card_user_role ;
-    obo:BFO_0000199 ex:S3_card_use_time ;
-    rdfs:comment "Ground truth: Dan made it." ;
-    cco:ont00001833 ex:Dan ;
-    cco:ont00001921 ex:S3_card_number .
-
-ex:S3_prompt a fvo:VerificationPrompt,
-        owl:NamedIndividual ;
-    rdfs:label "S3 prompt (call): 'Am I speaking with Dan? Did you make a $1,299 laptop purchase?'" ;
-    cco:ont00001808 ex:Dan,
-        ex:S3_card_use .
-
-ex:S3_purchase_denial a fvo:PurchaseDenial,
-        owl:NamedIndividual ;
-    rdfs:label "S3 'I did not make this purchase'" ;
-    rdfs:comment "Ground truth: false (first-party fraud)." ;
-    cco:ont00001808 ex:S3_card_use .
-
-ex:Susan a owl:NamedIndividual,
-        cco:ont00001262 ;
-    rdfs:label "Susan" ;
-    obo:BFO_0000196 ex:S2_cardholder_role .
-
-argo:statement a owl:Class ;
-    rdfs:label "statement"@en ;
+argo:languageact a owl:Class ;
+    rdfs:label "language act"@en ;
     obo:IAO_0000412 argo: ;
-    rdfs:subClassOf argo:sentencecontent ;
-    skos:definition "A sentence content that is the meaning of a declarative sentence in a language."@en .
+    rdfs:comment "Definition taken from the ArgO paper, which the ArgO OWL file does not include: Beverley, J., Otte, J. N., Franda, F., Guillon, J.-B., Donohue, B., Ruttenberg, A., & Schreiber, Y. 'ARGO: Arguments Ontology.' PhilArchive preprint, https://philarchive.org/rec/BEVAAO (section introducing the act classes, Figure 8)."@en ;
+    rdfs:subClassOf cco:ont00000005 ;
+    skos:definition "An intentional act involving language."@en .
 
 cco:ont00000402 a owl:Class ;
     rdfs:label "Act of Communication"@en ;
@@ -2052,6 +2789,16 @@ obo:BFO_0000018 a owl:Class ;
     skos:definition "(Elucidation) A zero-dimensional spatial region is one or a collection of more than one spatially disjoint points in space"@en ;
     skos:example "The spatial region occupied at some time instant by the North Pole"@en .
 
+obo:BFO_0000117 a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has occurrent part"@en ;
+    dc:identifier "202-BFO" ;
+    rdfs:domain obo:BFO_0000003 ;
+    rdfs:range obo:BFO_0000003 ;
+    owl:inverseOf obo:BFO_0000132 ;
+    skos:definition "b has occurrent part c =Def c occurrent part of b"@en ;
+    skos:example "Mary's life has occurrent part Mary's 5th birthday"@en .
+
 obo:BFO_0000141 a owl:Class ;
     rdfs:label "immaterial entity"@en ;
     dc:identifier "028-BFO" ;
@@ -2069,10 +2816,107 @@ obo:BFO_0000148 a owl:Class ;
     skos:definition "(Elucidation) A zero-dimensional temporal region is a temporal region that is a whole consisting of one or more separated temporal instants as parts"@en ;
     skos:example "A temporal region that is occupied by a process boundary; the moment at which a finger is detached in an industrial accident"@en .
 
-fvo:AnalystRole a owl:Class ;
-    rdfs:label "analyst role"@en ;
-    rdfs:subClassOf cco:ont00000984 ;
-    skos:definition "An occupation role that inheres in a person in virtue of their responsibility, as an employee of or agent for a card issuing institution, to investigate flagged card uses and decide on their disposition."@en .
+fvo:CardUseAttribution a owl:Class ;
+    rdfs:label "card use attribution"@en ;
+    rdfs:comment """Purchase confirmations and denials are first-person ('I made / did not make this purchase'), so
+their truth depends on who communicated them: Jackie's YES and Susan's later NO about the same purchase are
+both true. An attribution names the person, so it can be false even when every statement it rests on is
+true. It is what an analyst concludes, by an analyst inference, from a purchase confirmation together with
+an identity proposition about the reply. Example: a 'not fraud' outcome affirms that the cardholder made the card use (see CQ6).
+A negative conclusion ('Susan did not make the purchase') is not a separate class: it is an ArgO statement,
+about the same person and card use, that argo:negates the attribution. The same holds for negated identity
+propositions."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00001262 ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom fvo:CardUseAct ],
+        argo:statement ;
+    skos:definition "A statement that a particular person is the agent of a given card use."@en ;
+    skos:example "'Susan made the September 1 TV purchase.'"@en .
+
+ex:Bill a owl:NamedIndividual,
+        cco:ont00001262 ;
+    rdfs:label "Bill" ;
+    obo:BFO_0000196 ex:S1_card_user_role,
+        ex:S1_cardholder_role .
+
+ex:S1_identity_proposition a fvo:IdentityProposition,
+        owl:NamedIndividual ;
+    rdfs:label "S1: the respondent to the Sep 3 text was Bill" ;
+    cco:ont00001808 ex:Bill,
+        ex:S1_response .
+
+ex:S2_phone_on_file a fvo:ContactNumber,
+        owl:NamedIndividual ;
+    rdfs:label "Susan's original phone number" .
+
+ex:S2c_identity_proposition a fvo:IdentityProposition,
+        owl:NamedIndividual ;
+    rdfs:label "S2c: the respondent to the Aug 30 text was Jackie" ;
+    cco:ont00001808 ex:Jackie,
+        ex:S2c_response .
+
+ex:S3_card_use a fvo:CardUseAct,
+        owl:NamedIndividual ;
+    rdfs:label "S3 laptop purchase" ;
+    obo:BFO_0000055 ex:S3_card_user_role ;
+    obo:BFO_0000199 ex:S3_card_use_time ;
+    rdfs:comment "Ground truth: Dan made it." ;
+    cco:ont00001833 ex:Dan ;
+    cco:ont00001921 ex:S3_card_number .
+
+ex:S3_purchase_denial a fvo:PurchaseDenial,
+        owl:NamedIndividual ;
+    rdfs:label "S3 'I did not make this purchase'" ;
+    rdfs:comment "Ground truth: false (first-party fraud)." ;
+    cco:ont00001808 ex:S3_card_use .
+
+cco:ont00000686 a owl:Class ;
+    rdfs:label "Designative Information Content Entity"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Designative ICE"@en ;
+    skos:definition "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+obo:BFO_0000023 a owl:Class ;
+    rdfs:label "role"@en ;
+    dc:identifier "061-BFO" ;
+    rdfs:subClassOf obo:BFO_0000017 ;
+    skos:altLabel "externally-grounded realizable entity"@en ;
+    skos:definition "(Elucidation) A role b is a realizable entity such that b exists because there is some single bearer that is in some special physical, social, or institutional set of circumstances in which this bearer does not have to be & b is not such that, if it ceases to exist, then the physical make-up of the bearer is thereby changed"@en ;
+    skos:example "The priest role; the student role; the role of subject in a clinical trial; the role of a stone in marking a property boundary; the role of a boundary to demarcate two neighbouring administrative territories; the role of a building in serving as a military target"@en .
+
+obo:BFO_0000055 a owl:ObjectProperty ;
+    rdfs:label "realizes"@en ;
+    dc:identifier "059-BFO" ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range obo:BFO_0000017 ;
+    skos:definition "(Elucidation) realizes is a relation between a process b and realizable entity c such that c inheres in some d & for all t, if b has participant d then c exists & the type instantiated by b is correlated with the type instantiated by c"@en ;
+    skos:example "A balding process realizes a disposition to go bald; a studying process realizes a student role; a process of pumping blood realizes the pumping function of a heart"@en .
+
+obo:BFO_0000057 a owl:ObjectProperty ;
+    rdfs:label "has participant"@en ;
+    dc:identifier "248-BFO" ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ],
+        [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    skos:definition "p has participant c =Def c participates in p"@en ;
+    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
+
+fvo:CardholderRole a owl:Class ;
+    rdfs:label "cardholder role"@en ;
+    rdfs:comment "The account-opening act that creates this role is out of scope."@en ;
+    rdfs:subClassOf obo:IAO_0021008 ;
+    skos:definition "A deontic role, created when a card account is opened, borne by the person entitled to use the cards issued on that account."@en .
 
 fvo:PaymentCard a owl:Class ;
     rdfs:label "payment card"@en ;
@@ -2119,190 +2963,49 @@ fvo:VerificationAttempt a owl:Class ;
         cco:ont00000402 ;
     skos:definition "An act of communication, initiated on behalf of a card issuing institution, that sends a verification prompt by call or text message to the contact number on file."@en .
 
-ex:S1_identity_proposition a fvo:IdentityProposition,
-        owl:NamedIndividual ;
-    rdfs:label "S1: the respondent to the Sep 3 text was Bill" ;
-    cco:ont00001808 ex:Bill,
-        ex:S1_response .
+ex:Greg a owl:NamedIndividual,
+        cco:ont00001262 ;
+    rdfs:label "Greg" ;
+    obo:BFO_0000196 ex:Greg_analyst_role ;
+    rdfs:comment "fraud analyst" .
 
 ex:S1_purchase_confirmation a fvo:PurchaseConfirmation,
         owl:NamedIndividual ;
     rdfs:label "S1 'I made this purchase'" ;
     cco:ont00001808 ex:S1_card_use .
 
-ex:S2_dispute_identity_proposition a fvo:IdentityProposition,
+ex:S2_account_record a fvo:AccountRecord,
         owl:NamedIndividual ;
-    rdfs:label "S2 dispute: 'This is Susan' (the caller is Susan)" ;
-    cco:ont00001808 ex:S2_dispute,
-        ex:Susan .
+    rdfs:label "Susan's account record" ;
+    obo:BFO_0000178 ex:S2_new_phone_on_file,
+        ex:S2_phone_on_file ;
+    cco:ont00001808 ex:S2_cardholder_role .
 
-ex:S2_purchase_confirmation a fvo:PurchaseConfirmation,
+ex:S2_card_use a fvo:CardUseAct,
         owl:NamedIndividual ;
-    rdfs:label "S2 'I made this purchase'" ;
-    cco:ont00001808 ex:S2_card_use .
+    rdfs:label "S2 TV purchase online" ;
+    obo:BFO_0000055 ex:S2_card_user_role ;
+    obo:BFO_0000199 ex:S2_card_use_time ;
+    rdfs:comment "Ground truth: Jackie made it. Jackie's YES ('I made this purchase') and Susan's later dispute ('I did not') are both true; Greg's conclusion that Susan made it is false." ;
+    cco:ont00001833 ex:Jackie ;
+    cco:ont00001921 ex:S2_card_number .
 
 ex:S2c_purchase_confirmation a fvo:PurchaseConfirmation,
         owl:NamedIndividual ;
     rdfs:label "S2c 'I made this purchase'" ;
     cco:ont00001808 ex:S2c_card_use .
 
+ex:S3_card_use_attribution a fvo:CardUseAttribution,
+        owl:NamedIndividual ;
+    rdfs:label "S3: Dan made the Oct 8 laptop purchase" ;
+    cco:ont00001808 ex:Dan,
+        ex:S3_card_use .
+
 ex:S3_dispute_identity_proposition a fvo:IdentityProposition,
         owl:NamedIndividual ;
     rdfs:label "S3 dispute: 'This is Dan' (the caller is Dan)" ;
     cco:ont00001808 ex:Dan,
         ex:S3_dispute .
-
-ex:Sherri a owl:NamedIndividual,
-        cco:ont00001262 ;
-    rdfs:label "Sherri" ;
-    obo:BFO_0000196 ex:Sherri_analyst_role ;
-    rdfs:comment "disputes analyst" .
-
-ex:Tom_analyst_role a fvo:AnalystRole,
-        owl:NamedIndividual ;
-    rdfs:label "Tom's analyst role" .
-
-cco:ont00000686 a owl:Class ;
-    rdfs:label "Designative Information Content Entity"@en ;
-    rdfs:subClassOf cco:ont00000958 ;
-    skos:altLabel "Designative ICE"@en ;
-    skos:definition "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
-
-obo:BFO_0000023 a owl:Class ;
-    rdfs:label "role"@en ;
-    dc:identifier "061-BFO" ;
-    rdfs:subClassOf obo:BFO_0000017 ;
-    skos:altLabel "externally-grounded realizable entity"@en ;
-    skos:definition "(Elucidation) A role b is a realizable entity such that b exists because there is some single bearer that is in some special physical, social, or institutional set of circumstances in which this bearer does not have to be & b is not such that, if it ceases to exist, then the physical make-up of the bearer is thereby changed"@en ;
-    skos:example "The priest role; the student role; the role of subject in a clinical trial; the role of a stone in marking a property boundary; the role of a boundary to demarcate two neighbouring administrative territories; the role of a building in serving as a military target"@en .
-
-obo:BFO_0000057 a owl:ObjectProperty ;
-    rdfs:label "has participant"@en ;
-    dc:identifier "248-BFO" ;
-    rdfs:domain obo:BFO_0000015 ;
-    rdfs:range [ a owl:Class ;
-            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
-                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
-                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ],
-        [ a owl:Class ;
-            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
-                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
-                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
-    rdfs:subPropertyOf owl:topObjectProperty ;
-    skos:definition "p has participant c =Def c participates in p"@en ;
-    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
-
-obo:IAO_0020024 a owl:Class ;
-    rdfs:label "credential role"@en ;
-    obo:IAO_0000115 "A role that inheres in a concretization of an identity document and is realized by an authentication process."@en ;
-    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> ;
-    rdfs:comment "The d-acts OWL axiom places this role in the bearer of the concretization (here: the payment card), which is how the FVO uses it."@en ;
-    rdfs:subClassOf obo:BFO_0000023 .
-
-fvo:CardUserRole a owl:Class ;
-    rdfs:label "card user role"@en ;
-    rdfs:comment """Not a deontic role: bearing it carries no entitlement. Whether a card use is authorized is a matter of
-whether the bearer of the realized card user role also bears the cardholder role for the account
-designated by the card number used. 'has realization' is restricted with 'only' because a role may exist unrealized."""@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom fvo:CardUseAct ;
-            owl:onProperty obo:BFO_0000054 ],
-        obo:BFO_0000023 ;
-    skos:definition "A role borne by an agent in virtue of having access to a payment card or its card number, and realized in a card use act of which that agent is the agent."@en .
-
-fvo:CardholderRole a owl:Class ;
-    rdfs:label "cardholder role"@en ;
-    rdfs:comment "The account-opening act that creates this role is out of scope."@en ;
-    rdfs:subClassOf obo:IAO_0021008 ;
-    skos:definition "A deontic role, created when a card account is opened, borne by the person entitled to use the cards issued on that account."@en .
-
-fvo:VerificationPrompt a owl:Class ;
-    rdfs:label "verification prompt"@en ;
-    rdfs:comment """The content the attempt aims to concretize in its recipient (cf. CCO Act of Communication). It links
-the attempt to the card use it asks about independently of any reply, so unanswered attempts and replies
-about the wrong purchase remain queryable. It is about the card use, not about the model's fraud score:
-the ML flag stays out of scope.
-A prompt that names the person ('Am I speaking with Dan?') is also about that person. A YES to such a
-prompt states the respondent's identity; a YES to a prompt that names no one does not, and identity is
-then an analyst's inference (see identity proposition)."""@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001808 ;
-            owl:someValuesFrom fvo:CardUseAct ],
-        cco:ont00000958 ;
-    skos:definition "An information content entity, output of a verification attempt, that asks whether a given card use was made by the cardholder."@en ;
-    skos:example "The content of the text 'Did you make a $899 purchase at Electronics Store? Reply YES or NO.'"@en .
-
-ex:S2_new_phone_on_file a fvo:ContactNumber,
-        owl:NamedIndividual ;
-    rdfs:label "number Jackie added" .
-
-ex:S3_identity_proposition a fvo:IdentityProposition,
-        owl:NamedIndividual ;
-    rdfs:label "S3: 'Yes, this is Dan' (the respondent on the Oct 8 call is Dan)" ;
-    cco:ont00001808 ex:Dan,
-        ex:S3_response .
-
-argo:actofaccepting a owl:Class ;
-    rdfs:label "act of accepting"@en ;
-    obo:IAO_0000412 argo: ;
-    rdfs:subClassOf argo:languageact ;
-    owl:disjointWith argo:actofaffirming ;
-    skos:altLabel "supposing"@en ;
-    skos:definition "A language act in which an agent entertains a sentence content as true or false, regardless of belief, evidence, or rationality constraints."@en .
-
-argo:sentencecontent a owl:Class ;
-    rdfs:label "sentence content"@en ;
-    obo:IAO_0000412 argo: ;
-    rdfs:comment "ArgO editor's note (abridged): the definition is designed to leave open whether a sentence content is conveyed in a form other than a sentence in a language, for instance a stop sign."@en ;
-    rdfs:subClassOf cco:ont00000958 ;
-    skos:definition "An information content entity representing the propositional meaning of a sentence."@en .
-
-cco:ont00000005 a owl:Class ;
-    rdfs:label "Act"@en ;
-    rdfs:subClassOf obo:BFO_0000015 ;
-    skos:definition "A Process in which at least one Agent plays a causative role."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
-
-cco:ont00000958 a owl:Class ;
-    rdfs:label "Information Content Entity"@en ;
-    rdfs:subClassOf obo:BFO_0000031 ;
-    skos:altLabel "ICE"@en ;
-    skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ;
-    skos:scopeNote "Information Content Entity is here intended to be a class of Entities whose instances are the informational content of Information Bearing Entities. For example, three instances of information bearers -- such as a bar chart, color-coded map, and a written report -- each of which lists the GDP of Countries for the year 2010 are each different carriers of the same information content. It is this content that is generically dependent upon its carrier. This treatment of Informational Content Entity (cf. the Information Artifact Ontology) leads to a principle of subtyping based upon the relationship that ICE's have with the Entity they are about rather than characteristics such as format, language, measurement scale, or media. The latter are treated here as being Qualities of bearers."@en ;
-    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000030" ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
-
-cco:ont00001833 a owl:ObjectProperty ;
-    rdfs:label "has agent"@en ;
-    rdfs:domain obo:BFO_0000015 ;
-    rdfs:range cco:ont00001017 ;
-    rdfs:subPropertyOf obo:BFO_0000057 ;
-    skos:definition "x has agent y =Def y agent in x."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
-
-cco:ont00001921 a owl:ObjectProperty ;
-    rdfs:label "has input"@en ;
-    rdfs:domain obo:BFO_0000015 ;
-    rdfs:range [ a owl:Class ;
-            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
-                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
-                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
-    rdfs:subPropertyOf obo:BFO_0000057 ;
-    skos:definition "x has input y =Def y is input of x."@en ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
-
-cco:ont00001986 a owl:ObjectProperty ;
-    rdfs:label "has output"@en ;
-    rdfs:domain obo:BFO_0000015 ;
-    rdfs:range [ a owl:Class ;
-            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
-                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
-                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
-    rdfs:subPropertyOf obo:BFO_0000057 ;
-    skos:definition "x has output y =Def y is output of x."@en ;
-    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=IPO_model&oldid=1024398398"^^xsd:anyURI ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
 obo:BFO_0000011 a owl:Class ;
     rdfs:label "spatiotemporal region"@en ;
@@ -2365,6 +3068,13 @@ obo:BFO_0000176 a owl:ObjectProperty ;
     skos:example "Milk teeth continuant part of human; surgically removed tumour continuant part of organism"@en ;
     skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
 
+obo:IAO_0020024 a owl:Class ;
+    rdfs:label "credential role"@en ;
+    obo:IAO_0000115 "A role that inheres in a concretization of an identity document and is realized by an authentication process."@en ;
+    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> ;
+    rdfs:comment "The d-acts OWL axiom places this role in the bearer of the concretization (here: the payment card), which is how the FVO uses it."@en ;
+    rdfs:subClassOf obo:BFO_0000023 .
+
 fvo:AccountRecord a owl:Class ;
     rdfs:label "account record"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
@@ -2376,24 +3086,50 @@ fvo:AccountRecord a owl:Class ;
         cco:ont00000853 ;
     skos:definition "A descriptive information content entity maintained by a card issuer that is about a cardholder role and has the contact numbers on file as parts."@en .
 
-fvo:CardNumber a owl:Class ;
-    rdfs:label "card number"@en ;
-    rdfs:comment "The card number can be concretized apart from the card (e.g. entered online), which is why card-not-present use needs no physical card."@en ;
+fvo:AnalystRole a owl:Class ;
+    rdfs:label "analyst role"@en ;
+    rdfs:subClassOf cco:ont00000984 ;
+    skos:definition "An occupation role that inheres in a person in virtue of their responsibility, as an employee of or agent for a card issuing institution, to investigate flagged card uses and decide on their disposition."@en .
+
+fvo:CardUserRole a owl:Class ;
+    rdfs:label "card user role"@en ;
+    rdfs:comment """Not a deontic role: bearing it carries no entitlement. Whether a card use is authorized is a matter of
+whether the bearer of the realized card user role also bears the cardholder role for the account
+designated by the card number used. 'has realization' is restricted with 'only' because a role may exist unrealized."""@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001916 ;
-            owl:someValuesFrom fvo:AccountRecord ],
-        cco:ont00000686 ;
-    skos:definition "A designative information content entity that designates a card account record and is carried by a payment card."@en .
+            owl:allValuesFrom fvo:CardUseAct ;
+            owl:onProperty obo:BFO_0000054 ],
+        obo:BFO_0000023 ;
+    skos:definition "A role borne by an agent in virtue of having access to a payment card or its card number, and realized in a card use act of which that agent is the agent."@en .
+
+fvo:CaseReview a owl:Class ;
+    rdfs:label "case review"@en ;
+    rdfs:comment """Groups one analyst's acts on one occasion. It is not itself an act of accepting, inferring or affirming:
+it contains them. An input to an inference counts as accepted (a supposition) when an act of accepting in the SAME
+review took it up (see CQ9). One analyst per review: when a second analyst takes up the case (Sherri after Greg),
+that is a separate review. The two reviews are connected only through the sentence contents both of them rate (see CQ3).
+The review occupies a temporal interval whose first instant is the start of its earliest part."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom cco:ont00001262 ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000055 ;
+            owl:someValuesFrom fvo:AnalystRole ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom fvo:VerificationDetermination ],
+        cco:ont00000005 ;
+    skos:definition "An act in which one analyst, realizing an analyst role, works a flagged card use or a dispute, and which has as occurrent parts that analyst's acceptances, inferences, authentications and determination on it."@en .
 
 fvo:IdentityProposition a owl:Class ;
     rdfs:label "identity proposition"@en ;
     rdfs:comment """Separates what a respondent said from what an analyst inferred. When a respondent states who they are
 (answering 'Am I speaking with Dan?', or identifying themselves on a dispute call), the proposition is an
-output of the respondent's act. When a respondent only answers a prompt that names no one, it is not: the
-proposition is an output of the analyst's acceptance, so no words are attributed to the respondent. Either
+output of the respondent's act. When a respondent only answers a prompt that names no one, it is not. In that case, the
+proposition is the output of an analyst inference from the account record (the reply came from a number on
+file for the account), so no words are attributed to the respondent. Either
 way, later determinations can reassess the same individual proposition. It is true when the person it is
-about is the agent of the act it is about (see CQ6). Replaces 'identity claim' (Presentation 2), which
-modeled a tacit claim as an output of the reply."""@en ;
+about is the agent of the act it is about (see CQ6)."""@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001808 ;
             owl:someValuesFrom cco:ont00001262 ],
@@ -2403,6 +3139,87 @@ modeled a tacit claim as an output of the reply."""@en ;
         argo:statement ;
     skos:definition "A statement that a particular person is the agent of a given act of communication."@en ;
     skos:example "'The respondent to the September 1 text was Susan.'"@en .
+
+fvo:VerificationPrompt a owl:Class ;
+    rdfs:label "verification prompt"@en ;
+    rdfs:comment """The content the attempt aims to concretize in its recipient (cf. CCO Act of Communication). It links
+the attempt to the card use it asks about independently of any reply, so unanswered attempts and replies
+about the wrong purchase remain queryable. It is about the card use, not about the model's fraud score:
+the ML flag stays out of scope.
+A prompt that names the person ('Am I speaking with Dan?') is also about that person. A YES to such a
+prompt states the respondent's identity; a YES to a prompt that names no one does not, and identity is
+then an analyst's inference (see identity proposition).
+The prompt is a question, so it is neither true nor false: it gives the reply its meaning (a YES is a
+confirmation of the card use the prompt is about) but it is not an input to an analyst's acceptance or
+determination, which take up and affirm only sentence contents."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom fvo:CardUseAct ],
+        cco:ont00000958 ;
+    skos:definition "An information content entity, output of a verification attempt, that asks whether a given card use was made by the cardholder."@en ;
+    skos:example "The content of the text 'Did you make a $899 purchase at Electronics Store? Reply YES or NO.'"@en .
+
+ex:Greg_analyst_role a fvo:AnalystRole,
+        owl:NamedIndividual ;
+    rdfs:label "Greg's analyst role" .
+
+ex:S2_card_use_attribution a fvo:CardUseAttribution,
+        owl:NamedIndividual ;
+    rdfs:label "S2: Susan made the Sep 1 TV purchase" ;
+    cco:ont00001808 ex:S2_card_use,
+        ex:Susan .
+
+ex:S2_purchase_denial a fvo:PurchaseDenial,
+        owl:NamedIndividual ;
+    rdfs:label "S2 'I did not make this purchase'" ;
+    cco:ont00001808 ex:S2_card_use .
+
+ex:S3_identity_proposition a fvo:IdentityProposition,
+        owl:NamedIndividual ;
+    rdfs:label "S3: 'Yes, this is Dan' (the respondent on the Oct 8 call is Dan)" ;
+    cco:ont00001808 ex:Dan,
+        ex:S3_response .
+
+argo:statement a owl:Class ;
+    rdfs:label "statement"@en ;
+    obo:IAO_0000412 argo: ;
+    rdfs:subClassOf argo:sentencecontent ;
+    skos:definition "A sentence content that is the meaning of a declarative sentence in a language."@en .
+
+cco:ont00000005 a owl:Class ;
+    rdfs:label "Act"@en ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    skos:definition "A Process in which at least one Agent plays a causative role."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+cco:ont00000958 a owl:Class ;
+    rdfs:label "Information Content Entity"@en ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    skos:altLabel "ICE"@en ;
+    skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ;
+    skos:scopeNote "Information Content Entity is here intended to be a class of Entities whose instances are the informational content of Information Bearing Entities. For example, three instances of information bearers -- such as a bar chart, color-coded map, and a written report -- each of which lists the GDP of Countries for the year 2010 are each different carriers of the same information content. It is this content that is generically dependent upon its carrier. This treatment of Informational Content Entity (cf. the Information Artifact Ontology) leads to a principle of subtyping based upon the relationship that ICE's have with the Entity they are about rather than characteristics such as format, language, measurement scale, or media. The latter are treated here as being Qualities of bearers."@en ;
+    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000030" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001921 a owl:ObjectProperty ;
+    rdfs:label "has input"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    skos:definition "x has input y =Def y is input of x."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+fvo:CardNumber a owl:Class ;
+    rdfs:label "card number"@en ;
+    rdfs:comment "The card number can be concretized apart from the card (e.g. entered online), which is why card-not-present use needs no physical card."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001916 ;
+            owl:someValuesFrom fvo:AccountRecord ],
+        cco:ont00000686 ;
+    skos:definition "A designative information content entity that designates a card account record and is carried by a payment card."@en .
 
 fvo:VerificationDetermination a owl:Class ;
     rdfs:label "verification determination"@en ;
@@ -2432,22 +3249,54 @@ ex:Jackie a owl:NamedIndividual,
         ex:S2c_card_user_role,
         ex:S2c_cardholder_role .
 
+ex:S2_dispute_identity_proposition a fvo:IdentityProposition,
+        owl:NamedIndividual ;
+    rdfs:label "S2 dispute: 'This is Susan' (the caller is Susan)" ;
+    cco:ont00001808 ex:S2_dispute,
+        ex:Susan .
+
 ex:S2_identity_proposition a fvo:IdentityProposition,
         owl:NamedIndividual ;
     rdfs:label "S2: the respondent to the Sep 1 text was Susan" ;
     cco:ont00001808 ex:S2_response,
         ex:Susan .
 
+ex:S2_purchase_confirmation a fvo:PurchaseConfirmation,
+        owl:NamedIndividual ;
+    rdfs:label "S2 'I made this purchase'" ;
+    cco:ont00001808 ex:S2_card_use .
+
 ex:S3_purchase_confirmation a fvo:PurchaseConfirmation,
         owl:NamedIndividual ;
     rdfs:label "S3 'I made this purchase'" ;
     cco:ont00001808 ex:S3_card_use .
 
-ex:Tom a owl:NamedIndividual,
-        cco:ont00001262 ;
-    rdfs:label "Tom" ;
-    obo:BFO_0000196 ex:Tom_analyst_role ;
-    rdfs:comment "fraud analyst" .
+argo:sentencecontent a owl:Class ;
+    rdfs:label "sentence content"@en ;
+    obo:IAO_0000412 argo: ;
+    rdfs:comment "ArgO editor's note (abridged): the definition is designed to leave open whether a sentence content is conveyed in a form other than a sentence in a language, for instance a stop sign."@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:definition "An information content entity representing the propositional meaning of a sentence."@en .
+
+cco:ont00001833 a owl:ObjectProperty ;
+    rdfs:label "has agent"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range cco:ont00001017 ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    skos:definition "x has agent y =Def y agent in x."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00001986 a owl:ObjectProperty ;
+    rdfs:label "has output"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    skos:definition "x has output y =Def y is output of x."@en ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=IPO_model&oldid=1024398398"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
 
 obo:BFO_0000002 a owl:Class ;
     rdfs:label "continuant"@en ;
@@ -2460,39 +3309,25 @@ obo:BFO_0000002 a owl:Class ;
     skos:definition "(Elucidation) A continuant is an entity that persists, endures, or continues to exist through time while maintaining its identity"@en ;
     skos:example "A human being; a tennis ball; a cave; a region of space; someone's temperature"@en .
 
-fvo:CardUseAct a owl:Class ;
-    rdfs:label "card use act"@en ;
-    rdfs:comment "The agent is restricted to CCO Agent rather than Person so that automated purchases are not excluded."@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001921 ;
-            owl:someValuesFrom fvo:CardNumber ],
-        [ a owl:Restriction ;
-            owl:onProperty obo:BFO_0000055 ;
-            owl:someValuesFrom fvo:CardUserRole ],
-        [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom cco:ont00001017 ],
-        cco:ont00000005 ;
-    skos:definition "An act in which an agent uses a card number to request payment for a purchase."@en .
-
 fvo:ContactNumber a owl:Class ;
     rdfs:label "contact number"@en ;
     rdfs:subClassOf cco:ont00000686 ;
     skos:definition "A designative information content entity, part of an account record, that designates the telephone line the issuer uses to reach the cardholder."@en .
 
-cco:ont00001808 a owl:ObjectProperty ;
-    rdfs:label "is about"@en ;
-    rdfs:domain cco:ont00000958 ;
-    rdfs:range obo:BFO_0000001 ;
-    rdfs:subPropertyOf owl:topObjectProperty ;
-    skos:definition "x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y."@en ;
-    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000136" ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+ex:S2_new_phone_on_file a fvo:ContactNumber,
+        owl:NamedIndividual ;
+    rdfs:label "number Jackie added" .
+
+argo:actofaccepting a owl:Class ;
+    rdfs:label "act of accepting"@en ;
+    obo:IAO_0000412 argo: ;
+    rdfs:subClassOf argo:languageact ;
+    skos:altLabel "supposing"@en ;
+    skos:definition "A language act in which an agent entertains a sentence content as true or false, regardless of belief, evidence, or rationality constraints."@en .
 
 obo:BFO_0000001 a owl:Class ;
     rdfs:label "entity"@en ;
     dc:identifier "001-BFO" ;
-    rdfs:subClassOf owl:Thing ;
     skos:definition "(Elucidation) An entity is anything that exists or has existed or will exist"@en ;
     skos:example "Julius Caesar; the Second World War; your body mass index; Verdi's Requiem"@en .
 
@@ -2508,6 +3343,16 @@ obo:BFO_0000140 a owl:Class ;
         obo:BFO_0000141 ;
     skos:definition "(Elucidation) A continuant fiat boundary b is an immaterial entity that is of zero, one or two dimensions & such that there is no time t when b has a spatial region as continuant part & whose location is determined in relation to some material entity"@en ;
     skos:example "As for fiat point, fiat line, fiat surface"@en .
+
+ex:Sherri_analyst_role a fvo:AnalystRole,
+        owl:NamedIndividual ;
+    rdfs:label "Sherri's analyst role" .
+
+ex:Susan a owl:NamedIndividual,
+        cco:ont00001262 ;
+    rdfs:label "Susan" ;
+    obo:BFO_0000196 ex:S2_cardholder_role,
+        ex:S2r_card_user_role .
 
 obo:BFO_0000035 a owl:Class ;
     rdfs:label "process boundary"@en ;
@@ -2530,6 +3375,36 @@ obo:BFO_0000035 a owl:Class ;
     skos:definition "p is a process boundary =Def p is a temporal part of a process & p has no proper temporal parts"@en ;
     skos:example "The boundary between the 2nd and 3rd year of your life"@en .
 
+fvo:CardUseAct a owl:Class ;
+    rdfs:label "card use act"@en ;
+    rdfs:comment "The agent is restricted to CCO Agent rather than Person so that automated purchases are not excluded."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom fvo:CardNumber ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000055 ;
+            owl:someValuesFrom fvo:CardUserRole ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom cco:ont00001017 ],
+        cco:ont00000005 ;
+    skos:definition "An act in which an agent uses a card number to request payment for a purchase."@en .
+
+ex:Sherri a owl:NamedIndividual,
+        cco:ont00001262 ;
+    rdfs:label "Sherri" ;
+    obo:BFO_0000196 ex:Sherri_analyst_role ;
+    rdfs:comment "disputes analyst" .
+
+cco:ont00001808 a owl:ObjectProperty ;
+    rdfs:label "is about"@en ;
+    rdfs:domain cco:ont00000958 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    skos:definition "x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y."@en ;
+    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000136" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
 obo:BFO_0000031 a owl:Class ;
     rdfs:label "generically dependent continuant"@en ;
     dc:identifier "074-BFO" ;
@@ -2537,6 +3412,13 @@ obo:BFO_0000031 a owl:Class ;
     skos:altLabel "g-dependent continuant"@en ;
     skos:definition "(Elucidation) A generically dependent continuant is an entity that exists in virtue of the fact that there is at least one of what may be multiple copies which is the content or the pattern that multiple copies would share"@en ;
     skos:example "The pdf file on your laptop; the pdf file that is a copy thereof on my laptop; the sequence of this protein molecule; the sequence that is a copy thereof in that protein molecule; the content that is shared by a string of dots and dashes written on a page and the transmitted Morse code signal; the content of a sentence; an engineering blueprint"@en .
+
+argo:actofinferring a owl:Class ;
+    rdfs:label "act of inferring"@en ;
+    obo:IAO_0000412 argo: ;
+    rdfs:subClassOf argo:languageact ;
+    skos:altLabel "inferring"@en ;
+    skos:definition "A language act where a conclusion is drawn from one or more premises or suppositions."@en .
 
 obo:BFO_0000008 a owl:Class ;
     rdfs:label "temporal region"@en ;
@@ -2551,14 +3433,6 @@ obo:BFO_0000008 a owl:Class ;
     skos:definition "(Elucidation) A temporal region is an occurrent over which processes can unfold"@en ;
     skos:example "As for zero-dimensional temporal region and one-dimensional temporal region"@en .
 
-cco:ont00001262 a owl:Class ;
-    rdfs:label "Person"@en ;
-    rdfs:subClassOf cco:ont00000562 ;
-    skos:altLabel "Human"@en ;
-    skos:definition "An Animal that is a member of the species Homo sapiens."@en ;
-    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Human&oldid=1063145185"^^xsd:anyURI ;
-    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
-
 obo:BFO_0000178 a owl:ObjectProperty ;
     rdfs:label "has continuant part"@en ;
     dc:identifier "271-BFO" ;
@@ -2567,17 +3441,23 @@ obo:BFO_0000178 a owl:ObjectProperty ;
     skos:definition "b has continuant part c =Def c continuant part of b"@en ;
     skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
 
-fvo:ConfidenceMeasurement a owl:Class ;
-    rdfs:label "confidence measurement"@en ;
-    rdfs:comment """Scale (recorded with fvo:has_confidence_rank on the case record entry that carries the measurement):
-+2 confident true; +1 likely true; -1 likely false; -2 confident false.
-There is no 0: an analyst who is undecided has only accepted the content, not affirmed it.
-A positive rank corresponds to CPO's 'representation that is believed'."""@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001811 ;
-            owl:someValuesFrom argo:sentencecontent ],
-        cco:ont00001010 ;
-    skos:definition "An ordinal measurement that ranks how strongly, and in which direction, an analyst holds a sentence content to be true."@en .
+ex:Tom a owl:NamedIndividual,
+        cco:ont00001262 ;
+    rdfs:label "Tom" ;
+    obo:BFO_0000196 ex:Tom_analyst_role ;
+    rdfs:comment "fraud analyst" .
+
+ex:Tom_analyst_role a fvo:AnalystRole,
+        owl:NamedIndividual ;
+    rdfs:label "Tom's analyst role" .
+
+cco:ont00001262 a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:subClassOf cco:ont00000562 ;
+    skos:altLabel "Human"@en ;
+    skos:definition "An Animal that is a member of the species Homo sapiens."@en ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Human&oldid=1063145185"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
 
 obo:BFO_0000020 a owl:Class ;
     rdfs:label "specifically dependent continuant"@en ;
@@ -2606,8 +3486,7 @@ obo:BFO_0000040 a owl:Class ;
             owl:onProperty obo:BFO_0000178 ],
         obo:BFO_0000004 ;
     owl:disjointWith obo:BFO_0000141 ;
-    skos:definition "(Elucidation) A material entity is an independent continuant has some portion of matter as continuant part"@en,
-        "(Elucidation) A material entity is an independent continuant that at all times at which it exists has some portion of matter as continuant part"@en ;
+    skos:definition "(Elucidation) A material entity is an independent continuant that at all times at which it exists has some portion of matter as continuant part"@en ;
     skos:example "A human being; the undetached arm of a human being; an aggregate of human beings"@en .
 
 obo:BFO_0000004 a owl:Class ;
@@ -2637,6 +3516,18 @@ obo:BFO_0000015 a owl:Class ;
     skos:altLabel "event"@en ;
     skos:definition "(Elucidation) p is a process means p is an occurrent that has some temporal proper part and for some time t, p has some material entity as participant"@en ;
     skos:example "An act of selling; the life of an organism; a process of sleeping; a process of cell-division; a beating of the heart; a process of meiosis; the taxiing of an aircraft; the programming of a computer"@en .
+
+fvo:ConfidenceMeasurement a owl:Class ;
+    rdfs:label "confidence measurement"@en ;
+    rdfs:comment """Scale (recorded with fvo:has_confidence_rank on the case record entry that carries the measurement):
++2 confident true; +1 likely true; -1 likely false; -2 confident false.
+There is no 0: an analyst who is undecided has only accepted the content, not affirmed it.
+A positive rank corresponds to CPO's 'representation that is believed'."""@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001811 ;
+            owl:someValuesFrom argo:sentencecontent ],
+        cco:ont00001010 ;
+    skos:definition "An ordinal measurement that ranks how strongly, and in which direction, an analyst holds a sentence content to be true."@en .
 
 obo:BFO_0000006 a owl:Class ;
     rdfs:label "spatial region"@en ;
@@ -2694,4 +3585,7 @@ cco:ont00000253 a owl:Class ;
 
 [] a owl:AllDisjointClasses ;
     owl:members ( obo:BFO_0000142 obo:BFO_0000146 obo:BFO_0000147 ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( argo:actofaccepting argo:actofaffirming argo:actofinferring ) .
 

@@ -22,11 +22,11 @@
 #   cco:ont00001010  Ordinal Measurement ICE cco:ont00001811  is an ordinal measurement of
 #   cco:ont00001921  has input               cco:ont00001986  has output
 #   cco:ont00001833  has agent               cco:ont00001808  is about
-#   cco:ont00001916  designates
+#   cco:ont00001916  designates              obo:BFO_0000117  has occurrent part
 
 <http://www.example.org/fvo> a owl:Ontology ;
-    owl:versionIRI <http://www.example.org/fvo/2026-12-07> ;
-    owl:versionInfo "2026-12-07 (PHI 579 Final Project)" ;
+    owl:versionIRI <http://www.example.org/fvo/2026-12-10> ;
+    owl:versionInfo "2026-12-10 (PHI 579 Final Project)" ;
     dct:title "Fraud Verification Ontology (FVO)"@en ;
     dct:creator "Ian Reinl" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -113,10 +113,11 @@ is on file for several accounts. 'has participant' is used rather than 'has inpu
 content does not change; what changes is its bearer. Versioning the record (input = record before the
 change, output = record after) is the next step.
 Contact numbers are not time-indexed. 'Account record has continuant part contact number' means the
-number has at some time been on file. Whether a number was on file for an account at time t is derived
-from that account's change acts: it was on file at t if no change act on the account before t had it as
-input, and it was either never the output of a change act on the account or was the output of one before
-t (see CQ7)."""@en .
+number has at some time been on file. Which number was on file for an account at time t is derived from
+that account's change acts, assuming one contact number on file at a time: if the account has a change act
+before t, the number on file is the output of the most recent one; if it has none before t, the number on
+file is the input of its earliest change act (or, if it has no change acts at all, the number in the record).
+This handles a number that is replaced and later restored (see CQ7)."""@en .
 
 fvo:VerificationAttempt a owl:Class ;
     rdfs:label "verification attempt"@en ;
@@ -138,7 +139,10 @@ about the wrong purchase remain queryable. It is about the card use, not about t
 the ML flag stays out of scope.
 A prompt that names the person ('Am I speaking with Dan?') is also about that person. A YES to such a
 prompt states the respondent's identity; a YES to a prompt that names no one does not, and identity is
-then an analyst's inference (see identity proposition)."""@en .
+then an analyst's inference (see identity proposition).
+The prompt is a question, so it is neither true nor false: it gives the reply its meaning (a YES is a
+confirmation of the card use the prompt is about) but it is not an input to an analyst's acceptance or
+determination, which take up and affirm only sentence contents."""@en .
 
 ########################################################################
 # 3. What respondents say: statements and sentence contents
@@ -167,11 +171,11 @@ fvo:IdentityProposition a owl:Class ;
     skos:example "'The respondent to the September 1 text was Susan.'"@en ;
     rdfs:comment """Separates what a respondent said from what an analyst inferred. When a respondent states who they are
 (answering 'Am I speaking with Dan?', or identifying themselves on a dispute call), the proposition is an
-output of the respondent's act. When a respondent only answers a prompt that names no one, it is not: the
-proposition is an output of the analyst's acceptance, so no words are attributed to the respondent. Either
+output of the respondent's act. When a respondent only answers a prompt that names no one, it is not. In that case, the
+proposition is the output of an analyst inference from the account record (the reply came from a number on
+file for the account), so no words are attributed to the respondent. Either
 way, later determinations can reassess the same individual proposition. It is true when the person it is
-about is the agent of the act it is about (see CQ6). Replaces 'identity claim' (Presentation 2), which
-modeled a tacit claim as an output of the reply."""@en .
+about is the agent of the act it is about (see CQ6)."""@en .
 
 fvo:PurchaseConfirmation a owl:Class ;
     rdfs:label "purchase confirmation"@en ;
@@ -189,6 +193,22 @@ fvo:PurchaseDenial a owl:Class ;
     skos:example "The content of a 'NO' reply to 'Did you make this purchase?', or of a dispute call."@en ;
     rdfs:comment "The negative counterpart of purchase confirmation."@en .
 
+fvo:CardUseAttribution a owl:Class ;
+    rdfs:label "card use attribution"@en ;
+    rdfs:subClassOf argo:statement ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001808 ; owl:someValuesFrom fvo:CardUseAct ] ;
+    skos:definition "A statement that a particular person is the agent of a given card use."@en ;
+    skos:example "'Susan made the September 1 TV purchase.'"@en ;
+    rdfs:comment """Purchase confirmations and denials are first-person ('I made / did not make this purchase'), so
+their truth depends on who communicated them: Jackie's YES and Susan's later NO about the same purchase are
+both true. An attribution names the person, so it can be false even when every statement it rests on is
+true. It is what an analyst concludes, by an analyst inference, from a purchase confirmation together with
+an identity proposition about the reply. Example: a 'not fraud' outcome affirms that the cardholder made the card use (see CQ6).
+A negative conclusion ('Susan did not make the purchase') is not a separate class: it is an ArgO statement,
+about the same person and card use, that argo:negates the attribution. The same holds for negated identity
+propositions."""@en .
+
 ########################################################################
 # 4. What analysts do with those statements
 ########################################################################
@@ -198,15 +218,48 @@ fvo:AnalystRole a owl:Class ;
     rdfs:subClassOf cco:ont00000984 ;   # Occupation Role
     skos:definition "An occupation role that inheres in a person in virtue of their responsibility, as an employee of or agent for a card issuing institution, to investigate flagged card uses and decide on their disposition."@en .
 
+fvo:CaseReview a owl:Class ;
+    rdfs:label "case review"@en ;
+    rdfs:subClassOf cco:ont00000005 ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom fvo:AnalystRole ] ,
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000117 ; owl:someValuesFrom fvo:VerificationDetermination ] ;
+    skos:definition "An act in which one analyst, realizing an analyst role, works a flagged card use or a dispute, and which has as occurrent parts that analyst's acceptances, inferences, authentications and determination on it."@en ;
+    rdfs:comment """Groups one analyst's acts on one occasion. It is not itself an act of accepting, inferring or affirming:
+it contains them. An input to an inference counts as accepted (a supposition) when an act of accepting in the SAME
+review took it up (see CQ9). One analyst per review: when a second analyst takes up the case (Sherri after Greg),
+that is a separate review. The two reviews are connected only through the sentence contents both of them rate (see CQ3).
+The review occupies a temporal interval whose first instant is the start of its earliest part."""@en .
+
 fvo:AnalystAcceptance a owl:Class ;
     rdfs:label "analyst acceptance"@en ;
     owl:equivalentClass [ owl:intersectionOf ( argo:actofaccepting
         [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom fvo:AnalystRole ] ) ] ;
     rdfs:subClassOf
         [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
-        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom argo:sentencecontent ] ;
-    skos:definition "An act of accepting that realizes an analyst role, in which the analyst takes a respondent's sentence content as given for the purposes of the case, recorded e.g. as 'customer confirmed'."@en ;
-    rdfs:comment "Defined class: the reasoner classifies any act of accepting that realizes an analyst role as an analyst acceptance. Answers John Beverley's suggestion that a respondent's reply is 'taken up as a hypothesis'. Produces no confidence measurement. When the respondent did not state who they are, the acceptance has as output the identity proposition the analyst takes up (e.g. 'the respondent to the September 1 text was Susan'); when the respondent did state it, there is no such output, so the output is not required by an axiom."@en .
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom argo:sentencecontent ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ;
+          owl:allValuesFrom [ a owl:Class ; owl:complementOf argo:sentencecontent ] ] ;
+    skos:definition "An act of accepting that realizes an analyst role, in which the analyst takes a respondent's sentence content as given for the purposes of the case, without yet believing it."@en ;
+    rdfs:comment "Defined class: the reasoner classifies any act of accepting that realizes an analyst role as an analyst acceptance. Produces no confidence measurement and no new sentence content, rather it takes up content someone else produced (its input), so anything the analyst concludes from it is the output of a separate analyst inference. A case note such as 'customer confirmed' is not the record of an acceptance alone: it compresses the acceptance, the analyst's identity and attribution inferences, and the determination into one entry, which FVO keeps apart."@en .
+
+fvo:AnalystInference a owl:Class ;
+    rdfs:label "analyst inference"@en ;
+    owl:equivalentClass [ owl:intersectionOf ( argo:actofinferring
+        [ a owl:Restriction ; owl:onProperty obo:BFO_0000055 ; owl:someValuesFrom fvo:AnalystRole ] ) ] ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cco:ont00001833 ; owl:someValuesFrom cco:ont00001262 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001921 ; owl:someValuesFrom cco:ont00000958 ] ,
+        [ a owl:Restriction ; owl:onProperty cco:ont00001986 ; owl:someValuesFrom argo:sentencecontent ] ;
+    skos:definition "An act of inferring that realizes an analyst role, in which the analyst draws a sentence content (the conclusion) from information content entities in the case (the premises, suppositions, or records)."@en ;
+    rdfs:comment """Defined class, like analyst acceptance. The three analyst acts differ in what they do with content.
+Acceptance takes up content someone else produced and outputs none. Inference outputs content the analyst
+produced. Determination (an act of affirming) outputs a confidence measurement of content. ArgO makes the
+three disjoint. An analyst inference is neither an acceptance nor an affirmation of its conclusion: the
+analyst who infers 'Susan made the purchase' believes it only when a determination affirms it. In ArgO's
+terms, an input the analyst had only accepted is a supposition, and a conclusion that is input to a later
+inference is a subconclusion; FVO derives these from the acts (see CQ9) rather than typing the contents,
+because the same statement can be a conclusion in one inference and a premise in the next."""@en .
 
 fvo:VerificationDetermination a owl:Class ;
     rdfs:label "verification determination"@en ;

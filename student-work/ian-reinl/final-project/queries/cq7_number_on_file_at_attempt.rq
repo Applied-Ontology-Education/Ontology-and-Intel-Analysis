@@ -1,0 +1,57 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ7. For each verification attempt, which contact numbers on the account were on file when
+#      the attempt was made, which change act decided that, and which number did the attempt use?
+#      Contact numbers are not time-indexed: 'has continuant part' means "has at some time been on file".
+#      Which one was on file at time t is derived from contact detail change acts on the SAME account
+#      (has participant), assuming one number on file at a time:
+#        - if the account has a change before t, the number on file is the OUTPUT of the most recent one;
+#        - if it has none before t, it is the INPUT of the account's earliest change
+#          (or, if the account has no changes at all, the number in the record).
+#      So a number that was replaced and later restored counts as on file again (S2r).
+SELECT ?attempt ?number ?on_file_at_attempt ?used_by_attempt ?decided_by WHERE {
+  ?va a fvo:VerificationAttempt ; rdfs:label ?attempt ; cco:ont00001986 ?prompt .
+  # the account the attempt asked about: attempt -> prompt -> card use -> card number -> account record
+  ?prompt a fvo:VerificationPrompt ; cco:ont00001808 ?use .
+  ?use a fvo:CardUseAct ; cco:ont00001921 ?cardnum . ?cardnum cco:ont00001916 ?rec .
+  ?rec obo:BFO_0000178 ?phone . ?phone a fvo:ContactNumber ; rdfs:label ?number .
+  ?va obo:BFO_0000199 ?t . ?t obo:BFO_0000222 ?s . ?id cco:ont00001916 ?s . ?ibe obo:BFO_0000101 ?id ; fvo:has_timestamp_value ?ta .
+
+  # the most recent change on this account before the attempt (unbound if there is none)
+  OPTIONAL {
+    ?last a fvo:ContactDetailChangeAct ; obo:BFO_0000057 ?rec ; cco:ont00001986 ?last_out ; rdfs:label ?last_label ;
+          obo:BFO_0000199 ?tl . ?tl obo:BFO_0000222 ?sl . ?idl cco:ont00001916 ?sl . ?bl obo:BFO_0000101 ?idl ; fvo:has_timestamp_value ?vl .
+    FILTER( ?vl < ?ta )
+    FILTER NOT EXISTS {
+      ?later a fvo:ContactDetailChangeAct ; obo:BFO_0000057 ?rec ;
+             obo:BFO_0000199 ?tx . ?tx obo:BFO_0000222 ?sx . ?idx cco:ont00001916 ?sx . ?bx obo:BFO_0000101 ?idx ; fvo:has_timestamp_value ?vx .
+      FILTER( ?vl < ?vx && ?vx < ?ta ) }
+  }
+  # the earliest change on this account (used only when nothing changed before the attempt)
+  OPTIONAL {
+    ?first a fvo:ContactDetailChangeAct ; obo:BFO_0000057 ?rec ; cco:ont00001921 ?first_in ;
+           obo:BFO_0000199 ?tf . ?tf obo:BFO_0000222 ?sf . ?idf cco:ont00001916 ?sf . ?bf obo:BFO_0000101 ?idf ; fvo:has_timestamp_value ?vf .
+    FILTER NOT EXISTS {
+      ?earlier a fvo:ContactDetailChangeAct ; obo:BFO_0000057 ?rec ;
+               obo:BFO_0000199 ?te . ?te obo:BFO_0000222 ?se . ?ide cco:ont00001916 ?se . ?be obo:BFO_0000101 ?ide ; fvo:has_timestamp_value ?ve .
+      FILTER( ?ve < ?vf ) }
+  }
+  BIND( IF(BOUND(?last), ?phone = ?last_out, !BOUND(?first) || ?phone = ?first_in) AS ?on_file_at_attempt )
+  BIND( IF(BOUND(?last), CONCAT("latest change before: ", ?last_label),
+        IF(BOUND(?first), "no change yet: number in place before the first change", "account has no changes")) AS ?decided_by )
+  BIND( EXISTS { ?va cco:ont00001921 ?phone } AS ?used_by_attempt )
+} ORDER BY ?attempt ?number

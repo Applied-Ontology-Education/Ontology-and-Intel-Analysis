@@ -1,0 +1,26 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ5 (ground-truth oracle). Which card uses realized the card user role of someone who does
+#      not bear the cardholder role on the account the card number designates?
+SELECT ?card_use ?card_user ?cardholder WHERE {
+  ?u a fvo:CardUseAct ; cco:ont00001921 ?num ; obo:BFO_0000055 ?userRole ; rdfs:label ?card_use .
+  ?userRole a fvo:CardUserRole . ?agent obo:BFO_0000196 ?userRole .
+  ?num a fvo:CardNumber ; cco:ont00001916 ?rec . ?rec cco:ont00001808 ?role .
+  ?holder obo:BFO_0000196 ?role .
+  ?agent rdfs:label ?card_user . ?holder rdfs:label ?cardholder .
+  FILTER NOT EXISTS { ?agent obo:BFO_0000196 ?role . }
+}

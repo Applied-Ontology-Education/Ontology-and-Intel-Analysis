@@ -1,0 +1,56 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ9. Which identity propositions and card use attributions (and statements negating them) did a
+#      respondent state, and which did an analyst infer? For an inference: from what, and what had the
+#      analyst done with each input?
+#      Stated   = output of the respondent's own act (reply or dispute call).
+#      Inferred = output of an act of inferring by an analyst (classified as an analyst inference).
+#      Each input to an inference is labelled with its status in ArgO's terms:
+#        "accepted"  - taken up by an act of accepting in the same case review as the inference
+#                      (a supposition: entertained, not believed)
+#        "inferred"  - the output of an earlier act of inferring (a subconclusion)
+#        "record"    - an information content entity in the case (e.g. the account record), not a sentence content
+#      "affirmed_by" shows which determinations later rated the statement, and in which direction:
+#      inferring a conclusion is not believing it. "negated_by" shows statements that argo:negates it.
+SELECT ?proposition ?how ?by
+       (GROUP_CONCAT(DISTINCT ?input_desc; separator="  +  ") AS ?from)
+       (GROUP_CONCAT(DISTINCT ?affirmed_desc; separator=", ") AS ?affirmed_by)
+       (GROUP_CONCAT(DISTINCT ?negated_desc; separator=", ") AS ?negated_by)
+WHERE {
+  { ?p a fvo:IdentityProposition } UNION { ?p a fvo:CardUseAttribution } UNION { ?p argo:negates ?negated }
+  ?p rdfs:label ?proposition .
+  ?src cco:ont00001986 ?p ; rdfs:label ?by .
+  BIND( IF(EXISTS { ?src a fvo:ResponseAct } || EXISTS { ?src a fvo:DisputeReport }, "stated by the respondent",
+        IF(EXISTS { ?src a argo:actofinferring }, "inferred by an analyst", "other")) AS ?how )
+  OPTIONAL {
+    ?src a argo:actofinferring ; cco:ont00001833 ?a ; cco:ont00001921 ?in . ?in rdfs:label ?in_label .
+    BIND( IF(EXISTS { ?prior a argo:actofinferring ; cco:ont00001986 ?in }, "inferred",
+          IF(EXISTS { ?rev a fvo:CaseReview ; obo:BFO_0000117 ?src , ?acc . ?acc a argo:actofaccepting ; cco:ont00001921 ?in },
+             "accepted", "record")) AS ?status )
+    BIND( CONCAT(?in_label, " [", ?status, "]") AS ?in_desc )
+  }
+  OPTIONAL {
+    ?det a fvo:VerificationDetermination ; cco:ont00001833 ?an ; cco:ont00001986 ?m . ?an rdfs:label ?analyst .
+    ?m cco:ont00001811 ?p . ?e obo:BFO_0000101 ?m ; fvo:has_confidence_rank ?rank .
+    BIND( CONCAT(?analyst, " ", IF(?rank > 0, "+", ""), STR(?rank)) AS ?aff_desc )
+  }
+  OPTIONAL { ?neg argo:negates ?p ; rdfs:label ?neg_label . }
+  BIND( COALESCE(?in_desc, "-") AS ?input_desc )        # "-" for stated propositions
+  BIND( COALESCE(?aff_desc, "not affirmed") AS ?affirmed_desc )
+  BIND( COALESCE(?neg_label, "-") AS ?negated_desc )
+} GROUP BY ?proposition ?how ?by
+  ORDER BY ?how ?proposition

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Lets Protégé resolve the owl:imports to the local files in this folder. -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl" uri="imports/bfo-core.ttl"/>
+    <uri name="http://www.example.org/fvo/imports/cco-extract.ttl" uri="imports/cco-extract.ttl"/>
+    <uri name="http://www.example.org/fvo/imports/reused-terms.ttl" uri="imports/reused-terms.ttl"/>
+    <uri name="http://www.example.org/fvo" uri="fvo.ttl"/>
+</catalog>

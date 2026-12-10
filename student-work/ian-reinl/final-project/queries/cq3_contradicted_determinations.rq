@@ -1,0 +1,29 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ3. Which sentence contents were affirmed in opposite directions by different
+#      determinations, by whom, and when? (An error moving from unrecognized to recognized.)
+SELECT ?content ?first_analyst ?first_rank ?first_at ?later_analyst ?later_rank ?later_at WHERE {
+  ?c rdfs:label ?content .
+  ?d1 a fvo:VerificationDetermination ; cco:ont00001986 ?m1 ; cco:ont00001833 ?a1 .
+  ?d2 a fvo:VerificationDetermination ; cco:ont00001986 ?m2 ; cco:ont00001833 ?a2 .
+  ?m1 cco:ont00001811 ?c . ?e1 obo:BFO_0000101 ?m1 ; fvo:has_confidence_rank ?first_rank .
+  ?m2 cco:ont00001811 ?c . ?e2 obo:BFO_0000101 ?m2 ; fvo:has_confidence_rank ?later_rank .
+  ?a1 rdfs:label ?first_analyst . ?a2 rdfs:label ?later_analyst .
+  ?d1 obo:BFO_0000199 ?t1 . ?t1 obo:BFO_0000222 ?s1 . ?i1 cco:ont00001916 ?s1 . ?b1 obo:BFO_0000101 ?i1 ; fvo:has_timestamp_value ?first_at .
+  ?d2 obo:BFO_0000199 ?t2 . ?t2 obo:BFO_0000222 ?s2 . ?i2 cco:ont00001916 ?s2 . ?b2 obo:BFO_0000101 ?i2 ; fvo:has_timestamp_value ?later_at .
+  FILTER( ?first_at < ?later_at && ?first_rank * ?later_rank < 0 )
+} ORDER BY ?first_at

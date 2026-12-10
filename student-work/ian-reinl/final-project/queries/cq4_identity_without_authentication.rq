@@ -1,0 +1,25 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ4. Which determinations affirmed an identity proposition that no authentication checked?
+#      (Belief that rests only on who holds the phone: knowledge by co-localization.)
+SELECT ?determination ?analyst ?proposition ?rank WHERE {
+  ?det a fvo:VerificationDetermination ; cco:ont00001921 ?ic ; cco:ont00001833 ?a ; cco:ont00001986 ?m ; rdfs:label ?determination .
+  ?ic a fvo:IdentityProposition ; rdfs:label ?proposition . ?a rdfs:label ?analyst .
+  ?m cco:ont00001811 ?ic . ?e obo:BFO_0000101 ?m ; fvo:has_confidence_rank ?rank .
+  FILTER( ?rank > 0 )
+  FILTER NOT EXISTS { ?auth a obo:IAO_0020023 ; cco:ont00001921 ?ic . }
+}

@@ -1,0 +1,60 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX fvo:  <http://www.example.org/fvo/>
+# Readable names: cco:ont00001921 has input | ont00001986 has output | ont00001833 has agent
+#   ont00001808 is about | ont00001916 designates | ont00001811 is an ordinal measurement of
+#   obo:BFO_0000199 occupies temporal region | BFO_0000222 has first instant | BFO_0000101 is carrier of
+#   BFO_0000117 has occurrent part | BFO_0000178 has continuant part | BFO_0000196 bearer of
+#   BFO_0000057 has participant
+#   BFO_0000055 realizes | IAO_0020023 authentication (d-acts)
+# Time pattern: act occupies interval ?t; ?t has first instant ?s; a temporal instant identifier
+#   designates ?s; a timestamp field carries the identifier and has fvo:has_timestamp_value.
+# Confidence pattern: a case record entry carries the measurement and has fvo:has_confidence_rank.
+
+# CQ6 (evaluation). For each statement about who did what, was it true (ground truth), and what did each
+#      determination record about it?
+#      - Identity propositions and card use attributions name a person: true when the person named is the
+#        agent of the act the statement is about.
+#      - Purchase confirmations and denials are first-person ("I made / did not make this purchase"): their
+#        truth depends on who said them. A confirmation is true when its speaker made the card use; a denial
+#        is true when its speaker did not. So Jackie's YES and Susan's NO about the S2 purchase are both true,
+#        while Greg's attribution "Susan made the purchase", inferred from Jackie's YES, is false.
+#      - A statement that negates (argo:negates) an identity proposition or attribution is true when the
+#        statement it negates is false. Sherri's two conclusions in S2 are scored this way.
+SELECT ?statement ?kind ?actual_agent ?person ?true ?analyst ?rank ?at WHERE {
+  {
+    SELECT ?p ?statement ?kind ?actual_agent ?person ?true WHERE {     # statements that name a person
+      { ?p a fvo:IdentityProposition . BIND("identity proposition" AS ?kind) }
+      UNION { ?p a fvo:CardUseAttribution . BIND("card use attribution" AS ?kind) }
+      ?p cco:ont00001808 ?act , ?who . ?who a cco:ont00001262 .
+      ?act cco:ont00001833 ?agent .               # who actually did the act the statement is about
+      ?p rdfs:label ?statement . ?agent rdfs:label ?actual_agent . ?who rdfs:label ?person .
+      BIND( (?agent = ?who) AS ?true )
+    }
+  } UNION {
+    SELECT ?p ?statement ?kind ?actual_agent ?person ?true WHERE {     # first-person statements: ?who is the speaker
+      { ?p a fvo:PurchaseConfirmation . BIND("purchase confirmation (first person)" AS ?kind) }
+      UNION { ?p a fvo:PurchaseDenial . BIND("purchase denial (first person)" AS ?kind) }
+      ?p cco:ont00001808 ?act . ?act a fvo:CardUseAct ; cco:ont00001833 ?agent .
+      ?said cco:ont00001986 ?p ; cco:ont00001833 ?who .   # the reply or dispute call, and who made it
+      ?p rdfs:label ?statement . ?agent rdfs:label ?actual_agent . ?who rdfs:label ?person .
+      FILTER( EXISTS { ?said a fvo:ResponseAct } || EXISTS { ?said a fvo:DisputeReport } )
+      BIND( IF(?kind = "purchase confirmation (first person)", ?agent = ?who, ?agent != ?who) AS ?true )
+    }
+  } UNION {
+    SELECT ?p ?statement ?kind ?actual_agent ?person ?true WHERE {     # negations: ?who is the person the negated statement names
+      ?p argo:negates ?q . ?q cco:ont00001808 ?act , ?who . ?who a cco:ont00001262 .
+      ?act cco:ont00001833 ?agent .
+      ?p rdfs:label ?statement . ?agent rdfs:label ?actual_agent . ?who rdfs:label ?person .
+      BIND( "negation (not ...)" AS ?kind )
+      BIND( (?agent != ?who) AS ?true )
+    }
+  }
+  ?det a fvo:VerificationDetermination ; cco:ont00001986 ?m ; cco:ont00001833 ?a .
+  ?m cco:ont00001811 ?p . ?e obo:BFO_0000101 ?m ; fvo:has_confidence_rank ?rank .
+  ?a rdfs:label ?analyst .
+  ?det obo:BFO_0000199 ?t . ?t obo:BFO_0000222 ?s . ?i cco:ont00001916 ?s . ?b obo:BFO_0000101 ?i ; fvo:has_timestamp_value ?at .
+} ORDER BY ?kind ?statement ?at

@@ -1,0 +1,115 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix cco:  <https://www.commoncoreontologies.org/> .
+@prefix argo: <http://www.github/argumentsontology/> .
+
+# Terms reused from ArgO and the Document Act Ontology (d-acts), MIREOT-style:
+# original IRIs, labels and definitions are kept; only the axioms the FVO needs
+# are copied. Each term records its source with obo:IAO_0000412 ("imported from").
+# The final section holds bridge axioms that align these terms with CCO.
+
+<http://www.example.org/fvo/imports/reused-terms.ttl> a owl:Ontology ;
+    dct:title "ArgO and d-acts terms reused by the Fraud Verification Ontology" ;
+    rdfs:comment "Hand-curated MIREOT import. ArgO source: github.com/johnbeve/Argument-Ontology. d-acts source: http://purl.obolibrary.org/obo/iao/d-acts.owl (release 2025-08-27)." .
+
+obo:IAO_0000412 a owl:AnnotationProperty ; rdfs:label "imported from"@en .
+skos:definition a owl:AnnotationProperty .
+
+########################################################################
+# ArgO (Beverley et al.)
+########################################################################
+
+argo:sentencecontent a owl:Class ;
+    rdfs:subClassOf cco:ont00000958 ;   # CCO Information Content Entity (as asserted in ArgO)
+    rdfs:label "sentence content"@en ;
+    skos:definition "An information content entity representing the propositional meaning of a sentence."@en ;
+    rdfs:comment "ArgO editor's note (abridged): the definition is designed to leave open whether a sentence content is conveyed in a form other than a sentence in a language, for instance a stop sign."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:statement a owl:Class ;
+    rdfs:subClassOf argo:sentencecontent ;
+    rdfs:label "statement"@en ;
+    skos:definition "A sentence content that is the meaning of a declarative sentence in a language."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:languageact a owl:Class ;
+    # ArgO places this directly under BFO process; FVO places it under CCO Act instead (see bridge axioms),
+    # which is itself a subclass of process, so the direct process parent is not repeated here.
+    rdfs:label "language act"@en ;
+    skos:definition "An intentional act involving language."@en ;
+    rdfs:comment "Definition taken from the ArgO paper, which the ArgO OWL file does not include: Beverley, J., Otte, J. N., Franda, F., Guillon, J.-B., Donohue, B., Ruttenberg, A., & Schreiber, Y. 'ARGO: Arguments Ontology.' PhilArchive preprint, https://philarchive.org/rec/BEVAAO (section introducing the act classes, Figure 8)."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:actofaccepting a owl:Class ;
+    rdfs:subClassOf argo:languageact ;
+    rdfs:label "act of accepting"@en ;
+    skos:altLabel "supposing"@en ;
+    skos:definition "A language act in which an agent entertains a sentence content as true or false, regardless of belief, evidence, or rationality constraints."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:actofaffirming a owl:Class ;
+    rdfs:subClassOf argo:languageact ;
+    rdfs:label "act of affirming"@en ;
+    skos:definition "A language act in which an agent believes a sentence content is either true or false based on evidence and within rationality constraints."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:actofinferring a owl:Class ;
+    rdfs:subClassOf argo:languageact ;
+    rdfs:label "act of inferring"@en ;
+    skos:altLabel "inferring"@en ;
+    skos:definition "A language act where a conclusion is drawn from one or more premises or suppositions."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:opposes a owl:ObjectProperty ;
+    rdfs:label "opposes"@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+argo:negates a owl:ObjectProperty ;
+    rdfs:subPropertyOf argo:opposes ;
+    rdfs:label "negates"@en ;
+    rdfs:comment "ArgO gives no definition. FVO usage: a statement negates another when it is true exactly when the other is false (e.g. 'Susan did not make the Sep 1 purchase' negates 'Susan made the Sep 1 purchase')."@en ;
+    obo:IAO_0000412 <http://www.github/argumentsontology/> .
+
+# ArgO asserts that all sibling acts are disjoint; the three the FVO uses:
+[] a owl:AllDisjointClasses ;
+    owl:members ( argo:actofaccepting argo:actofaffirming argo:actofinferring ) .
+
+########################################################################
+# Document Act Ontology (d-acts), release 2025-08-27
+########################################################################
+
+obo:IAO_0021008 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000023 ;   # role
+    rdfs:label "deontic role"@en ;
+    obo:IAO_0000115 "A role that inheres in an agent and which is externally grounded exclusively in the normative expectations that other agents within a social context have concerning how that agent should behave or is allowed to behave."@en ;
+    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> .
+
+obo:IAO_0020024 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000023 ;   # role
+    rdfs:label "credential role"@en ;
+    obo:IAO_0000115 "A role that inheres in a concretization of an identity document and is realized by an authentication process."@en ;
+    rdfs:comment "The d-acts OWL axiom places this role in the bearer of the concretization (here: the payment card), which is how the FVO uses it."@en ;
+    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> .
+
+obo:IAO_0020023 a owl:Class ;
+    # d-acts places this directly under BFO process; FVO places it under CCO Act instead (see bridge axioms).
+    rdfs:label "authentication"@en ;
+    obo:IAO_0000115 "Authentication is the act of checking or verifying an identity claim (that is either tacit or explicit)."@en ;
+    obo:IAO_0000412 <http://purl.obolibrary.org/obo/iao/d-acts.owl> .
+
+obo:IAO_0000115 a owl:AnnotationProperty ; rdfs:label "definition"@en .
+
+########################################################################
+# Bridge axioms (FVO alignment decisions)
+########################################################################
+
+# ArgO language acts are acts in the CCO sense (an agent plays a causative role). This replaces ArgO's
+# direct parent (BFO process): Act is a subclass of process, so asserting both would be redundant.
+argo:languageact rdfs:subClassOf cco:ont00000005 .   # CCO Act
+
+# d-acts authentication is performed by an agent, so it too is a CCO Act (replacing d-acts' direct parent, process).
+obo:IAO_0020023 rdfs:subClassOf cco:ont00000005 .

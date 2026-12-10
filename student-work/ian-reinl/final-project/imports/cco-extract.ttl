@@ -1,0 +1,370 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dc:identifier a owl:AnnotationProperty .
+
+<http://www.example.org/fvo/imports/cco-extract.ttl> a owl:Ontology ;
+    dcterms:source <https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged> ;
+    dcterms:title "CCO extract for the Fraud Verification Ontology" ;
+    rdfs:comment "MIREOT extract of the CCO terms used by the FVO and their superclasses up to BFO, plus the domains, ranges, and inverses of the extracted properties and the definition of Ordinal Measurement Information Content Entity. CCO's deprecated generic value properties (has text value, has datetime value, has integer value) are no longer extracted; FVO defines specific replacements. Rebuild with build/build_cco_extract.py. BFO terms are defined by bfo-core.ttl; the older CCO copy of the 'material entity' definition and the redundant 'entity subClassOf owl:Thing' were removed by hand (2026-12-08)." .
+
+rdfs:label a owl:AnnotationProperty .
+
+owl:deprecated a owl:AnnotationProperty .
+
+skos:altLabel a owl:AnnotationProperty .
+
+skos:changeNote a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+skos:example a owl:AnnotationProperty .
+
+skos:scopeNote a owl:AnnotationProperty .
+
+cco:ont00000379 a owl:Class ;
+    rdfs:label "Act of Representative Communication"@en ;
+    rdfs:subClassOf cco:ont00000402 ;
+    skos:definition "An Act of Communication that commits a speaker to the truth of the expressed content."@en ;
+    skos:scopeNote "Examples: affirming, alleging, announcing, answering, attributing, claiming, classifying, concurring, confirming, conjecturing, denying, disagreeing, disclosing, disputing, identifying, informing, insisting, predicting, ranking, reporting, stating, stipulating"@en ;
+    cco:ont00001754 "Derived (loosely) from: John Searle's Speech Acts: An Essay in the Philosophy of Language" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+cco:ont00000540 a owl:Class ;
+    rdfs:label "Temporal Instant Identifier"@en ;
+    rdfs:subClassOf cco:ont00000399 ;
+    skos:altLabel "Zero-Dimensional Temporal Region Identifier"@en ;
+    skos:definition "A Temporal Region Identifier that designates some Temporal Instant."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00000798 a owl:Class ;
+    rdfs:label "Information Bearing Artifact"@en ;
+    rdfs:subClassOf cco:ont00000995 ;
+    skos:altLabel "Information Carrying Artifact"@en ;
+    skos:definition "A Material Artifact that carries an Information Content Entity and is designed to do so using a particular format or structure."@en ;
+    skos:scopeNote "This class continues to use the word ‘bearing’ in its rdfs:label for legacy reasons. It should be understood that all instances of this class are carriers of information content entities and only, strictly speaking, a bearer of their concretizations."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
+
+cco:ont00000984 a owl:Class ;
+    rdfs:label "Occupation Role"@en ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    skos:definition "A Role that inheres in an Agent in virtue of the responsibilities that Agent is expected to fulfill within the context of some Act of Employment."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00001262 a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:subClassOf cco:ont00000562 ;
+    skos:altLabel "Human"@en ;
+    skos:definition "An Animal that is a member of the species Homo sapiens."@en ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Human&oldid=1063145185"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00001754 a owl:AnnotationProperty ;
+    rdfs:label "definition source"@en ;
+    skos:definition "A citation of where all or some of the information used to create the term's Definition was acquired from."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+cco:ont00001760 a owl:AnnotationProperty ;
+    rdfs:label "is curated in ontology"@en ;
+    skos:definition "An annotation property that links a class, property, or named individual to the URI of the ontology where it is located."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+
+
+
+cco:ont00001833 a owl:ObjectProperty ;
+    rdfs:label "has agent"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range cco:ont00001017 ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    skos:definition "x has agent y =Def y agent in x."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00001916 a owl:ObjectProperty ;
+    rdfs:label "designates"@en ;
+    rdfs:domain cco:ont00000686 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    skos:definition "x designates y iff x is an instance of a Designative Information Content Entity, and y is an instance of an Entity, such that given some context, x uniquely distinguishes y from other entities."@en ;
+    skos:example "a URL designates the location of a Web Page on the internet",
+        "a person's name designates that person",
+        "a vehicle identification number designates some vehicle" ;
+    skos:scopeNote "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001921 a owl:ObjectProperty ;
+    rdfs:label "has input"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    skos:definition "x has input y =Def y is input of x."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+cco:ont00001986 a owl:ObjectProperty ;
+    rdfs:label "has output"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    skos:definition "x has output y =Def y is output of x."@en ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=IPO_model&oldid=1024398398"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ExtendedRelationOntology"^^xsd:anyURI .
+
+obo:BFO_0000003 a owl:Class ;
+    rdfs:label "occurrent"@en ;
+    dc:identifier "077-BFO" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:definition "(Elucidation) An occurrent is an entity that unfolds itself in time or it is the start or end of such an entity or it is a temporal or spatiotemporal region"@en ;
+    skos:example "As for process, history, process boundary, spatiotemporal region, zero-dimensional temporal region, one-dimensional temporal region, temporal interval, temporal instant."@en .
+
+obo:BFO_0000017 a owl:Class ;
+    rdfs:label "realizable entity"@en ;
+    dc:identifier "058-BFO" ;
+    rdfs:subClassOf obo:BFO_0000020 ;
+    skos:definition "(Elucidation) A realizable entity is a specifically dependent continuant that inheres in some independent continuant which is not a spatial region & which is of a type some instances of which are realized in processes of a correlated type"@en ;
+    skos:example "The role of being a doctor; the role of this boundary to delineate where Utah and Colorado meet; the function of your reproductive organs; the disposition of your blood to coagulate; the disposition of this piece of metal to conduct electricity"@en .
+
+obo:BFO_0000023 a owl:Class ;
+    rdfs:label "role"@en ;
+    dc:identifier "061-BFO" ;
+    rdfs:subClassOf obo:BFO_0000017 ;
+    skos:altLabel "externally-grounded realizable entity"@en ;
+    skos:definition "(Elucidation) A role b is a realizable entity such that b exists because there is some single bearer that is in some special physical, social, or institutional set of circumstances in which this bearer does not have to be & b is not such that, if it ceases to exist, then the physical make-up of the bearer is thereby changed"@en ;
+    skos:example "The priest role; the student role; the role of subject in a clinical trial; the role of a stone in marking a property boundary; the role of a boundary to demarcate two neighbouring administrative territories; the role of a building in serving as a military target"@en .
+
+cco:ont00000005 a owl:Class ;
+    rdfs:label "Act"@en ;
+    rdfs:subClassOf obo:BFO_0000015 ;
+    skos:definition "A Process in which at least one Agent plays a causative role."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+cco:ont00000228 a owl:Class ;
+    rdfs:label "Planned Act"@en ;
+    rdfs:subClassOf cco:ont00000005 ;
+    skos:altLabel "Intentional Act"@en ;
+    skos:definition "An Act in which at least one Agent plays a causative role and which is prescribed by some Directive Information Content Entity held by at least one of the Agents."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+cco:ont00000399 a owl:Class ;
+    rdfs:label "Temporal Region Identifier"@en ;
+    rdfs:subClassOf cco:ont00000686 ;
+    skos:definition "A Designative Information Content Entity that designates some Temporal Region."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00000402 a owl:Class ;
+    rdfs:label "Act of Communication"@en ;
+    rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A Planned Act in which the objective is to create a concretization of some Information Content Entity in one or more recipients."@en ;
+    skos:scopeNote "Act of Communication is not intended to be a success term - a term that only applies when the act it denotes is successful. While successful communication is the goal, it is important that instances of this class can include both better and worse communication acts as well attempted communications that fail altogether."@en ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Communication&oldid=1063752020"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/EventOntology"^^xsd:anyURI .
+
+cco:ont00000551 a owl:Class ;
+    rdfs:label "Organism"@en ;
+    rdfs:subClassOf obo:BFO_0000030 ;
+    skos:definition "An Object that is an Animal or Plant."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00000562 a owl:Class ;
+    rdfs:label "Animal"@en ;
+    rdfs:subClassOf cco:ont00000551 ;
+    skos:definition "An Organism that is multicellular, eukaryotic, heterotrophic, and capable of motility for part of its life."@en ;
+    cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Animal&oldid=1063873549"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00000995 a owl:Class ;
+    rdfs:label "Material Artifact"@en ;
+    rdfs:subClassOf obo:BFO_0000040 ;
+    skos:definition "A Material Entity that was designed by some Agent to realize a certain Function."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
+
+cco:ont00001010 a owl:Class ;
+    rdfs:label "Ordinal Measurement Information Content Entity"@en ;
+    rdfs:subClassOf cco:ont00001163 ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( cco:ont00001163 [ a owl:Restriction ;
+                        owl:onProperty cco:ont00001811 ;
+                        owl:someValuesFrom obo:BFO_0000001 ] ) ] ;
+    skos:definition "A Measurement Information Content Entity that consists of a symbol that places an Entity into some rank order."@en ;
+    skos:example "a measurement that places Geospatial Regions into a rank order of small, medium, large",
+        "a measurement that places military units onto a readiness rank order of red, yellow, green",
+        "The sentence \"The coldest day in history in Chicago, IL. is January 20, 1985.\" is the carrier of an ordinal measurment."@en ;
+    skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001017 a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:subClassOf obo:BFO_0000040 ;
+    skos:definition "A Material Entity that bears an Agent Capability."@en ;
+    cco:ont00001754 "Schlosser, Markus, \"Agency\", The Stanford Encyclopedia of Philosophy (Winter 2019 Edition), Edward N. Zalta (ed.), available at: https://plato.stanford.edu/archives/win2019/entries/agency/"@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/AgentOntology"^^xsd:anyURI .
+
+cco:ont00001811 a owl:ObjectProperty ;
+    rdfs:label "is an ordinal measurement of"@en ;
+    rdfs:domain cco:ont00001010 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001966 ;
+    owl:inverseOf cco:ont00001963 ;
+    skos:definition "x is_an_ordinal_measurement_of y iff x is an instance of Ordinal Measurement Information Content Entity and y is an instance of Entity and y is_measured_by_ordinal x."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001963 a owl:ObjectProperty ;
+    rdfs:label "is measured by ordinal"@en .
+
+cco:ont00001966 a owl:ObjectProperty ;
+    rdfs:label "is a measurement of"@en ;
+    rdfs:domain cco:ont00001163 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001982 ;
+    skos:definition "x is_a_measurement_of y iff x is an instance of Measurement Information Content Entity and y is an instance of Entity, such that x describes some attribute of y relative to some scale or classification scheme."@en ;
+    skos:scopeNote "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en,
+        "This object property, as well as all of its children are typified as functional properties. This means that for instances x, y, and z if x is a measurement of y and x is a measurement of z, then y = z."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001982 a owl:ObjectProperty ;
+    rdfs:label "describes"@en ;
+    rdfs:domain cco:ont00000853 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf cco:ont00001808 ;
+    skos:definition "x describes y iff x is an instance of Descriptive Information Content Entity, and y is an instance of Entity, such that x is_about the characteristics that identify y."@en ;
+    skos:example "the content of a newspaper article describes some current event",
+        "the content of a visitor's log describes some facility visit",
+        "the content of an accident report describes some accident" ;
+    skos:scopeNote "It is possible that this relation should be a functional property, that is for all x, y, z if x describes y and x describes z then y = z. For example, if a financial report x describes the quarterly results of a company y and that same financial report describes the quarterly results of a company z, then it should be inferred that companies y and z are the same. We refrained from classifying the relation as a functional property on the concern that descriptions are multifaceted and so consequently it may be that the same report would contain descriptions of multiple entities."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+obo:BFO_0000030 a owl:Class ;
+    rdfs:label "object"@en ;
+    dc:identifier "024-BFO" ;
+    rdfs:subClassOf obo:BFO_0000040 ;
+    skos:definition "(Elucidation) An object is a material entity which manifests causal unity & is of a type instances of which are maximal relative to the sort of causal unity manifested"@en ;
+    skos:example "An organism; a fish tank; a planet; a laptop; a valve; a block of marble; an ice cube"@en ;
+    skos:scopeNote "A description of three primary sorts of causal unity is provided in Basic Formal Ontology 2.0. Specification and User Guide"@en .
+
+owl:topObjectProperty a owl:ObjectProperty .
+
+cco:ont00000686 a owl:Class ;
+    rdfs:label "Designative Information Content Entity"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Designative ICE"@en ;
+    skos:definition "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00000853 a owl:Class ;
+    rdfs:label "Descriptive Information Content Entity"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:altLabel "Descriptive ICE"@en ;
+    skos:definition "An Information Content Entity that describes some Entity."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001808 a owl:ObjectProperty ;
+    rdfs:label "is about"@en ;
+    rdfs:domain cco:ont00000958 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    skos:definition "x is_about y is a primitive relationship between an instance of Information Content Entity x and an instance of Entity y."@en ;
+    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000136" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+obo:BFO_0000002 a owl:Class ;
+    rdfs:label "continuant"@en ;
+    dc:identifier "008-BFO" ;
+    rdfs:subClassOf obo:BFO_0000001 ;
+    skos:definition "(Elucidation) A continuant is an entity that persists, endures, or continues to exist through time while maintaining its identity"@en ;
+    skos:example "A human being; a tennis ball; a cave; a region of space; someone's temperature"@en .
+
+obo:BFO_0000040 a owl:Class ;
+    rdfs:label "material entity"@en ;
+    dc:identifier "019-BFO" ;
+    rdfs:subClassOf obo:BFO_0000004 ;
+    skos:example "A human being; the undetached arm of a human being; an aggregate of human beings"@en .
+
+obo:BFO_0000057 a owl:ObjectProperty ;
+    rdfs:label "has participant"@en ;
+    dc:identifier "248-BFO" ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    skos:definition "p has participant c =Def c participates in p"@en ;
+    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en .
+
+owl:topDataProperty a owl:DatatypeProperty .
+
+cco:ont00000253 a owl:Class ;
+    rdfs:label "Information Bearing Entity"@en ;
+    rdfs:subClassOf obo:BFO_0000030 ;
+    skos:altLabel "IBE"@en,
+        "Information Carrying Entity"@en ;
+    skos:definition "An Object upon which an Information Content Entity generically depends."@en ;
+    skos:scopeNote "This class continues to use the word ‘bearing’ in its rdfslabel because of potential confusion with the acronym ‘ICE’, which is widely used for information content entity."@en ;
+    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000178"^^xsd:anyURI ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00000958 a owl:Class ;
+    rdfs:label "Information Content Entity"@en ;
+    rdfs:subClassOf obo:BFO_0000031 ;
+    skos:altLabel "ICE"@en ;
+    skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ;
+    skos:scopeNote "Information Content Entity is here intended to be a class of Entities whose instances are the informational content of Information Bearing Entities. For example, three instances of information bearers -- such as a bar chart, color-coded map, and a written report -- each of which lists the GDP of Countries for the year 2010 are each different carriers of the same information content. It is this content that is generically dependent upon its carrier. This treatment of Informational Content Entity (cf. the Information Artifact Ontology) leads to a principle of subtyping based upon the relationship that ICE's have with the Entity they are about rather than characteristics such as format, language, measurement scale, or media. The latter are treated here as being Qualities of bearers."@en ;
+    cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000030" ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+cco:ont00001163 a owl:Class ;
+    rdfs:label "Measurement Information Content Entity"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:altLabel "Measurement ICE"@en ;
+    skos:definition "A Descriptive Information Content Entity that describes the extent, dimensions, quantity, or quality of an Entity relative to some standard."@en ;
+    cco:ont00001760 "https://www.commoncoreontologies.org/InformationEntityOntology"^^xsd:anyURI .
+
+obo:BFO_0000004 a owl:Class ;
+    rdfs:label "independent continuant"@en ;
+    dc:identifier "017-BFO" ;
+    rdfs:subClassOf obo:BFO_0000002 ;
+    skos:definition "b is an independent continuant =Def b is a continuant & there is no c such that b specifically depends on c or b generically depends on c"@en ;
+    skos:example "An atom; a molecule; an organism; a heart; a chair; the bottom right portion of a human torso; a leg; the interior of your mouth; a spatial region; an orchestra"@en .
+
+obo:BFO_0000020 a owl:Class ;
+    rdfs:label "specifically dependent continuant"@en ;
+    dc:identifier "050-BFO" ;
+    rdfs:subClassOf obo:BFO_0000002 ;
+    skos:definition "b is a specifically dependent continuant =Def b is a continuant & there is some independent continuant c which is not a spatial region & which is such that b specifically depends on c"@en ;
+    skos:example "(with multiple bearers) John's love for Mary; the ownership relation between John and this statue; the relation of authority between John and his subordinates"@en,
+        "(with one bearer) The mass of this tomato; the pink colour of a medium rare piece of grilled filet mignon at its centre; the smell of this portion of mozzarella; the disposition of this fish to decay; the role of being a doctor; the function of this heart to pump blood; the shape of this hole"@en .
+
+obo:BFO_0000031 a owl:Class ;
+    rdfs:label "generically dependent continuant"@en ;
+    dc:identifier "074-BFO" ;
+    rdfs:subClassOf obo:BFO_0000002 ;
+    skos:altLabel "g-dependent continuant"@en ;
+    skos:definition "(Elucidation) A generically dependent continuant is an entity that exists in virtue of the fact that there is at least one of what may be multiple copies which is the content or the pattern that multiple copies would share"@en ;
+    skos:example "The pdf file on your laptop; the pdf file that is a copy thereof on my laptop; the sequence of this protein molecule; the sequence that is a copy thereof in that protein molecule; the content that is shared by a string of dots and dashes written on a page and the transmitted Morse code signal; the content of a sentence; an engineering blueprint"@en .
+
+obo:BFO_0000015 a owl:Class ;
+    rdfs:label "process"@en ;
+    dc:identifier "083-BFO" ;
+    rdfs:subClassOf obo:BFO_0000003 ;
+    skos:altLabel "event"@en ;
+    skos:definition "(Elucidation) p is a process means p is an occurrent that has some temporal proper part and for some time t, p has some material entity as participant"@en ;
+    skos:example "An act of selling; the life of an organism; a process of sleeping; a process of cell-division; a beating of the heart; a process of meiosis; the taxiing of an aircraft; the programming of a computer"@en .
+
+obo:BFO_0000001 a owl:Class ;
+    rdfs:label "entity"@en ;
+    dc:identifier "001-BFO" ;
+    skos:definition "(Elucidation) An entity is anything that exists or has existed or will exist"@en ;
+    skos:example "Julius Caesar; the Second World War; your body mass index; Verdi's Requiem"@en .
+

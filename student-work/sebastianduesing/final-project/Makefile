@@ -103,6 +103,17 @@ dbo.owl: src/ontology/dbo-edit.tsv build/dbo_merged.owl | build/robot.jar
 	--annotation dc:creator "Sebastian Duesing" \
 	--output $@
 
+
+mil_stat_db.csv: dbo.owl
+	python3 src/scripts/create_db_individuals.py \
+	sample_data \
+	"Military Statistics Database" \
+	--namespace MSDB \
+	--short-dbname MSDB \
+	--term-editor "Sebastian Duesing" \
+	--output $@
+
+
 mil_stat_db.owl: mil_stat_db.csv dbo.owl | build/robot.jar
 	echo '' > $@
 	$(ROBOT) template --merge-after \

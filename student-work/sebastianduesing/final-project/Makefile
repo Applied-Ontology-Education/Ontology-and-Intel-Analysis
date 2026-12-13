@@ -24,11 +24,10 @@ SHELL := bash
 ### Definitions
 
 SHELL   := /bin/bash
-OBO     := http://purl.obolibrary.org/obo
-DBO     := https://example.org/dbo
+EX      := https://example.org
+DBO     := $(EX)/dbo
 DEV     := $(DBO)/dev
 TODAY   := $(shell date +%Y-%m-%d)
-TS      := $(shell date +'%d:%m:%Y %H:%M')
 
 ### Directories
 # 
@@ -45,7 +44,7 @@ build/robot: build/robot.jar
 	curl -L -o $@ https://raw.githubusercontent.com/ontodev/robot/master/bin/robot
 	chmod +x $@
 
-ROBOT := java -jar build/robot.jar --prefix 'DBO: https://example.org/dbo/DBO_'
+ROBOT := java -jar build/robot.jar --prefix 'DBO: https://example.org/dbo/DBO_' --prefix 'MSDB: https://example.org/mil_stat_db/MSDB_'
 
 ### Imports
 # 
@@ -94,7 +93,29 @@ dbo.owl: src/ontology/dbo-edit.tsv build/dbo_merged.owl | build/robot.jar
 	--collapse-import-closure true \
 	--template $< \
 	annotate \
+	--remove-annotations \
 	--ontology-iri "$(DBO)/dbo.owl" \
 	--version-iri "$(DBO)/$(TODAY)/dbo.owl" \
 	--annotation owl:versionInfo "$(TODAY)" \
+	--annotation dc:title "Database Ontology" \
+	--annotation dc:description "A provisional ontology of relational databases." \
+	--annotation dc:license "CC-BY-4.0" \
+	--annotation dc:creator "Sebastian Duesing" \
+	--output $@
+
+mil_stat_db.owl: mil_stat_db.csv dbo.owl | build/robot.jar
+	echo '' > $@
+	$(ROBOT) template --merge-after \
+	--input $(word 2,$^) \
+	--collapse-import-closure true \
+	--template $< \
+	annotate \
+	--remove-annotations \
+	--ontology-iri "https://example.org/mil_stat_db/db.owl" \
+	--version-iri "https://example.org/mil_stat_db/$(TODAY)/db.owl" \
+	--annotation owl:versionInfo "$(TODAY)" \
+	--annotation dc:title "Military Statistics Database Ontology" \
+	--annotation dc:description "An OWL representation of the schema of a hypothetical military statistics database." \
+	--annotation dc:license "CC-BY-4.0" \
+	--annotation dc:creator "Sebastian Duesing" \
 	--output $@

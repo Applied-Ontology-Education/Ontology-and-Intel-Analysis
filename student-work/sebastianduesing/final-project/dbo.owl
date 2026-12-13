@@ -16,14 +16,12 @@
      xmlns:protege="http://protege.stanford.edu/plugins/owl/protege#"
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
     <owl:Ontology rdf:about="https://example.org/dbo/dbo.owl">
-        <owl:versionIRI rdf:resource="https://example.org/dbo/2026-11-22/dbo.owl"/>
-        <dc:creator>Sebastian Duesing</dc:creator>
-        <dc:date rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-19</dc:date>
-        <dc:description xml:lang="en">A provisional ontology of relational databases.</dc:description>
-        <dc:license rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://creativecommons.org/licenses/by/4.0/</dc:license>
-        <dc:title xml:lang="en">Database Ontology</dc:title>
-        <owl:versionInfo>2026-11-21</owl:versionInfo>
-        <owl:versionInfo>2026-11-22</owl:versionInfo>
+        <owl:versionIRI rdf:resource="https://example.org/dbo/2026-12-13/dbo.owl"/>
+        <terms:creator>Sebastian Duesing</terms:creator>
+        <terms:description>A provisional ontology of relational databases.</terms:description>
+        <terms:license>CC-BY-4.0</terms:license>
+        <terms:title>Database Ontology</terms:title>
+        <owl:versionInfo>2026-12-13</owl:versionInfo>
     </owl:Ontology>
     
 
@@ -550,6 +548,18 @@ We also have the outstanding issue of how to aim different definitions to differ
     
 
 
+    <!-- http://purl.org/dc/terms/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
     <!-- http://purl.org/dc/terms/license -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
@@ -559,6 +569,12 @@ We also have the outstanding issue of how to aim different definitions to differ
     <!-- http://purl.org/dc/terms/source -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
     
 
 

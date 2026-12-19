@@ -1,0 +1,365 @@
+@prefix : <http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/> .
+
+<http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64> rdf:type owl:Ontology ;
+                                                                             rdfs:label "Initial draft" .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#performsCrossCountryFlight
+:performsCrossCountryFlight rdf:type owl:ObjectProperty ;
+                            rdfs:domain :aircraft ;
+                            rdfs:range :flight ;
+                            rdfs:isDefinedBy "'performs cross country flight' connects an aircraft to the cross country flight it is  performing" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/arrivesAt
+:arrivesAt rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :flight ;
+           rdfs:range :airport ;
+           rdfs:isDefinedBy "'arrives at' is a relation that connects an aircraft to the airport they arrive at" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/departsFrom
+:departsFrom rdf:type owl:ObjectProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :flight ;
+             rdfs:range :airport ;
+             rdfs:isDefinedBy "'departs from' is a relation that connects an aircraft to the airport they departed from" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/hasFlightRule
+:hasFlightRule rdf:type owl:ObjectProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain :flight ;
+               rdfs:range :flightRules ;
+               rdfs:isDefinedBy "'has flight rule' such that it is an indicator of which flight rules are used during a flight" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/hasPilot
+:hasPilot rdf:type owl:ObjectProperty ;
+          owl:inverseOf :operatesAircraft ;
+          rdfs:domain :aircraft ;
+          rdfs:range :Person ;
+          rdfs:isDefinedBy "'has pilot' indicates that an aircraft has a particular person controlling it" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/hasRole
+:hasRole rdf:type owl:ObjectProperty ;
+         rdfs:domain :Person ;
+         rdfs:range :pilotRole ;
+         rdfs:isDefinedBy "'has role' connects a pilot to their role in operation of an aircraft" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/hasWeatherCondition
+:hasWeatherCondition rdf:type owl:ObjectProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:domain :flight ;
+                     rdfs:range :flightWeatherCondition ;
+                     rdfs:isDefinedBy "'has weather condition' indicates weather paterns that an aircraft will be flying under" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/isFueledBy
+:isFueledBy rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :aircraft ;
+            rdfs:range :aircraftFuel ;
+            rdfs:isDefinedBy "'is fueled by' connects an aircraft to the fuel type it is powered" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/operatesAircraft
+:operatesAircraft rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Person ;
+                  rdfs:range :aircraft ;
+                  rdfs:isDefinedBy "'operates aircraft' is used to connect an aircraft to the pilot that is in control" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/performsSoloFlight
+:performsSoloFlight rdf:type owl:ObjectProperty ;
+                    rdfs:domain :aircraft ;
+                    rdfs:range :flight ;
+                    rdfs:isDefinedBy "'performs solo flight' is the connection between an aircraft and the solo flight they are operating" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#secondInCommandRole
+:secondInCommandRole rdf:type owl:Class ;
+                     rdfs:subClassOf :pilotRole ;
+                     rdfs:comment "seccond in command is a role a pilot is given when they are not the primary operator of an aircraft, but they assist the pilot in command" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/Person
+:Person rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasRole ;
+                          owl:someValuesFrom :pilotRole
+                        ] ;
+        rdfs:isDefinedBy "a person in a material entity that is human" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/aircraft
+:aircraft rdf:type owl:Class ;
+          rdfs:subClassOf :vehicle ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :isFueledBy ;
+                            owl:someValuesFrom :aircraftFuel
+                          ] ;
+          rdfs:isDefinedBy "a vehicle with engines used to fly through the air" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/aircraftFuel
+:aircraftFuel rdf:type owl:Class ;
+              rdfs:isDefinedBy "the fuel that is used to power an aircrafts engine" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/aircraftOperation
+:aircraftOperation rdf:type owl:Class ;
+                   rdfs:isDefinedBy "an aircraft operation is a condition an aircraft must meet to successfully complete a flight" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/airport
+:airport rdf:type owl:Class ;
+         rdfs:isDefinedBy "a hub for activities for aircrafts such as arrival and departure" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/airportClassB
+:airportClassB rdf:type owl:Class ;
+               rdfs:subClassOf :airport ;
+               owl:disjointWith :airportClassC ;
+               rdfs:isDefinedBy "Largest type of 24/7 control tower airport that requires explicit permission to enter their airspace" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/airportClassC
+:airportClassC rdf:type owl:Class ;
+               rdfs:subClassOf :airport ;
+               rdfs:isDefinedBy "smaller 24/7 control hour airports that require established 2 way radio contact to enter the airspace" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/arrival
+:arrival rdf:type owl:Class ;
+         rdfs:subClassOf :aircraftOperation ;
+         rdfs:isDefinedBy "an operation where an aircraft lands at an airport" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/avgas
+:avgas rdf:type owl:Class ;
+       rdfs:subClassOf :aircraftFuel ;
+       owl:disjointWith :jetFuel ;
+       rdfs:isDefinedBy "a fuel type that is used to power aircrafts with piston engines" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/avgas100LowLead
+:avgas100LowLead rdf:type owl:Class ;
+                 rdfs:subClassOf :avgas ;
+                 owl:disjointWith :avgasUnleaded ;
+                 rdfs:isDefinedBy "a high octane gasoline that uses lead to power piston engined aircraft" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/avgasUnleaded
+:avgasUnleaded rdf:type owl:Class ;
+               rdfs:subClassOf :avgas ;
+               rdfs:isDefinedBy "an unleaded gasoline that used to power piston engined aircraft" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/crossCountryFlight
+:crossCountryFlight rdf:type owl:Class ;
+                    rdfs:subClassOf :flightType ;
+                    rdfs:isDefinedBy "a flight that travels more than 50 nautical miles from the original departure point" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/departure
+:departure rdf:type owl:Class ;
+           rdfs:subClassOf :aircraftOperation ;
+           rdfs:isDefinedBy "an operation in which an aircraft takes off from an airport" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/flight
+:flight rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasFlightRule ;
+                          owl:someValuesFrom :flightRules
+                        ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasWeatherCondition ;
+                          owl:someValuesFrom :flightWeatherCondition
+                        ] ;
+        rdfs:isDefinedBy "a flight is the process of an aircraft transporting people or objects to another place" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/flightRules
+:flightRules rdf:type owl:Class ;
+             rdfs:isDefinedBy "flight rules are procedures for conducting flights" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/flightType
+:flightType rdf:type owl:Class ;
+            rdfs:subClassOf :flight ;
+            rdfs:isDefinedBy "An activity in which an aircraft travels through the air from a departure location to an arrival location" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/flightWeatherCondition
+:flightWeatherCondition rdf:type owl:Class ;
+                        rdfs:isDefinedBy "flight weather condition is the forecast state in which a flight will operate under" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/highVisibilityWeather
+:highVisibilityWeather rdf:type owl:Class ;
+                       rdfs:subClassOf :flightWeatherCondition ;
+                       owl:disjointWith :lowVisibilityWeather ;
+                       rdfs:isDefinedBy "high visibility weather is a forecast in which a pilot can see at a far distance" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/ifrFlight
+:ifrFlight rdf:type owl:Class ;
+           rdfs:subClassOf :flightRules ;
+           owl:disjointWith :vfrFlight ;
+           rdfs:isDefinedBy "fight relying on solely the instruments of the airplane" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/jetFuel
+:jetFuel rdf:type owl:Class ;
+         rdfs:subClassOf :aircraftFuel ;
+         rdfs:isDefinedBy "a fuel type that is used to power aircrafts with turbine engines" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/jetFuelA
+:jetFuelA rdf:type owl:Class ;
+          rdfs:subClassOf :jetFuel ;
+          owl:disjointWith :jetFuelA1 ;
+          rdfs:isDefinedBy "a kerosense based fuel for jet powered aircraft with a freezing point of -40F" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/jetFuelA1
+:jetFuelA1 rdf:type owl:Class ;
+           rdfs:subClassOf :jetFuel ;
+           rdfs:isDefinedBy "a kerosene based fuel for jet powered aircraft with a freezing point of -53F" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/lowVisibilityWeather
+:lowVisibilityWeather rdf:type owl:Class ;
+                      rdfs:subClassOf :flightWeatherCondition ;
+                      rdfs:isDefinedBy "low visibility weather has a forecast that will reduce the distance a pilot can see" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/multiEngineAircraft
+:multiEngineAircraft rdf:type owl:Class ;
+                     rdfs:subClassOf :aircraft ;
+                     owl:disjointWith :singleEngineAircraft ;
+                     rdfs:isDefinedBy "an aircraft with multiple engines" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/multiEngineLandAircraft
+:multiEngineLandAircraft rdf:type owl:Class ;
+                         rdfs:subClassOf :multiEngineAircraft ;
+                         rdfs:isDefinedBy "an aircraft with multiple engines that lands on a solid material" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/multiEngineSeaAircraft
+:multiEngineSeaAircraft rdf:type owl:Class ;
+                        rdfs:subClassOf :multiEngineAircraft ;
+                        rdfs:isDefinedBy "an aircraft with multiple engines that lands on a liquid material" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/pilotInCommandRole
+:pilotInCommandRole rdf:type owl:Class ;
+                    rdfs:subClassOf :pilotRole ;
+                    rdfs:isDefinedBy "the pilot designated with final authority and responsibility for the operation of an aircraft" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/pilotRole
+:pilotRole rdf:type owl:Class ;
+           rdfs:isDefinedBy "the command role given to a pilot when they are in an aircraft" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/singleEngineAircraft
+:singleEngineAircraft rdf:type owl:Class ;
+                      rdfs:subClassOf :aircraft ;
+                      rdfs:isDefinedBy "an aircraft with one engine" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/singleEngineLandAircraft
+:singleEngineLandAircraft rdf:type owl:Class ;
+                          rdfs:subClassOf :singleEngineAircraft ;
+                          rdfs:isDefinedBy "an aircraft with one engine that lands on a solid material" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/singleEngineSeaAircraft
+:singleEngineSeaAircraft rdf:type owl:Class ;
+                         rdfs:subClassOf :singleEngineAircraft ;
+                         rdfs:isDefinedBy "an aircraft with one engine that lands on a liquid material" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/soloFlight
+:soloFlight rdf:type owl:Class ;
+            rdfs:subClassOf :flightType ;
+            rdfs:isDefinedBy "A flight in which a student pilot operates an aircraft without another person on board" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/vehicle
+:vehicle rdf:type owl:Class ;
+         rdfs:isDefinedBy "a device that is used to transport people or objects" .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64/vfrFlight
+:vfrFlight rdf:type owl:Class ;
+           rdfs:subClassOf :flightRules ;
+           rdfs:isDefinedBy "flying relying on visual aids and references outside of the aircraft" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#BUF
+:BUF rdf:type owl:NamedIndividual ,
+              :airportClassC .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#DET
+:DET rdf:type owl:NamedIndividual ,
+              :airportClassB .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#cessna_152_NB08
+:cessna_152_NB08 rdf:type owl:NamedIndividual ,
+                          :singleEngineLandAircraft ;
+                 :performsCrossCountryFlight :logan_lukasavich_crossCountryFlight1 ;
+                 :hasPilot :logan_lukasavich ;
+                 :isFueledBy :cessna_152_NB08_avgas100LowLead .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#cessna_152_NB08_avgas100LowLead
+:cessna_152_NB08_avgas100LowLead rdf:type owl:NamedIndividual ,
+                                          :avgas100LowLead .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#logan_lukasavich
+:logan_lukasavich rdf:type owl:NamedIndividual ,
+                           :Person ;
+                  :hasRole :logan_lukasavich_pic .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#logan_lukasavich_crossCountryFlight1
+:logan_lukasavich_crossCountryFlight1 rdf:type owl:NamedIndividual ,
+                                               :soloFlight ;
+                                      :arrivesAt :DET ;
+                                      :departsFrom :BUF .
+
+
+###  http://www.semanticweb.org/andrew/ontologies/2026/11/untitled-ontology-64#logan_lukasavich_pic
+:logan_lukasavich_pic rdf:type owl:NamedIndividual ,
+                               :pilotInCommandRole .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

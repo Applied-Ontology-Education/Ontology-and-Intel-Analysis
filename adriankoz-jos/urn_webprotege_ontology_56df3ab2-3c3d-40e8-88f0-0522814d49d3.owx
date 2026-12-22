@@ -1,0 +1,1849 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="urn:webprotege:ontology:56df3ab2-3c3d-40e8-88f0-0522814d49d3"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="urn:webprotege:ontology:56df3ab2-3c3d-40e8-88f0-0522814d49d3">
+    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Address"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Age"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AgeofHousing"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CS_Age_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CS_Cancer_Status_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CS_Insurance_Status_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CS_Intake_Completion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CancerAsymptomatic"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CancerStatus"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CancerSymptomatic"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Cancer_Services_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Cancer_Services_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Completed_Cancer_Services_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Completed_Lead_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Completed_Special_Children_Services_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Completed_Substance_Use_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Completed_WIC_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Criteria_Determination_Automation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CurrentlyNotPregnant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CurrentlyPostPartum"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CurrentlyPregnant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DiagnosedSubstanceUseDisorder"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Directive_Information_Entity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Eligibility_Notification_Automation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Female"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Gender"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HasInsurance"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HasSubstanceUseDisorder"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Household"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#HousingStatus"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Information_Bearing_Entity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Information_Content_Entity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#InsuranceStatus"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Intake_Completion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Intersex"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lead_Age_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lead_Home_Age_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lead_Intake_Completion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lead_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Legal_Guardian"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Male"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Man"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NoCancerDiagnosis"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NoSubstanceUseDisorder"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Nonbinary"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#NotPostPartum"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OCHD_Master_Database"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Objective_Specification"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PermanentResidence"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PositiveCancerDiagnosis"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PregnancyStatus"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SCS_Age_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SCS_Developmental_Delay_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SCS_Intake_Completion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SUI_Intake_Completion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SelfDiagnosedSubstanceUseDisorder"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Sex"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Shelter"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ShelterName"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Special_Children_Services_Database"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Special_Children_Services_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Special_Children_Services_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SubstanceUseDisorder"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Substance_Use_Initiatives_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Substance_Use_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Suspected_Lead_Exposure_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#UnderInsured"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Unhoused"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Uninsured"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Age_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Database"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Income_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Intake_Completion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Intake_Form"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WIC_Pregnancy_Eligibility_Criteria"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Woman"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#continuant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#disposition"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#function"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#generically_dependent_continuant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#independent_continuant"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#material_entity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#object"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#object_aggregate"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#occurent"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#process"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#quality"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#realizable_entity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#relational_quality"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#role"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#specifically_dependent_continuant"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/R9t25sgNdgaJ7ibLLlScH7i"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#concretizedin"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#enrolledIn"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasGuardian"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasLocation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasMember"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasParticipant"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasinput"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasoutput"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#inheresIn"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isAbout"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isCompletedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isTriggeredBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isUpdatedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#memberOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasAge"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasApartmentNumber"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasCancerDiagnosis"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasCity"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasCombinedIncome"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasCounty"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasDevelopmentalDelay"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasHouseNumber"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasSUDdiagnosis"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasSUDselfdiagnosis"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasSize"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasState"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasStreetName"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasSubstanceUseDisorder"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#hasZipCode"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Adrian_Kozachuk-Joseph"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Cancer_Services_Eligible"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Cancer_Services_Ineligible"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+        <Class IRI="#object"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#memberOf"/>
+            <Class IRI="#Household"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+        <Class IRI="#material_entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Address"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Age"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AgeofHousing"/>
+        <Class IRI="#PermanentResidence"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Age_Eligibility_Criteria"/>
+        <Class IRI="#Cancer_Services_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Age_Eligibility_Criteria"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="#Age"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Cancer_Status_Eligibility_Criteria"/>
+        <Class IRI="#Cancer_Services_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Cancer_Status_Eligibility_Criteria"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="#CancerStatus"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Insurance_Status_Eligibility_Criteria"/>
+        <Class IRI="#Cancer_Services_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Insurance_Status_Eligibility_Criteria"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="#InsuranceStatus"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Intake_Completion"/>
+        <Class IRI="#Intake_Completion"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasinput"/>
+            <Class IRI="#Cancer_Services_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CS_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasoutput"/>
+            <Class IRI="#Completed_Cancer_Services_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CancerAsymptomatic"/>
+        <Class IRI="#CancerStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CancerStatus"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CancerSymptomatic"/>
+        <Class IRI="#CancerStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isUpdatedBy"/>
+            <Class IRI="#Criteria_Determination_Automation"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cancer_Services_Eligibility_Criteria"/>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Cancer_Services_Intake_Form"/>
+        <Class IRI="#independent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Cancer_Services_Intake_Form"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Cancer_Services_Intake_Form"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="http://webprotege.stanford.edu/Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Lead_Intake_Form"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Lead_Intake_Form"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="http://webprotege.stanford.edu/Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Special_Children_Services_Intake_Form"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Special_Children_Services_Intake_Form"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="http://webprotege.stanford.edu/Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Substance_Use_Intake_Form"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_Substance_Use_Intake_Form"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="http://webprotege.stanford.edu/Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_WIC_Intake_Form"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Completed_WIC_Intake_Form"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="http://webprotege.stanford.edu/Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Criteria_Determination_Automation"/>
+        <Class IRI="#process"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Criteria_Determination_Automation"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isTriggeredBy"/>
+            <Class IRI="#Intake_Completion"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CurrentlyNotPregnant"/>
+        <Class IRI="#PregnancyStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CurrentlyPostPartum"/>
+        <Class IRI="#CurrentlyNotPregnant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CurrentlyPregnant"/>
+        <Class IRI="#PregnancyStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#DiagnosedSubstanceUseDisorder"/>
+        <Class IRI="#HasSubstanceUseDisorder"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Directive_Information_Entity"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Eligibility_Notification_Automation"/>
+        <Class IRI="#Information_Bearing_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Female"/>
+        <Class IRI="#Sex"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Gender"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#HasInsurance"/>
+        <Class IRI="#InsuranceStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#HasSubstanceUseDisorder"/>
+        <Class IRI="#SubstanceUseDisorder"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Household"/>
+        <Class IRI="#object_aggregate"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Household"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasMember"/>
+            <Class IRI="http://webprotege.stanford.edu/Person"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#HousingStatus"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Information_Bearing_Entity"/>
+        <Class IRI="#generically_dependent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Information_Content_Entity"/>
+        <Class IRI="#generically_dependent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#InsuranceStatus"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Intake_Completion"/>
+        <Class IRI="#process"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Intersex"/>
+        <Class IRI="#Sex"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Age_Eligibility_Criteria"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Age_Eligibility_Criteria"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="#Age"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Home_Age_Eligibility_Criteria"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Home_Age_Eligibility_Criteria"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="#AgeofHousing"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Intake_Completion"/>
+        <Class IRI="#Intake_Completion"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasinput"/>
+            <Class IRI="#Lead_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasoutput"/>
+            <Class IRI="#Completed_Lead_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Intake_Form"/>
+        <Class IRI="#independent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isUpdatedBy"/>
+            <Class IRI="#Criteria_Determination_Automation"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Eligibility_Criteria"/>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Legal_Guardian"/>
+        <Class IRI="#role"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Male"/>
+        <Class IRI="#Sex"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Man"/>
+        <Class IRI="#Gender"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NoCancerDiagnosis"/>
+        <Class IRI="#CancerSymptomatic"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NoSubstanceUseDisorder"/>
+        <Class IRI="#SubstanceUseDisorder"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Nonbinary"/>
+        <Class IRI="#Gender"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#NotPostPartum"/>
+        <Class IRI="#CurrentlyNotPregnant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OCHD_Master_Database"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OCHD_Master_Database"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isUpdatedBy"/>
+            <Class IRI="#Criteria_Determination_Automation"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Objective_Specification"/>
+        <Class IRI="#Directive_Information_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PermanentResidence"/>
+        <Class IRI="#HousingStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PositiveCancerDiagnosis"/>
+        <Class IRI="#CancerSymptomatic"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PregnancyStatus"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+        <Class IRI="#Objective_Specification"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SCS_Age_Eligibility_Criteria"/>
+        <Class IRI="#Special_Children_Services_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SCS_Age_Eligibility_Criteria"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isAbout"/>
+            <Class IRI="#Age"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SCS_Developmental_Delay_Eligibility_Criteria"/>
+        <Class IRI="#Special_Children_Services_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SCS_Intake_Completion"/>
+        <Class IRI="#Intake_Completion"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SCS_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasinput"/>
+            <Class IRI="#Special_Children_Services_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SCS_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasoutput"/>
+            <Class IRI="#Completed_Special_Children_Services_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SUI_Intake_Completion"/>
+        <Class IRI="#Intake_Completion"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SUI_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasinput"/>
+            <Class IRI="#Substance_Use_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SUI_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasoutput"/>
+            <Class IRI="#Completed_Substance_Use_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SelfDiagnosedSubstanceUseDisorder"/>
+        <Class IRI="#HasSubstanceUseDisorder"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Sex"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Shelter"/>
+        <Class IRI="#HousingStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ShelterName"/>
+        <Class IRI="#Shelter"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Special_Children_Services_Database"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Special_Children_Services_Database"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isUpdatedBy"/>
+            <Class IRI="#Criteria_Determination_Automation"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Special_Children_Services_Eligibility_Criteria"/>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Special_Children_Services_Intake_Form"/>
+        <Class IRI="#independent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SubstanceUseDisorder"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isUpdatedBy"/>
+            <Class IRI="#Criteria_Determination_Automation"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Substance_Use_Initiatives_Eligibility_Criteria"/>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Substance_Use_Intake_Form"/>
+        <Class IRI="#independent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Suspected_Lead_Exposure_Eligibility_Criteria"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#UnderInsured"/>
+        <Class IRI="#HasInsurance"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Unhoused"/>
+        <Class IRI="#HousingStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Uninsured"/>
+        <Class IRI="#InsuranceStatus"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Age_Eligibility_Criteria"/>
+        <Class IRI="#WIC_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Database"/>
+        <Class IRI="#Information_Content_Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Database"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#isUpdatedBy"/>
+            <Class IRI="#Criteria_Determination_Automation"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Eligibility_Criteria"/>
+        <Class IRI="#Program_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Income_Eligibility_Criteria"/>
+        <Class IRI="#WIC_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Intake_Completion"/>
+        <Class IRI="#Intake_Completion"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasinput"/>
+            <Class IRI="#WIC_Intake_Completion"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Intake_Completion"/>
+        <ObjectAllValuesFrom>
+            <ObjectProperty IRI="#hasoutput"/>
+            <Class IRI="#Completed_WIC_Intake_Form"/>
+        </ObjectAllValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Intake_Form"/>
+        <Class IRI="#independent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WIC_Pregnancy_Eligibility_Criteria"/>
+        <Class IRI="#WIC_Eligibility_Criteria"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Woman"/>
+        <Class IRI="#Gender"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#disposition"/>
+        <Class IRI="#realizable_entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#function"/>
+        <Class IRI="#disposition"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#generically_dependent_continuant"/>
+        <Class IRI="#continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#independent_continuant"/>
+        <Class IRI="#continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#material_entity"/>
+        <Class IRI="#independent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#object"/>
+        <Class IRI="#material_entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#object_aggregate"/>
+        <Class IRI="#material_entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#process"/>
+        <Class IRI="#occurent"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#quality"/>
+        <Class IRI="#specifically_dependent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#realizable_entity"/>
+        <Class IRI="#specifically_dependent_continuant"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#relational_quality"/>
+        <Class IRI="#quality"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#role"/>
+        <Class IRI="#realizable_entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#specifically_dependent_continuant"/>
+        <Class IRI="#continuant"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+        <Class IRI="http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+        <Class IRI="#Household"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Address"/>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+        <Class IRI="#Completed_Cancer_Services_Intake_Form"/>
+        <Class IRI="#Completed_Lead_Intake_Form"/>
+        <Class IRI="#Completed_Special_Children_Services_Intake_Form"/>
+        <Class IRI="#Completed_Substance_Use_Intake_Form"/>
+        <Class IRI="#Completed_WIC_Intake_Form"/>
+        <Class IRI="#Directive_Information_Entity"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+        <Class IRI="#OCHD_Master_Database"/>
+        <Class IRI="#Special_Children_Services_Database"/>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+        <Class IRI="#WIC_Database"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#CS_Age_Eligibility_Criteria"/>
+        <Class IRI="#CS_Cancer_Status_Eligibility_Criteria"/>
+        <Class IRI="#CS_Insurance_Status_Eligibility_Criteria"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#CS_Intake_Completion"/>
+        <Class IRI="#Lead_Intake_Completion"/>
+        <Class IRI="#SCS_Intake_Completion"/>
+        <Class IRI="#SUI_Intake_Completion"/>
+        <Class IRI="#WIC_Intake_Completion"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#CancerAsymptomatic"/>
+        <Class IRI="#CancerSymptomatic"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+        <Class IRI="#Completed_Cancer_Services_Intake_Form"/>
+        <Class IRI="#Completed_Lead_Intake_Form"/>
+        <Class IRI="#Completed_Special_Children_Services_Intake_Form"/>
+        <Class IRI="#Completed_Substance_Use_Intake_Form"/>
+        <Class IRI="#Completed_WIC_Intake_Form"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+        <Class IRI="#OCHD_Master_Database"/>
+        <Class IRI="#Special_Children_Services_Database"/>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+        <Class IRI="#WIC_Database"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+        <Class IRI="#Eligibility_Notification_Automation"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+        <Class IRI="#Special_Children_Services_Database"/>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+        <Class IRI="#WIC_Database"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Cancer_Services_Client_Database"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Database"/>
+        <Class IRI="#OCHD_Master_Database"/>
+        <Class IRI="#Special_Children_Services_Database"/>
+        <Class IRI="#Substance_Use_Initiatives_Database"/>
+        <Class IRI="#WIC_Database"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Cancer_Services_Eligibility_Criteria"/>
+        <Class IRI="#Lead_Safe_Healthy_Homes_Eligibility_Criteria"/>
+        <Class IRI="#Special_Children_Services_Eligibility_Criteria"/>
+        <Class IRI="#Substance_Use_Initiatives_Eligibility_Criteria"/>
+        <Class IRI="#WIC_Eligibility_Criteria"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Cancer_Services_Intake_Form"/>
+        <Class IRI="#Eligibility_Notification_Automation"/>
+        <Class IRI="#Lead_Intake_Form"/>
+        <Class IRI="#Special_Children_Services_Intake_Form"/>
+        <Class IRI="#Substance_Use_Intake_Form"/>
+        <Class IRI="#WIC_Intake_Form"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Criteria_Determination_Automation"/>
+        <Class IRI="#Intake_Completion"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#CurrentlyNotPregnant"/>
+        <Class IRI="#CurrentlyPregnant"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#CurrentlyPostPartum"/>
+        <Class IRI="#NotPostPartum"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#DiagnosedSubstanceUseDisorder"/>
+        <Class IRI="#SelfDiagnosedSubstanceUseDisorder"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Female"/>
+        <Class IRI="#Intersex"/>
+        <Class IRI="#Male"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#HasInsurance"/>
+        <Class IRI="#Uninsured"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#HasSubstanceUseDisorder"/>
+        <Class IRI="#NoSubstanceUseDisorder"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Lead_Age_Eligibility_Criteria"/>
+        <Class IRI="#Lead_Home_Age_Eligibility_Criteria"/>
+        <Class IRI="#Suspected_Lead_Exposure_Eligibility_Criteria"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#NoCancerDiagnosis"/>
+        <Class IRI="#PositiveCancerDiagnosis"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#PermanentResidence"/>
+        <Class IRI="#Shelter"/>
+        <Class IRI="#Unhoused"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#SCS_Age_Eligibility_Criteria"/>
+        <Class IRI="#SCS_Developmental_Delay_Eligibility_Criteria"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#WIC_Age_Eligibility_Criteria"/>
+        <Class IRI="#WIC_Income_Eligibility_Criteria"/>
+        <Class IRI="#WIC_Pregnancy_Eligibility_Criteria"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#disposition"/>
+        <Class IRI="#role"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#generically_dependent_continuant"/>
+        <Class IRI="#independent_continuant"/>
+        <Class IRI="#specifically_dependent_continuant"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#object"/>
+        <Class IRI="#object_aggregate"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#quality"/>
+        <Class IRI="#realizable_entity"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+        <NamedIndividual IRI="#Adrian_Kozachuk-Joseph"/>
+    </ClassAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#hasAge"/>
+        <NamedIndividual IRI="#Adrian_Kozachuk-Joseph"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">31</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#hasCancerDiagnosis"/>
+        <NamedIndividual IRI="#Adrian_Kozachuk-Joseph"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">false</Literal>
+    </DataPropertyAssertion>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasMember"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasinput"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasoutput"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isCompletedBy"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isTriggeredBy"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isUpdatedBy"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+        <ObjectProperty IRI="#hasGuardian"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#hasMember"/>
+        <ObjectProperty IRI="#memberOf"/>
+    </InverseObjectProperties>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/R9t25sgNdgaJ7ibLLlScH7i"/>
+    </FunctionalObjectProperty>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#hasLocation"/>
+    </FunctionalObjectProperty>
+    <AsymmetricObjectProperty>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+    </AsymmetricObjectProperty>
+    <AsymmetricObjectProperty>
+        <ObjectProperty IRI="#hasGuardian"/>
+    </AsymmetricObjectProperty>
+    <IrreflexiveObjectProperty>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+    </IrreflexiveObjectProperty>
+    <IrreflexiveObjectProperty>
+        <ObjectProperty IRI="#hasGuardian"/>
+    </IrreflexiveObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/R9t25sgNdgaJ7ibLLlScH7i"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasGuardian"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasLocation"/>
+        <Class IRI="#Household"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasMember"/>
+        <Class IRI="#Household"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasParticipant"/>
+        <Class IRI="#Intake_Completion"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#inheresIn"/>
+        <Class IRI="#quality"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isCompletedBy"/>
+        <Class IRI="#Intake_Completion"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#memberOf"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/R9t25sgNdgaJ7ibLLlScH7i"/>
+        <Class IRI="#Address"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#enrolledIn"/>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasGuardian"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasLocation"/>
+        <Class IRI="#Address"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasMember"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasParticipant"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#inheresIn"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isCompletedBy"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#meetsCriteriaFor"/>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#memberOf"/>
+        <Class IRI="#Household"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <Class IRI="http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <Class IRI="http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <Class IRI="http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <Class IRI="http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#offeredEnrollmentBy"/>
+        <Class IRI="http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P"/>
+    </ObjectPropertyRange>
+    <DisjointObjectProperties>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS"/>
+        <ObjectProperty IRI="http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw"/>
+    </DisjointObjectProperties>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasApartmentNumber"/>
+        <DataProperty abbreviatedIRI="owl:topDataProperty"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasCity"/>
+        <DataProperty abbreviatedIRI="owl:topDataProperty"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasCounty"/>
+        <DataProperty abbreviatedIRI="owl:topDataProperty"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasHouseNumber"/>
+        <DataProperty abbreviatedIRI="owl:topDataProperty"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasSUDdiagnosis"/>
+        <DataProperty IRI="#hasSubstanceUseDisorder"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasSUDselfdiagnosis"/>
+        <DataProperty IRI="#hasSubstanceUseDisorder"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasState"/>
+        <DataProperty abbreviatedIRI="owl:topDataProperty"/>
+    </SubDataPropertyOf>
+    <SubDataPropertyOf>
+        <DataProperty IRI="#hasStreetName"/>
+        <DataProperty abbreviatedIRI="owl:topDataProperty"/>
+    </SubDataPropertyOf>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasAge"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasApartmentNumber"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasCancerDiagnosis"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasCity"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasCombinedIncome"/>
+        <Class IRI="#Household"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasCounty"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasDevelopmentalDelay"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasHouseNumber"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasSize"/>
+        <Class IRI="#Household"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasState"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasStreetName"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasSubstanceUseDisorder"/>
+        <Class IRI="http://webprotege.stanford.edu/Person"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#hasZipCode"/>
+        <Class IRI="#Address"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasAge"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasApartmentNumber"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasCancerDiagnosis"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasCombinedIncome"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasCounty"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasDevelopmentalDelay"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasHouseNumber"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasSUDdiagnosis"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasSUDselfdiagnosis"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasSize"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasState"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasStreetName"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasSubstanceUseDisorder"/>
+        <Datatype abbreviatedIRI="xsd:boolean"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#hasZipCode"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/Person</IRI>
+        <Literal xml:lang="en">Person</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj</IRI>
+        <Literal>Cancer Services is a Program that is part of the Onondaga County Health Department, providing services to uninsured or underinsured adults over 45, as well as people with a cancer diagnosis or symptoms</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/R7w56ol9FOAL2doA0exo9Oj</IRI>
+        <Literal xml:lang="en">Cancer Services</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J</IRI>
+        <Literal>WIC (Women, Infants and Children) is a federal program administrated at the state level and fulfilled by local governments to provide supplemental nutrition and education to pregnant and postpartum (up to 6 months) women, as well as infants and children up to 5 years of age.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/R8CmOw963HClkqdP1hbRM4J</IRI>
+        <Literal xml:lang="en">WIC</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7</IRI>
+        <Literal>Special Children Services is a Program that is part of the Onondaga County Health Department and serves children under 3 with suspected or diagnosed developmental disabilities</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/R9mZrlIwZ3UwfZLGNCBrCf7</IRI>
+        <Literal xml:lang="en">Special Children Services</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/R9t25sgNdgaJ7ibLLlScH7i</IRI>
+        <Literal xml:lang="en">residesIn</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/RCT7x1ExCgajrR9bLyrl3ZS</IRI>
+        <Literal xml:lang="en">doesNotQualifyFor</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND</IRI>
+        <Literal>Substance Use Initiatives is a low barrier, harm reduction based program that provides services to people in Onondaga County</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/RCTLP0ZRER2OmyhnEdchRND</IRI>
+        <Literal xml:lang="en">Substance Use Initiatives</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/RCXFFGwN7zeozBnY4VqyrWw</IRI>
+        <Literal xml:lang="en">qualifiesFor</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/RgMILG6JqcJxorVriL0vW4</IRI>
+        <Literal xml:lang="en">hasChild(ren)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P</IRI>
+        <Literal>Lead Safe Healthy Homes is a Program that is part of the Onondaga County Health Department and provides children under 3 with free Lead testing. The program also tests children under 5 who live in a home more than 60 years old or who have suspected lead exposure.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/RhBofXPrZCme2HOBd1TK7P</IRI>
+        <Literal xml:lang="en">Lead Safe Healthy Homes</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ</IRI>
+        <Literal>an independent continuant representing the complex organization that is the Onondaga County Health Department, a governmental organization comprised of multiple programs and hundreds of individuals with roles therein</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>http://webprotege.stanford.edu/RqMxDegwUUgn6xV0fnrZmQ</IRI>
+        <Literal xml:lang="en">Onondaga County Health Department</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Address</IRI>
+        <Literal>Street Address: House Number, Apartment Name, Street Name, Zip Code, City, State, and Country</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Address</IRI>
+        <Literal>&quot;Address&quot; is an Information Content entity comprised of markers that represent the physical residence address of a household</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Age</IRI>
+        <Literal>Age is an integer representing a person&apos;s length of life in years</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#CancerStatus</IRI>
+        <Literal>a quality inherent in a person representing whether or not they have cancer symptoms or a cancer diagnosis</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Cancer_Services_Client_Database</IRI>
+        <Literal>an Information content Entity that is comprised of data about Cancer Services Clients</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Cancer_Services_Intake_Form</IRI>
+        <Literal>the unfilled information collection form for determining program eligibility</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Completed_Cancer_Services_Intake_Form</IRI>
+        <Literal>an intake form for the cancer services program which has been instantiated as being about a specific person through the process of CS_Intake_Completion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Completed_Lead_Intake_Form</IRI>
+        <Literal>an intake form for the lead program which has been instantiated as being about a specific person through the process of Lead_Intake_Completion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Completed_Special_Children_Services_Intake_Form</IRI>
+        <Literal>an intake form for the Special Children services program which has been instantiated as being about a specific person through the process of SCS_Intake_Completion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Completed_Substance_Use_Intake_Form</IRI>
+        <Literal>an intake form for Substance Use Initiatives which has been instantiated as being about a specific person through the process of SUI_Intake_Completion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Completed_WIC_Intake_Form</IRI>
+        <Literal>an intake form for the WIC which has been instantiated as being about a specific person through the process of WIC_Intake_Completion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Eligibility_Notification_Automation</IRI>
+        <Literal>&quot;Eligibility Notification&quot; is an Information Bearing Entity (in this case, an email) which notifies a program of a case of positive eligibility on behalf of a Person</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Eligibility_Notification_Automation</IRI>
+        <Literal>Eligibility Notification</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Household</IRI>
+        <Literal>a household is a group of persons who share the same living space for social and relational reasons</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Lead_Intake_Form</IRI>
+        <Literal>the unfilled information collection form for determining program eligibility</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Lead_Safe_Healthy_Homes_Database</IRI>
+        <Literal>an Information content Entity that is comprised of data about Lead Safe Healthy Homes Program Clients</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#OCHD_Master_Database</IRI>
+        <Literal>an Information content Entity that is comprised of data about all people involved in OCHD programs</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Program_Eligibility_Criteria</IRI>
+        <Literal>program eligibility criteria are a collection of objective specifications (in IAO) that describe qualities that collectively grant eligibility for specific OCHD programs</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Special_Children_Services_Database</IRI>
+        <Literal>an Information content Entity that is comprised of data about Special Children Services Clients</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Special_Children_Services_Intake_Form</IRI>
+        <Literal>the unfilled information collection form for determining program eligibility</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Substance_Use_Initiatives_Database</IRI>
+        <Literal>an Information content Entity that is comprised of data about Substance Use Initiatives Clients</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Substance_Use_Intake_Form</IRI>
+        <Literal>the unfilled information collection form for determining program eligibility</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#WIC_Database</IRI>
+        <Literal>an Information content Entity that is comprised of data about WIC Clients</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#WIC_Intake_Form</IRI>
+        <Literal>the unfilled information collection form for determining program eligibility</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
